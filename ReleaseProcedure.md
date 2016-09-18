@@ -96,6 +96,37 @@ IMPORTANT: Make sure the system is quiescent. Sirepo and Jupyter can have long r
 
 ### Jupyter
 
+Jupyter runs on apa20 with a proxy on apa11. apa19 and apa25 are part of the MPI cluster
+so you have to release there, too.
+
+Jobs on the cluster can run for days. Make sure the systems are not running a job or ask the job owner(s).
+
+You can restart jupyterhub and beamsim-jupyter containers independently. Usually, you don't have to restart jupyterhub and almost
+never postgresql-jupyterhub.
+
+First, pull the beamsim-jupyter container on all machines:
+
+```sh
+apa19# docker pull radiasosft/beamsim-jupyter:alpha
+apa20# docker pull radiasosft/beamsim-jupyter:alpha
+apa25# docker pull radiasosft/beamsim-jupyter:alpha
+```
+
+If there are no active processes on apa20, you can stop and
+remove all containers:
+
+```sh
+docker rm -f $(docker ps -a --format '{{.Names}}'|grep ^jupyter-)
+```
+
+With active processes, only remove the stopped containers:
+
+```sh
+docker rm $(docker ps -a --format '{{.Names}}'|grep ^jupyter-)
+```
+
+Contact the users of the active containers and have them stop their servers. There's no way for them to remove the container from the GUI so you'll have to remove it for them.
+
 ### Sirepo
 
 Alpha runs fully on dfw4. Restart the Sirepo services:

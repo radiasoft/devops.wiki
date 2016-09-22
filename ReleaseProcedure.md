@@ -150,7 +150,7 @@ docker pull radiasoft/sirepo:beta && systemctl restart celery-sirepo
 Then on apa11:
 
 ```sh
-service celery-sirepo update_and_restart && service sirepo_restart
+service celery-sirepo update_and_restart && service sirepo restart
 ```
 
 If you have to update rabbitmq, do this, note the machines:

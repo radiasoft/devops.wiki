@@ -132,13 +132,13 @@ Contact the users of the active containers and have them stop their servers. The
 Alpha runs fully on dfw4. Restart the Sirepo services:
 
 ```sh
-service celery-sirepo update_and_restart && service sirepo restart
+service celery-sirepo update_and_restart && service sirepo restart && service flower-sirepo restart
 ```
 
 You probably don't have to update rabbitmq, but if you do:
 
 ```sh
-service rabbitmq update_and_restart && service celery-sirepo update_and_restart && service sirepo restart
+service rabbitmq update_and_restart && service celery-sirepo update_and_restart && service sirepo restart && service flower-sirepo restart
 ```
 
 Beta runs on apa11 and apa14. apa14 is manually configured, update it first:

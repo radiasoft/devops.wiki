@@ -162,3 +162,11 @@ apa11# service rabbitmq update_and_restart
 apa14# systemctl start celery-sirepo
 apa11# service celery-sirepo update_and_restart && service sirepo start
 ```
+
+### Debugging Startup Failure
+
+If there are no celery workers running after restart check the logs:
+
+```sh
+apa14# journalctl -u celery-sirepo
+```

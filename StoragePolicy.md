@@ -1,7 +1,6 @@
 # Disk Policy
 
-Currently this policy only applies to JupyterHub. As of 10/7/2016, this
-is a proposal.
+Currently this policy only applies to JupyterHub. As of 10/7/2016, this is a proposal.
 
 ## JupyterHub Storage
 
@@ -19,7 +18,11 @@ private 1gbps "backnet" to
 
 * /home/vagrant/tmp - Where you should store node-local temporary data. It is not
 backed up or mirrored. For now, it is on the root file system, but might move
-to a larger disk if we decide that makes sense.
+to a larger disk if we decide that makes sense. 
+
+This directory will not survive a system restart or a container update.
+You get direct access to the local SSD disk space on the blade, so IO is fast.
+If you generate useful files in this space, you need to copy them over to scratch.
 
 * /home/vagrant/scratch - [PROPOSED] where you should run jobs that
 require greater than 10GB of data. This is private to you, NFS mounted,

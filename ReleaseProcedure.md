@@ -170,3 +170,10 @@ If there are no celery workers running after restart check the logs:
 ```sh
 apa14# journalctl -u celery-sirepo
 ```
+
+and check the celery status:
+
+```sh
+apa14# systemctl status celery-sirepo
+```
+

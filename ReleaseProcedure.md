@@ -141,7 +141,7 @@ You probably don't have to update rabbitmq, but if you do:
 service rabbitmq update_and_restart && service celery-sirepo update_and_restart && service sirepo restart && service flower-sirepo restart
 ```
 
-Beta runs on apa11, apa14 and apa25. apa14 and apa25 are manually configured, update them first:
+Beta runs on apa11 (front-end), apa14, apa19 and apa25 (back-ends). Back-ends are manually configured, update them first:
 
 ```sh
 docker pull radiasoft/sirepo:beta && systemctl restart celery-sirepo

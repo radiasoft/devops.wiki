@@ -24,6 +24,6 @@ This directory will not survive a system restart or a container update.
 You get direct access to the local SSD disk space on the blade, so IO is fast.
 If you generate useful files in this space, you need to copy them over to scratch.
 
-* /home/vagrant/scratch - [PROPOSED] where you should run jobs that
+* /home/vagrant/scratch - where you should run jobs that
 require greater than 10GB of data. This is private to you, NFS mounted,
 mirrored, but not backed up. The pool is 8TB.

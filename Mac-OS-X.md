@@ -1,3 +1,9 @@
+### Upgrading VirtualBox 5
+
+```text
+Ignoring connection 'System eth1' / device 'eth1' due to NM_CONTROLLED=no.
+```
+
 ### Bootable Linux USB
 
 How to create a bootable USB:

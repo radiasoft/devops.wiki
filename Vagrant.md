@@ -285,3 +285,15 @@ There doesn't seem to be a performance difference between static and dynamic dis
 people say there are.
 
 On Windows, press "Right Windows Key + R" and enter `diskmgmt.msc`. Right click on the main Windows partition (NTFS), select `Extend Volume`, and accept the defaults for the rest of the wizard items.
+
+### Upgrading VirtualBox 5 and NetworkManager
+
+Not sure what's going on yet (robnagler):
+
+```text
+Ignoring connection 'System eth1' / device 'eth1' due to NM_CONTROLLED=no.
+```
+
+https://github.com/openshift/training/issues/193
+
+Manually starting `ifup eth1` works.

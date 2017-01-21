@@ -107,9 +107,9 @@ never postgresql-jupyterhub.
 First, pull the beamsim-jupyter container on all machines:
 
 ```sh
-apa19# docker pull radiasosft/beamsim-jupyter:alpha
-apa20# docker pull radiasosft/beamsim-jupyter:alpha
-apa25# docker pull radiasosft/beamsim-jupyter:alpha
+apa19# docker pull radiasosft/beamsim-jupyter:beta
+apa20# docker pull radiasosft/beamsim-jupyter:beta
+apa25# docker pull radiasosft/beamsim-jupyter:beta
 ```
 
 If there are no active processes on apa20, you can stop and

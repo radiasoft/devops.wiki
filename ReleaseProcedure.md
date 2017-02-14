@@ -141,6 +141,12 @@ You probably don't have to update rabbitmq, but if you do:
 service rabbitmq update_and_restart && service celery-sirepo update_and_restart && service sirepo restart && service flower-sirepo restart
 ```
 
+To tag the current alpha release for beta, run the following on dfw4 as root:
+```sh
+docker tag -f radiasoft/sirepo:alpha radiasoft/sirepo:beta
+docker push radiasoft/sirepo:beta
+```
+
 Beta runs on apa11 (front-end), apa14, apa19 and apa25 (back-ends). Back-ends are manually configured, update them first:
 
 ```sh

@@ -172,3 +172,15 @@ anyone who has it.
 You should also keep the CA-signed client private key secure. It also
 gives root access to all those machines, which have the CA certificate
 installed.
+
+#### Querying Docker Registry
+
+The `docker` command doesn't have many features to query the docker registry.
+The web GUI is even worse. You can't know from the interface which image is
+associate with which tag.
+
+To query all the tags in the registry, you use curl, e.g. for `radiasoft/beasim`:
+
+```bash
+curl https://registry.hub.docker.com/v1/repositories/radiasoft/beamsim/tags
+```

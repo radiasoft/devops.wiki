@@ -1,3 +1,115 @@
+# Vagrant Notes
+
+## Starting Vagrant Manually
+
+On Windows, you will have to start your Vagrant VM manually. You can
+run these same commands on Linux or the Mac, but it's more work,
+especially since there's no automated way to bind ports and volumes.
+
+It makes sense to do this from a clean directory:
+
+```cmd
+mkdir vagrant
+cd vagrant
+```
+
+You could use `vagrant init`, but it will run into problems with guest
+additions. We recommend you create the `Vagrantfile` manually in the
+directory you just created with a text editor:
+
+```ruby
+Vagrant.configure(2) do |config|
+  config.vm.box = "radiasoft/beamsim"
+  config.vm.hostname = "rs"
+  config.ssh.forward_x11 = true
+end
+```
+
+Then download and boot the virtual machine (VM) image (e.g. `radiasoft/beamsim`)
+from the Vagrant repository with the following command:
+
+```cmd
+vagrant up
+```
+
+The first time you run this command, it will fail with something like:
+
+```cmd
+/sbin/mount.vboxsf: mounting failed with the error: No such device
+```
+
+This is caused by the VirtualBox "guest additions" not matching the version
+of the VirtualBox software on your computer.
+
+To update the "guest additions" for VirtualBox, you'll need to get
+the version from VirtualBox on your computer.  Start the VirtualBox GUI
+and and looking under the "About" menu.
+
+The version is everything before the `r`. In this example, the value
+is `4.3.28`. You will replace `YOUR-VERSION-HERE` in the following example
+with your version number (e.g. `4.3.28`) when you execute the following
+sequence of commands:
+
+```bash
+vagrant ssh -c "sudo su -"
+v=YOUR-VERSION-HERE
+yum remove -q -y VirtualBox-guest kmod-VirtualBox
+curl -L -O http://download.virtualbox.org/virtualbox/$v/VBoxGuestAdditions_$v.iso
+mount -t iso9660 -o loop VBoxGuestAdditions_$v.iso /mnt
+sh /mnt/VBoxLinuxAdditions.run
+umount /mnt
+rm -f VBoxGuestAdditions_$v.iso
+exit
+```
+
+In your shell/command prompt, type:
+
+```cmd
+vagrant reload
+```
+
+After your VM boots, login to your VM as follows on Windows:
+
+```cmd
+set DISPLAY=localhost:0
+vagrant ssh
+```
+
+You can also add `DISPLAY=localhost:0` to your user environment in the Control Panel
+so that you don't have to type the `set` command each time.
+
+On the Mac or Linux, you would type:
+
+```sh
+vagrant ssh
+```
+
+On the Mac, XQuartz automatically sets your `$DISPLAY` variable.
+## Installing Vagrant on Mac
+
+* [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+* [Vagrant](https://www.vagrantup.com/downloads.html)
+
+If you want to run X11 applications (e.g. RadTrack), you will need to
+install an X11 server:
+
+* [XQuartz](http://www.xquartz.org)
+
+## Installing Vagrant on Windows
+
+You need to download and install the following (in order):
+
+* [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+* [SSHWindows](http://www.mls-software.com/opensshd.html)
+* [Vagrant](https://www.vagrantup.com/downloads.html)
+
+If you want to run X11 applications (e.g. RadTrack), you will need to
+install an X11 server:
+
+* [VcXsrv](https://sourceforge.net/projects/vcxsrv/)
+
+You'll need to reboot and start vcxsrv manually.
+
 ### Initial Vagrantfile
 
 If you are just booting a new machine, use this:

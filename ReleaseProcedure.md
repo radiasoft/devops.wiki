@@ -15,18 +15,17 @@ JupyterHub, just use [devops/issues](https://github.com/radiasoft/devops/issues)
 The only complicated procedure is Sirepo:
 
 1. Create Issue
-1. Tag alpha as beta and push
-1. Update and restart beta services
-1. Build alpha image
-1. Update and restart alpha services
+1. (optional) Tag alpha as beta and push
+1. (optional) Update and restart beta services
+1. Update (pull) and restart alpha services
+1. Test services are functioning properly
 1. Close Issue
 
 For other apps:
 
 1. Create Issue
-1. Build alpha image and push (except owncloud)
-1. Tag appropriately (owncloud:prod, jupyter*:alpha)
-1. Update and restart services
+1. Update (pull) and restart services
+1. Test services are functioning properly
 1. Close Issue
 
 ## Updating Images

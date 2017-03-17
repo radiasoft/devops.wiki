@@ -88,3 +88,5 @@ The offending line appears to be:
        {% if rs_role == "mpi_cluster_coordinator" %}
        ^ here
 ```
+
+In general, too many syntaxes: ansible.cfg, inventory, variables, tasks, files/directories, etc.

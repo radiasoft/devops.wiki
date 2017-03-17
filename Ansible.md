@@ -71,3 +71,20 @@ If you get a failure, then it doesn't restart. `exportfs` is idempotent, just ru
 ### Include backup files as vars
 
 Includes `~` backup files from emacs as variables.
+
+### jinja not consistent
+
+meta/main.yml and defaults/main.yml do not accept Jinja:
+
+```
+ERROR! Syntax Error while loading YAML.
+
+The error appears to have been in '/var/lib/ansible/ansible-conf/roles/mpi_cluster/defaults/main.yml': line 37, column 8, but may
+be elsewhere in the file depending on the exact syntax problem.
+
+The offending line appears to be:
+
+       mpi_bin_d: /var/lib/jupyter/mpi_bin
+       {% if rs_role == "mpi_cluster_coordinator" %}
+       ^ here
+```

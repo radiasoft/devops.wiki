@@ -168,6 +168,22 @@ apa14# systemctl start celery-sirepo
 apa11# service celery-sirepo update_and_restart && service sirepo start
 ```
 
+### DB Upgrade
+
+The current procedure is complicated by the fact that you have to have celery running when the upgrade is running:
+
+```sh
+apa11# docker pull radiasoft/sirepo:beta; service sirepo stop; service flower-sirepo stop
+apa14# docker pull radiasoft/sirepo:beta; systemctl restart celery-sirepo
+apa11# docker run -it --rm -v /var/lib/sirepo:/vagrant -v /var/db/sirepo:/var/db/sirepo radiasoft/sirepo:beta bash
+/# su - vagrant
+[py2; vagrant]$ eval $(grep ^export bivio-service)
+[py2; vagrant]$ sirepo db upgrade
+[py2; vagrant]$ exit
+/# exit
+apa11# service sirepo start; service flower-sirepo start
+```
+
 ### Debugging Startup Failure
 
 If there are no celery workers running after restart check the logs:
@@ -181,4 +197,3 @@ and check the celery status:
 ```sh
 apa14# systemctl status celery-sirepo
 ```
-

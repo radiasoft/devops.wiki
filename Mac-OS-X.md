@@ -14,3 +14,11 @@ For Ubuntu:
 ```bash
 hdiutil convert -format UDRW -o ~/path/to/target.img ~/path/to/ubuntu.iso
 ```
+
+### Camera is turned off
+
+This happened with my Cinema Display. This fixed it:
+
+```sh
+sudo killall VDCAssistant
+```

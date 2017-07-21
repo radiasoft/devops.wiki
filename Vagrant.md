@@ -90,10 +90,17 @@ On the Mac, XQuartz automatically sets your `$DISPLAY` variable.
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * [Vagrant](https://www.vagrantup.com/downloads.html)
 
+You should install the `vagrant-vbguest` plugin. Once vagrant is installed, run:
+
+```sh
+vagrant plugin install vagrant-vbguest
+```
+
 If you want to run X11 applications (e.g. RadTrack), you will need to
 install an X11 server:
 
 * [XQuartz](http://www.xquartz.org)
+
 
 ## Installing Vagrant on Windows
 

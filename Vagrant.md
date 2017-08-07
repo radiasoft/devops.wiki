@@ -427,3 +427,5 @@ Turn off audio if you have a Thunderbolt Display, e.g.
   end
 ```
 
+See how to do this after the fact [from the command line](https://github.com/radiasoft/devops/wiki/Mac-OS-X#virtualbox-crashing).
+

@@ -22,3 +22,13 @@ This happened with my Cinema Display. This fixed it:
 ```sh
 sudo killall VDCAssistant
 ```
+
+### VirtualBox crashing
+
+Do not enable audio in your VirtualBox VMs. It will be on by default so you have to turn it off in the vagrant's box directory:
+
+```sh
+VBoxManage modifyvm "$(cat .vagrant/machines/default/virtualbox/id)" --audio none
+```
+
+

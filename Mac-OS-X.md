@@ -31,4 +31,5 @@ Do not enable audio in your VirtualBox VMs. It will be on by default so you have
 VBoxManage modifyvm "$(cat .vagrant/machines/default/virtualbox/id)" --audio none
 ```
 
+See how to do this [in the Vagrantfile](https://github.com/radiasoft/devops/wiki/Vagrant#mac-os-x-with-thunderbolt-display).
 

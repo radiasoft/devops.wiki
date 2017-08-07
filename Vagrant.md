@@ -416,3 +416,14 @@ Ignoring connection 'System eth1' / device 'eth1' due to NM_CONTROLLED=no.
 https://github.com/openshift/training/issues/193
 
 Manually starting `ifup eth1` works.
+
+### Mac OS X with Thunderbolt Display
+
+Turn off audio if you have a Thunderbolt Display, e.g.
+
+```ruby
+  config.vm.provider "virtualbox" do |vb|
+    vb.customize ["modifyvm", :id, "--audio", "none"]
+  end
+```
+

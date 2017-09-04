@@ -103,20 +103,19 @@ And, in Perl:
 use strict;
 use warnings;
 my($file_re) = qr{^Location:\s*\Q$ARGV[1]\E$}i;
-my($uid);
-my($vdi);
+my($uuid, $u);
 foreach my $x (`VBoxManage list hdds`) {
     chomp($x);
     if ($x =~ /^UUID:\s*(\S+)/i) {
-        $uid = $1;
+        $u = $1;
     }
     elsif ($x =~ $file_re) {
-        $vdi = $uid;
+        $uuid = $u;
         last;
     }
 }
-if ($vdi) {
-    system([qw(VBoxManage closemedium disk), $vdi, '--delete']);
+if ($uuid) {
+    system([qw(VBoxManage closemedium disk), $uuid, '--delete']);
 }
 ```
 

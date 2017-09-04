@@ -110,7 +110,7 @@ foreach my $x (`VBoxManage list hdds`) {
     if ($x =~ /^UUID:\s*(\S+)/i) {
         $uid = $1;
     }
-    if ($x =~ $file_re) {
+    elsif ($x =~ $file_re) {
         $vdi = $uid;
         last;
     }

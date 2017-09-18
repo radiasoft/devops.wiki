@@ -146,7 +146,7 @@ docker tag -f radiasoft/sirepo:alpha radiasoft/sirepo:beta
 docker push radiasoft/sirepo:beta
 ```
 
-Beta runs on apa11 (front-end), apa14, apa19 and apa25 (back-ends). Back-ends are manually configured, update them first:
+Beta runs on apa11 (front-end), apa19 and apa25 (back-ends). Back-ends are manually configured, update them first:
 
 ```sh
 docker pull radiasoft/sirepo:beta && systemctl restart celery-sirepo
@@ -162,9 +162,9 @@ If you have to update rabbitmq, do this, note the machines:
 
 ```sh
 apa11# service sirepo stop && service celery-sirepo stop
-apa14# systemctl stop celery-sirepo
+apa19# systemctl stop celery-sirepo
 apa11# service rabbitmq update_and_restart
-apa14# systemctl start celery-sirepo
+apa19# systemctl start celery-sirepo
 apa11# service celery-sirepo update_and_restart && service sirepo start
 ```
 
@@ -174,7 +174,7 @@ The current procedure is complicated by the fact that you have to have celery ru
 
 ```sh
 apa11# docker pull radiasoft/sirepo:beta; service sirepo stop; service flower-sirepo stop
-apa14# docker pull radiasoft/sirepo:beta; systemctl restart celery-sirepo
+apa19# docker pull radiasoft/sirepo:beta; systemctl restart celery-sirepo
 apa11# docker run -it --rm -v /var/lib/sirepo:/vagrant -v /var/db/sirepo:/var/db/sirepo radiasoft/sirepo:beta bash
 /# su - vagrant
 [py2; vagrant]$ eval $(grep ^export bivio-service)
@@ -189,11 +189,11 @@ apa11# service sirepo start; service flower-sirepo start
 If there are no celery workers running after restart check the logs:
 
 ```sh
-apa14# journalctl -u celery-sirepo
+apa19# journalctl -u celery-sirepo
 ```
 
 and check the celery status:
 
 ```sh
-apa14# systemctl status celery-sirepo
+apa19# systemctl status celery-sirepo
 ```

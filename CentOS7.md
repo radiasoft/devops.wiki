@@ -1,5 +1,23 @@
 # CentOS7
 
-Useful notes about CentOS 7
+##
+
+You need to setup the following:
+
+1. Network: IPv4 manual; DNS 8.8.8.8; Search bivio.biz; (Do not set hostname.)
+1. Software: Minimal install
+1. Disk: Maybe need to reclaim space if machine was installed already. Use automatic partitioning.
+1. Begin installation
+1. Root: set password. Do not create any users.
+
+After the install, init rsonf with key.
+
+set the hostname and install salt:
+
+```bash
+curl radia.run | bash -s /rsconf
+```
+
+## Notes
 
 https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/

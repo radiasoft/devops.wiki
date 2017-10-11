@@ -11,9 +11,8 @@ it's good in a panic, too.
 
 The best remote way to connect to m620s is via the Java Console.
 
-The [[ra command|iDRAC#ra-command]] is a convenient shell
-function to call idracadm7. We've also encapsulated all the m620 setup code
-in [idrac-m620-setup.sh](https://raw.githubusercontent.com/biviosoftware/utilities/master/bin/idrac-m620-setup.sh), which is a sequence of
+We've enacpsulated all the m620 setup code
+in [idrac-m620-setup.sh](https://raw.githubusercontent.com/radiasoft/devops/master/bin/idrac-m620-setup.sh), which is a sequence of
 functions you can selectively execute, including `ra`.
 
 ### Java Console
@@ -33,12 +32,12 @@ work by simply clicking on `Launch Virtual Console` in the iDRAC web
 GUI.
 
 We wrote a simple wrapper called
-[idrac-java-console](https://github.com/biviosoftware/utilities/blob/master/bin/idrac-java-console),
+[idrac-java-console](https://github.com/radiasoft/devops/blob/master/bin/idrac-java-console),
 which does the work of fixing up the JLNP file
 created by the iDRAC. It's a bit of a hack, but works with
 our verison (2.15.10.10) of the iDRAC firmware. If there's enough
 interest, we'll generalize it. The
-[Python docstring](https://github.com/biviosoftware/utilities/blob/master/bin/idrac-java-console#L3)
+[Python docstring](https://github.com/radiasoft/devops/blob/master/bin/idrac-java-console#L3)
 tells you how to use the program.
 
 Once setup, you'll be able to see the console. This is useful

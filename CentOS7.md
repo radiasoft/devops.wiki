@@ -1,4 +1,4 @@
-# CentOS7 
+# CentOS7
 
 Useful notes about CentOS 7
 

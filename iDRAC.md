@@ -155,34 +155,6 @@ Racadm not continuing execution of the command.
 ERROR: Unable to connect to RAC at specified IP address.
 ```
 
-### ra command
-
-In order to make things easier, we created a convenient shell function
-that hides the above message as well as supplying the IP, user, and
-password:
-
-
-```bash
-ra() {
-    local slot=$1
-    shift
-    local ip=${RA_BASE_IP%.*}.$((${RA_BASE_IP##*.} + $slot))
-    local cmd=( $@ )
-    if [[ ${cmd[0]} = job ]]; then
-	cmd=( jobqueue create "${cmd[1]}" -r pwrcycle -s TIME_NOW -e TIME_NA )
-    fi
-    idracadm7 -r "$ip" -u root -p "$RA_PASSWORD" "${cmd[@]}" \
-        | egrep -v '^(Security Alert: Certificate|Continuing execution. Use -S)'
-}
-```
-
-You have to set the two environment vars:
-
-```bash
-export RA_BASE_IP=129.168.1.232
-export RA_PASSWORD=$(cat somefile)
-```
-
 ### Jobs
 
 The iDRAC uses a concept of "jobs" to "commit" changes. A job is
@@ -193,7 +165,7 @@ if you like. The name of the job is always fixed, in this case
 this executes any `BIOS.Setup` commands:
 
 ```text
-$ ra 1 jobqueue create BIOS.Setup.1-1 -r pwrcycle -s TIME_NOW -e TIME_NA
+$ idrac 1 jobqueue create BIOS.Setup.1-1 -r pwrcycle -s TIME_NOW -e TIME_NA
 RAC1024: Successfully scheduled a job.
 Verify the job status using "racadm jobqueue view -i JID_xxxxx"
 command.
@@ -204,7 +176,7 @@ Reboot JID = RID_515145732427
 You can then check the jobqueue with:
 
 ```text
-$ ra 1 jobqueue view
+$ idrac 1 jobqueue view
 [Job ID=JID_515145731719]
 Job Name=Configure: BIOS.Setup.1-1
 Status=Running
@@ -252,7 +224,7 @@ in the output of `jobqueue view`. You'll just see that the
 reboot is complete and the task is scheduled:
 
 ```text
-$ ra 1 jobqueue view
+$ idrac 1 jobqueue view
 -------------------------JOB\ QUEUE------------------------
 [Job ID=JID_515145731719]
 Job Name=Configure: BIOS.Setup.1-1
@@ -279,9 +251,9 @@ If you get into this state, you will have to
 with:
 
 ```bash
-$ ra 1 jobqueue delete --all
+$ idrac 1 jobqueue delete --all
 $ sleep 120
-$ ra 1 racreset
+$ idrac 1 racreset
 ```
 
 We don't have a console to see this problem, because the serial

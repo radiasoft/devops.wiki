@@ -37,7 +37,7 @@ scp <repo>:/var/bdev/bivio-centos6.docker
 docker load < bivio-centos6.docker
 rm bivio-centos6.docker
 docker run -i -t -v /home/vagrant:/vagrant bivio:centos6 /bin/bash
-curl https://raw.githubusercontent.com/biviosoftware/utilities/master/bin/fixup-docker.sh | sh
+curl https://raw.githubusercontent.com/radiasoft/devops/master/bin/fixup-docker.sh | sh
 . /.bashrc
 ```
 

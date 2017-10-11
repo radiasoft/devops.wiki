@@ -306,7 +306,7 @@ reload the guest additions on the VM.  Here's what you do:
 On your the host, run this command. It will update the kernel, reload, and then apply latest guest additions:
 
 ```
-curl https://raw.githubusercontent.com/biviosoftware/utilities/master/bin/fixup-docker.sh | sh
+curl https://raw.githubusercontent.com/radiasoft/devops/master/bin/fixup-docker.sh | sh
 ```
 
 ### Reassociating Vagrant with VirtualBox VM
@@ -428,4 +428,3 @@ Turn off audio if you have a Thunderbolt Display, e.g.
 ```
 
 See how to do this after the fact [from the command line](https://github.com/radiasoft/devops/wiki/Mac-OS-X#virtualbox-crashing).
-

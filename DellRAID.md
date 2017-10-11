@@ -5,10 +5,9 @@ it is easier to manage disks from the file system. ZFS
 and Linux RAID want to talk to the disks directly, and
 it's easier to move such disks around.
 
-The [[ra command|iDRAC#ra-command]] is a convenient shell
-function to call idracadm7. We've also encapsulated all the m620 setup code
-in [idrac-m620-setup.sh](https://raw.githubusercontent.com/biviosoftware/utilities/master/bin/idrac-m620-setup.sh), which is a sequence of
-functions you can selectively execute, including `ra`.
+We've encapsulated all the m620 setup code
+in [idrac-m620-setup.sh](https://raw.githubusercontent.com/radiasoft/devops/master/bin/idrac-m620-setup.sh), which is a sequence of
+functions you can selectively execute, including `idrac`.
 
 [RAID And Storage Configuration using RACADM Commands in iDRAC7](manuals/dell-drac7-command-line.pdf)
 is a simple manual documenting the raid commands.
@@ -20,18 +19,18 @@ is the complete reference.
 We first have to reset the RAID config:
 
 ```bash
-$ ra 1 storage resetconfig:RAID.Integrated.1-1
-$ ra 1 jobqueue create RAID.Integrated.1-1 -r pwrcycle -s TIME_NOW -e TIME_NA
+$ idrac 1 storage resetconfig:RAID.Integrated.1-1
+$ idrac 1 jobqueue create RAID.Integrated.1-1 -r pwrcycle -s TIME_NOW -e TIME_NA
 ```
 
 After this completes, we'll follow
 [ThornLabs instructions](http://thornelabs.net/2014/09/03/reconfigure-a-dell-raid-perc-controller-through-the-dell-idrac-using-racadm.html):
 
 ```bash
-$ for p in $(ra 1 get pdisks); do
-    ra 1 raid createvd:RAID.Integrated.1-1 -rl r0 -wp wt -rp nra -ss 64k "-pdkey:$p"
+$ for p in $(idrac 1 raid get pdisks); do
+    idrac 1 raid createvd:RAID.Integrated.1-1 -rl r0 -wp wt -rp nra -ss 64k "-pdkey:$p"a
 done
-$ ra 1 job RAID.Integrated.1-1
+$ idrac 1 job RAID.Integrated.1-1
 ```
 
 This sets up all the physical disks (pdisks) as independent virtual disks with
@@ -41,7 +40,7 @@ what people recommend for SSDs).
 Wait a bit and verify that the vdisks have been created:
 
 ```bash
-$ ra 1 raid get vdisks -o
+$ idrac 1 raid get vdisks -o
 Disk.Virtual.0:RAID.Integrated.1-1
    Status                           = Ok
    DeviceDescription                = Virtual Disk 0 on Integrated RAID Controller 1

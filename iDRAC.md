@@ -1,11 +1,11 @@
-### Dell Remote Access Controller with Lifecycle Controller (iDRAC/DRAC)
+# Dell Remote Access Controller with Lifecycle Controller (iDRAC/DRAC)
 
 This document discusses configuring a m620 iDRAC 7 controller. There
 may be differences with various versions of firmware. We are using
 version 2.15.10.10 m620 iDRAC Lifecycle Controller firmware
 and 5.11.200.201510140002 m1000e Chassis Management Controller (CMC).
 
-#### Intent
+## Intent
 
 The goal of this document is to help us understand how we are
 configuring our m1000e and m620 boxes with an emphasis on
@@ -25,7 +25,7 @@ on the Dell site. Download the PDF instead of trying to browse
 the docs. The manuals we use are located in
 the [[manuals folder|Manuals]] of this wiki. There's no way to list them.
 
-#### Basic Config
+## Basic Config
 
 The m620 is a blade in a m1000e enclosure. The Chassis Management
 Controller (CMC) firmware (version 5.11) has a feature for setting up
@@ -41,7 +41,7 @@ The racadm program (below) would otherwise require you
 supply the password on the command line, which means it will
 show up in your shell history. Not a good thing.
 
-### idracadm7 (racadm)
+## idracadm7 (racadm)
 
 `racadm` is a program and a protocol and a command. This makes it a
 bit confusing. You'll see references to the program a lot, but you
@@ -78,7 +78,7 @@ We do this in an ssh session to avoid the new password showing up
 in the command (bash) history on your Linux system when
 you are using racadm from the command line.
 
-#### Dell System Update (install racadm program)
+## Dell System Update (install racadm program)
 
 To install `racadm` on your Linux box, you can get it from
 the (Dell System Update
@@ -124,7 +124,7 @@ can experiment with the interactive version until you get the
 hang of what you want to do.
 
 
-#### Wrapping idracadm7
+## Wrapping idracadm7
 
 Here's how you use idracadm7:
 
@@ -155,7 +155,7 @@ Racadm not continuing execution of the command.
 ERROR: Unable to connect to RAC at specified IP address.
 ```
 
-### Jobs
+## Jobs
 
 The iDRAC uses a concept of "jobs" to "commit" changes. A job is
 really a command to tell the Lifecycle Controller to do something
@@ -244,7 +244,13 @@ Percent Complete=[NA]
 ----------------------------------------------------------
 ```
 
-#### Clearing the Job Queue
+## The maximum number of user sessions is reached
+
+```sh
+$ idrac 1 racreset
+```
+
+## Clearing the Job Queue
 
 If you get into this state, you will have to
 [clear the jobqueue](http://blog.igics.com/2014/08/how-to-clear-all-jobs-on-dell-lifecycle.html)

@@ -1,4 +1,4 @@
-# COMSOL
+# How to use and install COMSOL
 
 We are running COMSOL 52a on our comsol server.
 

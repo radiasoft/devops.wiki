@@ -33,3 +33,21 @@ VBoxManage modifyvm "$(cat .vagrant/machines/default/virtualbox/id)" --audio non
 
 See how to do this [in the Vagrantfile](https://github.com/radiasoft/devops/wiki/Vagrant#mac-os-x-with-thunderbolt-display).
 
+
+### GLX Mode in Xquartz
+
+If you see this error:
+
+```text
+libGL error: No matching fbConfigs or visuals found
+libGL error: failed to load driver: swrast
+```
+
+You should run:
+
+```sh
+defaults write org.macosforge.xquartz.X11 enable_iglx -bool true
+```
+
+(On Windows, you might have to add `+iglx`, but this isn't tested or known
+to be a problem.)

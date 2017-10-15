@@ -21,3 +21,6 @@ curl radia.run | bash -s /rsconf
 ## Notes
 
 https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/
+
+
+http://stackblog.us/2016/04/18/how-to-remotely-install-centosrhel-7-with-an-idrac-express/

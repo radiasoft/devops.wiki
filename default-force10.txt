@@ -1,0 +1,305 @@
+Dell#show running-config
+Current Configuration ...
+! Version 9.11(2.2)
+!
+boot system stack-unit 0 primary system: A:
+boot system stack-unit 0 secondary system: B:
+!
+no logging console
+!
+hostname Dell
+!
+protocol lldp 
+!
+redundancy auto-synchronize full
+!
+username root password 7 d7acc8a1dcd4f698 privilege 15 role sysadmin
+!
+stack-unit 0 provision MXL-10/40GbE
+!
+stack-unit 0 port 49 portmode quad
+!
+stack-unit 0 port 53 portmode quad
+!
+interface TenGigabitEthernet 0/1
+no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/2
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/3
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/4
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/5
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/6
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/7
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/8
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/9
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/10
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/11
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/12
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/13
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/14
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/15
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/16
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/17
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/18
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/19
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/20
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/21
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/22
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/23
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/24
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/25
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/26
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/27
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/28
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/29
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/30
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/31
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface TenGigabitEthernet 0/32
+ no ip address
+ portmode hybrid
+ switchport
+ no shutdown
+!
+interface fortyGigE 0/33
+ no ip address
+ shutdown
+!
+interface fortyGigE 0/37
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/41
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/42
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/43
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/44
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/49
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/50
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/51
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/52
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/53
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/54
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/55
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet 0/56
+ no ip address
+ shutdown
+!
+interface ManagementEthernet 0/0
+ ip address dhcp
+ no shutdown
+!
+interface Vlan 1
+ ip address dhcp
+!untagged TenGigabitEthernet 0/1-32
+ no shutdown
+!
+service-class dynamic dot1p
+ip ssh server version 2
+!
+dcb-map FLEXIO_DCB_MAP_PFC_OFF
+ no pfc mode on
+!
+line console 0
+line vty 0
+line vty 1
+line vty 2
+line vty 3
+line vty 4
+line vty 5
+line vty 6
+line vty 7
+line vty 8
+line vty 9
+!
+reload-type
+! This device is configured to enter Bare Metal Provisioning (BMP).
+ boot-type bmp-reload
+! Enable downloading a configuration file or pre–configuration script from the DHCP / file servers.
+ config-scr-download enable
+!
+end

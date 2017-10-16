@@ -10,18 +10,22 @@ to Windows users for the shell syntax):
 ```sh
 cat >> ~/.ssh/config <<EOF
 Host comsol-x11.radiasoft.org
-    LocalForward 5901 localhost:5901
+    LocalForward 5901 localhost:XYZ
 EOF
 ssh comsol-x11.radiasoft.org
 ```
 
+`XYZ` is assigned by the administrator.
+
 It's likely `vncserver` is still running. If it is, on a Mac, you can
 connect with `Screen Sharing`. Just type that into spotlight `⌘-space`.
-
 
 On a PC, you'll need to use [TightVNC](https://www.tightvnc.com/download.php)
 ([64 bit installer](https://www.tightvnc.com/download/2.8.8/tightvnc-2.8.8-gpl-setup-64bit.msi)).
 You'll need to tunnel ssh with Putty or the ssh client from cygwin.
+
+NOTE: You need to quit VNC before quitting your ssh session, or the exit from the ssh
+session will hang (waiting for the VNC tcp session to close).
 
 ### Client commands (on COMSOL host)
 
@@ -110,11 +114,15 @@ To setup a user:
 ```sh
 su - someuser
 mkdir .vnc
-vncpass
+vncpasswd
 cat > .vnc/config <<'EOF'
 localhost
+rfbport=XYZ
 geometry=1600x900
 nolisten=tcp
 EOF
+chmod 600 .vnc/config
 vncserver
+ln -s /usr/local/comsol52a/multiphysics/bin/glnxa64/comsol .local/share/applications/comsol
+# Drag Applications > Education > comsol to Desktop
 ```

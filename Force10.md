@@ -15,14 +15,28 @@ switch fabric module (SFM)
 
 # aliases
 
-conf configure
+en enable
+con configure
+
+sh
+
+# diag
+
+show tech-support
+
 
 # connecting
+
+
 
 ```
 connect switch-1
 To exit type CTRL+\
 ```
+
+user <user> password <pw>
+
+
 
 mxl-0(conf)#ip name-server 8.8.8.8
 mxl-0(conf)#ip name-server 8.8.4.4
@@ -32,8 +46,12 @@ interface ManagementEthernet 0/0
   ip address 192.168.2.111/24
   no shutdown
 ip domain-lookup
+! ssh has some issue that the console doesn't so disable
+no ip ssh server enable
+login statistics enable
 
 nor all 802.1p markings on incoming switched traffic on an interface (from INTERFACE mode) or on all interfaces (from CONFIGURATION mode). A CONFIGURATION mode entry supersedes an INTERFACE mode entry.
+
 http://www.dell.com/support/manuals/us/en/19/poweredge-m-io-aggregator/mioa_cli_9.9.0.0_pub/service-class-dynamic-dot1p
 no service-class dynamic dot1p
 
@@ -57,10 +75,28 @@ switchport
 no shutdown
 exit
 
+clock timezone UTC 0
 ntp server 0.centos.pool.ntp.org
 ntp server 1.centos.pool.ntp.org
 ntp server 2.centos.pool.ntp.org
 ntp server 3.centos.pool.ntp.org
+
+mxl-0>show ntp associations
+show ntp associations
+remote       vrf-Id     ref clock     st when poll reach   delay   offset    disp
+====================================================================================
+*162.248.241.94    0   129.6.15.30      2    3   16   37    54.52   48.847  876.10
+ 69.61.82.106      0   130.207.244.240  2    9   16   17    48.26   48.948 1888.50
++96.126.105.86     0   132.246.11.231   2    3   16   37    58.69   48.955  877.90
+* master (synced), # master (unsynced), + selected, - candidate
+mxl-0>show ntp status
+show ntp status
+Clock is unsynchronized, stratum 16, no reference clock
+frequency is 0.000 ppm, stability is 0.000 ppm, precision is 4294967279
+reference time is DD8E52CB.189E6000 (21:34:3.096 UTC Sun Oct 15 2017)
+clock offset is 48.900964 msec, root delay is 0.05228 sec
+root dispersion is 1.84444 sec, peer dispersion is 25.421 msec
+peer mode is client
 
 mxl-0(conf)#reload-type
 mxl-0(conf-reload-type)#boot-type normal-reload
@@ -139,6 +175,13 @@ reload-type
 boot-type normal-reload
 
 end
+
+
+# ssh hanging
+
+https://www.force10networks.com/CSPortal20/TechTips/0045_HardwareTroubleshootingGuideforS50.aspx
+
+One known condition that can lead to a console hang is excessive frame flooding due to a topology loop in the network or due to a large number of broadcasts or unknown unicast frames, which a switch will flood to all working interfaces in the same VLAN. Such excessive frame flooding can lead to high CPU utilization as the switch becomes overwhelmed with processing the unwanted frames. To prevent unwanted flooding, try the following:
 
 
 # VLAN tagging linux
@@ -488,3 +531,4 @@ The no-more command displays the output all at once rather than one screen at a 
 You can  lter a single command output multiple times. The save option must be the last option entered. For example:Dell# command | grep regular-expression | except regular-expression | grep other- regular-expression | find regular-expression | save.
 p
 The save command copies the output to a  le for future reference.
+n

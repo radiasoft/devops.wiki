@@ -1,5 +1,9 @@
 # Dell Force10 MXL
 
+TODO: no spanning-tree rstp edge-port
+
+interface range
+
 # PLAN
 
 * vlan 1 untagged (CISCO compatible)
@@ -102,6 +106,20 @@ mxl-0(conf)#reload-type
 mxl-0(conf-reload-type)#boot-type normal-reload
 mxl-0(conf-reload-type)#no config-scr-download enable
 mxl-0(conf-reload-type)#exit
+
+
+###### spanning tree
+
+In a standard STP environment, issue the show spanning-tree 0 interface gigabitinterface [unit/port] command to determine the STP characteristics of a port.
+
+
+
+show spanning-tree 0 interface gigabitinterface 0/1
+show spanning-tree rstp interface gigabitinterface [unit/port].
+
+
+
+
 
 # setup stack and 40gbe
 
@@ -391,6 +409,48 @@ ip directed-broadcast
 To view the con guration, use the show config command in INTERFACE mode.
 
 # vlan
+
+https://networkdirection.net/Tagged,+Untagged,+and+Native+VLANs
+
+## Native VLANs
+
+The switch assigns any untagged frame that arrives on a tagged port to the native VLAN. If a frame on the native VLAN leaves a trunk (tagged) port, the switch strips the VLAN tag out.
+In short, the native VLAN is a way of carrying untagged traffic across one or more switches.
+
+## Tagged VLANs
+
+A port is a 'tagged port' when the interface is expecting frames containing VLAN tags. An example of this is when two switches are connected, and pass tagged traffic. Cisco switches use the term 'trunk' to refer to a tagged port.
+
+## Untagged VLANs
+
+A switchport may be a 'tagged' or 'untagged' port. An untagged port, or access port on a Cisco switch, connects to hosts (such as a server). The host is unaware of any VLAN configuration.
+
+The connected host sends its traffic without any VLAN tag on the frames. When the frame reaches the switch port, the switch will add the VLAN tag. The switch port is configured with a VLAN ID that it will put into the tag.
+Most switch ports will use this mode by default, with VLAN ID 1.
+
+When a frame leaves an untagged port, the switch strips the VLAN tag from the frame. The traffic is then forwarded as normal.
+
+# vlan tagging
+
+http://www.dell.com/support/article/us/en/19/how12148/how-to-configure-switchport-modes-on-dell-networking-n-series-switches?lang=en#Access
+
+Access port is also known as a server port. Switchport
+
+Command        Parameters
+Dell# configure        Enter configuration mode.
+Dell(config)# interface gi 1/0/1        Enter a specific interface. This could be a single physical interface, a range of ports or a port channel interface.
+Dell(config-if-Gi1/0/1)# switchport mode access        Set switchport mode to access. Dell N Series switches are in default switchport mode access out of the box.
+Dell(config-if-Gi1/0/1)# switchport access vlan 100        Set the interface as a member of the specified VLAN. By default, access mode ports are members of VLAN 1.
+Dell(config-if-Gi1/0/1)# end        Leave interface configuration mode and go back to Privilege EXEC mode
+Dell# show interfaces switchport gi 1/0/1        Display information on the port to verify the switchport mode configuration.
+
+
+???? This
+Interface VLAN 100
+description HR_Department_LAN untagged TenGigabitEthernet 0/20
+
+
+
 
 To tag frames leaving an interface in Layer 2 mode, assign that interface to a port-based VLAN to tag it with that VLAN ID. To tag interfaces, use the following commands.
 1. Access INTERFACE VLAN mode of the VLAN to which you want to assign the interface. CONFIGURATION mode

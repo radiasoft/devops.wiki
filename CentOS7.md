@@ -65,6 +65,64 @@ IPV6_FAILURE_FATAL=no
 IPV6_ADDR_GEN_MODE=stable-privacy
 ```
 
+## Interactive Installation
+
+You should use ctrl-alt-F1 in X11 to get to the tmux screen.
+
+* ctrl-b 2 gets to the shell window
+* /tmp/anaconda.log will help debug kickstart
+
+## Kickstart
+
+An easy kickstart is to name a USB key `OEMDRV` and put a `ks.cfg` in the
+root directory. This doesn't work on Mac OS, because it writes illegal
+files (e.g. `.Trashes`) for FAT16. This can be fixed up in rescue mode.
+# https://github.com/rhinstaller/pykickstart/blob/master/docs/kickstart-docs.rst
+
+# https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-kickstart-syntax
+
+# https://docs-old.fedoraproject.org/en-US/Fedora/23/html/Installation_Guide/sect-kickstart-examples.html
+
+Here's a sample ks.cfg:
+
+```text
+auth --enableshadow --passalgo=sha512
+zerombr
+text
+firewall --disabled
+firstboot --disable
+selinux --disabled
+keyboard --vckeymap=us --xlayouts='us'
+lang en_US.UTF-8
+network  --bootproto=dhcp --device=enp3s0 -ipv6=ignore --activate
+#network  --bootproto=static --device=em2 --gateway=10.10.10.1 --ip=10.10.10.10 --nameserver=8.8.8.8 --netmask=255.255.255.0 --ipv6=ignore --activate
+network --hostname=localhost.localdomain
+rootpw --iscrypted $1$truIB6el$usCWVY0UajwNoNh1VpwHE.
+services --enabled="chronyd"
+timezone Etc/UTC --isUtc
+bootloader --append=" crashkernel=auto" --location=mbr --boot-drive=sda
+clearpart --all --initlabel --drives=sda
+# Needed if UEFI enabled https://access.redhat.com/solutions/1369253
+part /boot/efi --fstype="efi" --ondisk=sda --size=200
+part /boot --fstype="xfs" --ondisk=sda --size=1024
+part pv.1 --fstype="lvmpv" --ondisk=sda --size=1024 --grow --asprimary
+volgroup centos --pesize=4096 pv.1
+logvol /  --fstype="xfs" --size=5121 --name=root --vgname=centos
+logvol swap  --fstype="swap" --size=4096 --name=swap --vgname=centos
+logvol /home  --fstype="xfs" --size=5120 --name=home --vgname=centos
+skipx
+reboot
+%packages
+@^minimal
+@core
+chrony
+kexec-tools
+%end
+```
+Some references:
+
+* http://www.golinuxhub.com/p/kickstart-configuration-for-rhel6.html
+
 ## Notes
 
 https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/

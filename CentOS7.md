@@ -18,6 +18,53 @@ set the hostname and install salt:
 curl radia.run | bash -s /rsconf
 ```
 
+## WiFi
+
+You need to [disable random mac addresses](https://www.dropbox.com/sh/s1wzjtlt0w86u9m/AABQ_e7OmqynQC3MPqAzKrX2a?dl=0) in `/etc/NetworkManager/NetworkManager.conf`:
+
+```text
+[device]
+wifi.can-rand-mac-address=no
+```
+
+After this, use `nmtui` to configure the device. You have to modify
+`/etc/wpa_supplicant/wpa_supplicant.conf` with the network configuration:
+
+```text
+network={
+    ssid="<SSID>"
+    key_mgmt=WPA-PSK
+    scan_ssid=1
+    psk=<long hex string>
+}
+```
+
+The [/etc/sysconfig/network-scripts/ifcfg-ssid](https://www.centos.org/forums/viewtopic.php?t=58765)
+looks something like:
+
+```text
+ESSID=<ssid>
+MODE=Managed
+KEY_MGMT=WPA-PSK
+MAC_ADDRESS_RANDOMIZATION=default
+TYPE=Wireless
+PROXY_METHOD=none
+BROWSER_ONLY=no
+BOOTPROTO=dhcp
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+NAME=<ssid>
+UUID=bla-bl-bal
+DEVICE=wlp2s0
+ONBOOT=yes
+USERS=root
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+IPV6_ADDR_GEN_MODE=stable-privacy
+```
+
 ## Notes
 
 https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands-and-their-replacements/

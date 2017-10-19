@@ -119,9 +119,53 @@ chrony
 kexec-tools
 %end
 ```
+
 Some references:
 
 * http://www.golinuxhub.com/p/kickstart-configuration-for-rhel6.html
+
+## VLAN
+
+VLAN tagging is useful segregate the same physical network, and necessary with a blade chassis like
+m1000e. You have to load 8021q, and setup the interface (e.g. for enp3s0 on VLAN 13):
+
+```sh
+modprobe 8021q
+# permanent
+echo 8021q > /etc/modules-load.d/rsconf-8021q.conf
+cd /etc/sysconfig/network-scripts
+cat > ifcfg-enp3s0.13 <<'EOF'
+VLAN=yes
+DEVICE=enp3s0.13
+IPADDR=192.168.13.27
+GATEWAY=""
+NETMASK=255.255.255.0
+BOOTPROTO=static
+DEVICE=enp3s0.13
+ONBOOT=yes
+DEFROUTE=no
+IPV6INIT="no"
+EOF
+ifup enp3s0.13
+```
+
+## dhcpd
+
+Setting up a dhcpd:
+
+```sh
+yum install -y dhcp
+cat > /etc/dhcp/dhcpd.conf <<'EOF'
+option domain-name "bivio.biz";
+option domain-name-servers 8.8.8.8;
+default-lease-time 600;
+max-lease-time 7200;
+subnet 192.168.13.0 netmask 255.255.255.0 {
+  range 192.168.13.100 192.168.13.199;
+}
+EOF
+systemctl start dhcpd
+```
 
 ## Notes
 

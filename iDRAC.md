@@ -276,6 +276,8 @@ CMC:
 
 https://localhost:2000/cgi-bin/webcgi/main
 
-iDRAC communication goes through CMC
+iDRAC communication goes through CMC ethernet.
+
+If you need to reboot on a Mac during an install, you type: fn-ctrl-alt-del.
 
 Go through update images in i/

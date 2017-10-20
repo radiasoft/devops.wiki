@@ -1,37 +1,38 @@
 # Dell Force10 MXL
 
-TODO: no spanning-tree rstp edge-port
+
+## Show
+
+show interface managementethernet 0/0
+sh int m 0/0
+
+show vlan
 
 interface range
 
-# PLAN
-
-* vlan 1 untagged (CISCO compatible)
-* vlan 11 default untagged (no nodes?)
-* vlan 3 inet port 0 only on some nodes 1-12
-* vlan 4 backnet port 1 (nfs, ssh)
-* vlan 5 mgmt port 1 restricted
-* bonding ports eventually for NFS server
-* still need to run a router for one node
+## Glossary
 
 route process module (RPM)
 switch fabric module (SFM)
 
-# aliases
+# Aliases
 
 en enable
 con configure
-
-sh
+int interface
+m managementethernet
+sh show
 
 # diag
 
 show tech-support
 
 
+# Issues
+
+Can't remove a username
+
 # connecting
-
-
 
 ```
 connect switch-1
@@ -108,17 +109,20 @@ mxl-0(conf-reload-type)#no config-scr-download enable
 mxl-0(conf-reload-type)#exit
 
 
+#### Remove a VLAN or interface
+
+no interface vlan 11
+
+int vlan 1
+no tagged te 0/1-32
+
+
 ###### spanning tree
 
 In a standard STP environment, issue the show spanning-tree 0 interface gigabitinterface [unit/port] command to determine the STP characteristics of a port.
 
-
-
 show spanning-tree 0 interface gigabitinterface 0/1
-show spanning-tree rstp interface gigabitinterface [unit/port].
-
-
-
+show spanning-tree rstp interface gigabitinterface [unit/port]
 
 
 # setup stack and 40gbe
@@ -145,6 +149,7 @@ description fnl0
 no ip address
 portmode hybrid
 switchport
+spanning-tree rstp edge-port
 ! spanning-tree rstp edge-port
 no shutdown
 
@@ -202,6 +207,25 @@ https://www.force10networks.com/CSPortal20/TechTips/0045_HardwareTroubleshooting
 One known condition that can lead to a console hang is excessive frame flooding due to a topology loop in the network or due to a large number of broadcasts or unknown unicast frames, which a switch will flood to all working interfaces in the same VLAN. Such excessive frame flooding can lead to high CPU utilization as the switch becomes overwhelmed with processing the unwanted frames. To prevent unwanted flooding, try the following:
 
 
+# VLAN Mac OS X
+
+http://www.ogris.de/howtos/macosx-tagged-vlans.html
+
+1. From the Apple menu (upper left corner of your desktop) choose System Preferences...
+2. Open Network
+3. In the toolbar below all of your network interfaces, click the gear wheel to access a dropdown menu
+4. From that dropdown menu, select Manage Virtual Interfaces...
+5. Click on + to access another dropdown menu
+6. From that dropdown menu, select New VLAN...
+7. Enter an appropriate name for your new VLAN, e.g. DMZ
+8. Enter the desired tag, e.g. 23
+9. Choose the correct physical interface, normally Ethernet
+10. Click Create
+11. Click Done
+12. Configure your new VLAN interface as you would configure a physical interface, e.g. assign it an IP address, network mask, etc.
+13. Click Apply
+
+
 # VLAN tagging linux
 
 https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/sec-Configure_802_1Q_VLAN_Tagging_Using_the_Command_Line#sec-Setting_Up_802.1Q_VLAN_Tagging_Using_ifcfg_Files
@@ -219,6 +243,7 @@ enable
 configure
 no stack-unit 0 port 41 portmode quad
 no stack-unit 0 port 42 portmode quad
+
 write memory
 reload
 
@@ -276,6 +301,11 @@ ntp server 166.109.254.2
 ntp server 166.109.254.4
 ntp server 166.109.254.6
 ntp server ip-address
+
+# tftp
+
+yum install -y tftp-server tftp
+http://www.bo-yang.net/2015/08/31/centos7-install-tftp-server
 
 # copying commands
 

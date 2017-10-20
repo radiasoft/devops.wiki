@@ -120,9 +120,20 @@ kexec-tools
 %end
 ```
 
+To debug, you really need to specify the config file on the boot line. Go to the
+boot menu, select "Install" (i) and then tab. Add:
+
+```text
+ks.inst=hd:LABEL=OEMDRV
+```
+
+This will produce better error messages. The implicit `OEMDRV` silently fails and
+goes to graphical install.
+
 Some references:
 
 * http://www.golinuxhub.com/p/kickstart-configuration-for-rhel6.html
+* https://www.alteeve.com/files/an-cluster/ks/generic_server_rhel6.ks
 
 ## VLAN
 
@@ -166,6 +177,44 @@ subnet 192.168.13.0 netmask 255.255.255.0 {
 EOF
 systemctl start dhcpd
 ```
+
+## augeas
+
+Something to consider is [augeas.net](http://augeas.net). Here's an
+[example](https://zonalivre.org/2015/12/06/centos-7-kickstart-file/):
+
+```sh
+augtool -s <<EOF
+#root login needs to be enabled during initial setup so the project specific scripts can be executed
+set /files/etc/ssh/sshd_config/PermitRootLogin yes
+
+#This saves time during vm startup
+set /files/etc/grub.conf/timeout 0
+
+#Removed because otherwise user install scripts can't use sudo
+rm /files/etc/sudoers/Defaults[requiretty]
+EOF
+```
+
+## Extend XFS LVM
+
+```sh
+lvextend -L+1G /dev/centos/home
+xfs_growfs /home
+```
+
+## sshd config
+
+
+Interesting details on ssh config:
+
+https://security.stackexchange.com/questions/143442/what-are-ssh-keygen-best-practices
+https://stribika.github.io/2015/01/04/secure-secure-shell.html
+
+## PXE
+
+https://alteeve.com/w/Setting_Up_a_PXE_Server_on_an_RPM-based_OS
+
 
 ## Notes
 

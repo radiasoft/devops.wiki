@@ -25,26 +25,27 @@ sh show
 
 # diag
 
+```text
 show tech-support
-
+```
 
 # Issues
 
 Can't remove a username
 
-# connecting
+# Connecting to MXL
 
-```
+```text
+ssh root@10.1.5.254
 connect switch-1
 To exit type CTRL+\
+# may take a while if booting, hit <return>
+
+mxl0>en
+
+mxl0#con
+mxl0(conf)#
 ```
-
-user <user> password <pw>
-
-
-
-mxl-0(conf)#ip name-server 8.8.8.8
-mxl-0(conf)#ip name-server 8.8.4.4
 
 management route 0.0.0.0/0 192.168.2.1
 interface ManagementEthernet 0/0

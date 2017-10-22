@@ -135,6 +135,37 @@ Some references:
 * http://www.golinuxhub.com/p/kickstart-configuration-for-rhel6.html
 * https://www.alteeve.com/files/an-cluster/ks/generic_server_rhel6.ks
 
+## IPMI
+
+Use ipmiutil:
+
+```sh
+yum install -y ipmiutil
+```
+
+connect to the BMC:
+
+```sh
+ipmiutil config -l -E -N $ip -U root
+ipmiutil sol -E -N $ip -U root -a -V 4
+```
+
+Set your terminal window to 80x25.
+
+Make sure you are setup for SOL. On Dell 2950:
+
+Remote Access >> Configuration >> Serial
+
+* Direct Console Terminal Mode
+* Baud Rate 115
+* Channel Privilege Level Limit Adminstrator
+
+Remote Access >> Configuration >> Serial over LAN Configuration
+
+* Enable Serial Over LAN [x]
+* Baud Rate 115.2kbps
+* Channel Privilege Level Limit Administrator
+
 ## VLAN
 
 VLAN tagging is useful segregate the same physical network, and necessary with a blade chassis like

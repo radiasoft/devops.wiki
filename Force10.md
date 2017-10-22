@@ -6,6 +6,16 @@
 show interface managementethernet 0/0
 sh int m 0/0
 
+show interfaces advertise
+
+show interface status
+show interface description
+
+show interface counters.
+
+
+show int switch te 0/17
+
 show vlan
 
 interface range
@@ -31,7 +41,9 @@ show tech-support
 
 # Issues
 
-Can't remove a username
+* Can't remove a username(?)
+* LOM1 & LOM2 are on fabric A1 and A2 respectively so need two MXLs
+* Management port can't be on a tagged VLAN?
 
 # Connecting to MXL
 

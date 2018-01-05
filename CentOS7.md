@@ -234,6 +234,20 @@ lvextend -L+1G /dev/centos/home
 xfs_growfs /home
 ```
 
+## Diag
+
+What ports are listening:
+```sh
+ss -nlput
+Netid State      Recv-Q Send-Q           Local Address:Port                          Peer Address:Port
+udp   UNCONN     0      0                    127.0.0.1:323                                      *:*                   users:(("chronyd",pid=1290,fd=1))
+udp   UNCONN     0      0                          ::1:323                                     :::*                   users:(("chronyd",pid=1290,fd=2))
+tcp   LISTEN     0      128                          *:22                                       *:*                   users:(("sshd",pid=1730,fd=3))
+tcp   LISTEN     0      100                  127.0.0.1:25                                       *:*                   users:(("master",pid=1939,fd=13))
+tcp   LISTEN     0      128                         :::22                                      :::*                   users:(("sshd",pid=1730,fd=4))
+tcp   LISTEN     0      100                        ::1:25                                      :::*                   users:(("master",pid=1939,fd=14))
+```
+
 ## sshd config
 
 
@@ -253,3 +267,23 @@ https://dougvitale.wordpress.com/2011/12/21/deprecated-linux-networking-commands
 
 
 http://stackblog.us/2016/04/18/how-to-remotely-install-centosrhel-7-with-an-idrac-express/
+
+
+## software raid install
+
+Installing with software raid. Can only really do with kickstart:
+
+https://www.alteeve.com/w/Install_CentOS7_with_Software_RAID_1
+
+
+## rescue mode
+
+It won't mount partitions so you need to madam:
+
+
+```sh
+mdadm --examine --scan >> /etc/mdadm.conf
+mdadm --assemble --scan
+# might need: pvscan; vgscan; vgchange -ay
+mount /dev/mapper/centos-root /mnt/sysimage
+```

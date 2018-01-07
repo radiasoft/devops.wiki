@@ -4,11 +4,18 @@ Here's the latest (1/7/2018) update procedure:
 
 ```sh
 screen
+bi Bivio-bOP
+bi perl-modules
 bivio -force release yum_update
 # takes a long time
 bihs
 exit
 reboot
+
+# make sure zfs mounted
+df -h
+
+screen
 uname -a
 yum remove -y kernel-devel-2.6.32-642.6.2.el6.x86_64 kernel-2.6.32-642.6.2.el6.x86_64
 rm -rf /lib/modules/2.6.32-642.6.2.el6.x86_64

@@ -287,3 +287,18 @@ mdadm --assemble --scan
 # might need: pvscan; vgscan; vgchange -ay
 mount /dev/mapper/centos-root /mnt/sysimage
 ```
+
+
+## Swap
+
+I've decided that not only is swap not useful, but it's a security issue. If a machine crashes, whatever is in swap is available unless it is encrypted, which is why people recommend encrypted swap.
+
+[Do we really need swap in modern systems](https://www.redhat.com/en/blog/do-we-really-need-swap-modern-systems) on redhat.org says that we do. The article assumes you don't know what you are doing. If you really care, you'll get an email when there is "memory pressure" on the system, e.g. when 80% of RAM gets consumed, not when it swaps.
+
+My experience with swap is that when the system has to swap, it's usually due to too many processes (due to some bug), and you can't get into the system any way.
+
+For diskless machines, swap makes no sense, of course. The logic extends to diskful systems: just because you have a disk, doesn't mean you should use it to extend RAM.
+
+Modern memory is 1500x faster (or more) than (fast) SSD and 100,000x faster than magnetic media. For all intents and purposes, a system cannot function with these scale factors. Our need to comply with NIST 800-171 makes swap even slower.
+
+So, for now, I am deciding not to swap.

@@ -199,3 +199,5 @@ https://github.com/moby/moby/issues/35995
 * NFS hangs "forever" if the subnet is incorrect.
 
 * Swarm Mode: Docker Overlay network occasionally stop working https://github.com/moby/moby/issues/32738 
+
+* Swarm is having occasional network connection problems between nodes https://github.com/moby/moby/issues/32195

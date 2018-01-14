@@ -1,7 +1,7 @@
 ### Docker Networking
 
 If you use iptables and Docker, you don't want to let the Docker daemon control iptables.
-It is far too permissive.
+It is far too permissive. (See note below about swarm.)
 
 Thanks to [Francois Lefevre](https://fralef.me/cv/) for getting me started with
 [Docker and IPtables](https://fralef.me/docker-and-iptables.html).
@@ -158,3 +158,9 @@ is not ideal, but it works ok.
 Good article:
 
 * [https://opensource.com/business/15/3/docker-security-tuning](Tuning Docker with the newest security enhancements)
+
+### Docker Swarm Mode
+
+Docker Swarm Mode needs Docker networking. It relies on forwarding between subnets via iptables and masquerading.
+You have to let Docker control iptables. At that point, the machine has to be completely behind a firewall.
+You can't trust it to do the right thing (it doesn't).

@@ -197,3 +197,5 @@ Various bugs related to swarm mode with docker 17.12ce on CentOS 7:
 https://github.com/moby/moby/issues/35995
 
 * NFS hangs "forever" if the subnet is incorrect.
+
+* Swarm Mode: Docker Overlay network occasionally stop working https://github.com/moby/moby/issues/32738 

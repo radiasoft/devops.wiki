@@ -184,3 +184,16 @@ To query all the tags in the registry, you use curl, e.g. for `radiasoft/beasim`
 ```bash
 curl https://registry.hub.docker.com/v1/repositories/radiasoft/beamsim/tags
 ```
+
+## Docker Swarm Mode
+
+Various bugs related to swarm mode with docker 17.12ce on CentOS 7:
+
+* removal of container hanging https://github.com/moby/moby/issues/22312
+
+* Failed to deserialize netlink ndmsg: Link not found: https://github.com/docker/libnetwork/issues/2045
+
+* Swarm services hang forever in "new" status when using custom subnet with overlay networks:
+https://github.com/moby/moby/issues/35995
+
+* NFS hangs "forever" if the subnet is incorrect.

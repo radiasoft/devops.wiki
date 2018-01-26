@@ -143,10 +143,33 @@ racadm commands to set this up (in bash):
 slot=1
 ra "$slot" set BIOS.SerialCommSettings.ConTermType Vt100Vt220
 ra "$slot" set BIOS.SerialCommSettings.RedirAfterBoot Enabled
-ra "$slot" set BIOS.SerialCommSettings.SerialPortAddress Com1
-ra "$slot" set BIOS.SerialCommSettings.SerialComm OnConRedir
+ra "$slot" set BIOS.SerialCommSettings.SerialPortAddress Serial1Com2Serial2Com1
+ra "$slot" set BIOS.SerialCommSettings.SerialComm OnConRedirCom2
 ra "$slot" set BIOS.SerialCommSettings.FailSafeBaud 115200
 ```
+
+### SerialCommSettings ssh to drac
+
+https://www.slac.stanford.edu/grp/cd/soft/unix/EnableSerialConsoleAccessViaSSH.htm
+
+```sh
+ssh root@<idrac-ip>
+racadm
+set IOS.SerialCommSettings.RedirAfterBoot Enabled
+set BIOS.SerialCommSettings.SerialPortAddress Serial1Com2Serial2Com1
+job create BIOS.Setup.1-1
+serveraction powercycle
+```
+
+```sh
+ssh root@<idrac-ip>
+console com2
+```
+
+
+racadm set iDRAC.SSH.Enable 1
+
+
 
 You need to commit the changes with a job:
 
@@ -156,3 +179,38 @@ ra "$slot" jobqueue create BIOS.Setup.1-1 -r pwrcycle -s TIME_NOW -e TIME_NA
 
 [[Learn jobs work on the iDRAC|iDRAC#jobs]] to see why this might
 not work the first time.
+
+
+## CentOS 7 Serial Console (Serial1Com2Serial2Com1)
+
+https://kernelmanic.com/2015/10/14/enable-serial-console-on-centosrhel-7/
+
+https://help.ubuntu.com/community/SerialConsoleHowto
+
+
+```text
+$ diff /etc/default/grub-dist /etc/default/grub
+5,6c5,7
+< GRUB_TERMINAL_OUTPUT="console"
+< GRUB_CMDLINE_LINUX="crashkernel=auto rd.md.uuid=2f8476d6:c69ef43a:634bb920:01b6e507 rd.lvm.lv=centos/root rd.md.uuid=591be47b:fb3549c1:28d3b4b0:57583bf5 rhgb quiet"
+---
+> GRUB_TERMINAL="console serial"
+> GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
+> GRUB_CMDLINE_LINUX="crashkernel=auto rd.md.uuid=2f8476d6:c69ef43a:634bb920:01b6e507 rd.lvm.lv=centos/root rd.md.uuid=591be47b:fb3549c1:28d3b4b0:57583bf5 console=tty1 console=ttyS0,115200n8"
+```
+
+```sh
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+To test:
+
+```sh
+systemctl start serial-getty@ttyS0.service
+```
+
+To enable:
+
+```sh
+systemctl enable serial-getty@ttyS0.service
+```

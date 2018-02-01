@@ -99,7 +99,7 @@ yum install -y webkitgtk redhat-lsb-core xorg-x11-xauth libXtst tigervnc-server 
 mount /usr/local/src/COMSOL53a_dvd.iso /mnt
 umask 022; bash /mnt/setup
 umount /mnt
-mkdir /srv/comsol
+mkdir -p /srv/comsol/tmp
 chown -R comsol:comsol /srv/comsol
 mkdir /srv/lmcomsol
 chown -R lmcomsol:lmcomsol /srv/lmcomsol

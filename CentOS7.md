@@ -302,3 +302,20 @@ For diskless machines, swap makes no sense, of course. The logic extends to disk
 Modern memory is 1500x faster (or more) than (fast) SSD and 100,000x faster than magnetic media. For all intents and purposes, a system cannot function with these scale factors. Our need to comply with NIST 800-171 makes swap even slower.
 
 So, for now, I am deciding not to swap.
+
+
+## Systemd "loaded bad"
+
+SYSV init scripts [show up as "bad"](https://askubuntu.com/a/836155)
+in `systemctl status`:
+
+```sh
+# systemctl status network -l
+network.service - LSB: Bring up/down networking
+   Loaded: loaded (/etc/rc.d/init.d/network; bad; vendor preset: disabled)
+   Active: active (exited) since Mon 2018-01-08 00:19:46 UTC; 2 weeks 6 days ago
+     Docs: man:systemd-sysv-generator(8)
+   Memory: 0B
+```
+
+"bad" is fine.

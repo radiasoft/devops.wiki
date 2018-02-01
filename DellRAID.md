@@ -71,6 +71,18 @@ Issues with H310 controller. Not sure it is a problem for software raid with HDD
 
 http://en.community.dell.com/support-forums/servers/f/906/t/19475037
 
+lvcreate -y --wipesignatures y -L 20G -n test centos
+mkfs.xfs /dev/mapper/centos-test
+mount /dev/mapper/centos-test /mnt
+cd /mnt
+i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test conv=fdatasync; echo $(( $(date +%s) - $i ))
+rm -f test
+i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test oflag=dsync; echo $(( $(date +%s) - $i ))
+rm -f test
+cd
+umount /mnt
+lvremove /dev/mapper/centos-test
+
 mdadm vs hardware:
 
 https://delightlylinux.wordpress.com/2016/05/24/motherboard-raid-or-linux-mdadm-which-is-faster/
@@ -88,9 +100,11 @@ Write through, no read ahead on SSD (Evo 850)
 
 107 s = 100 MB/s
 
-dd bs=1M count=10240 if=/dev/zero of=test oflag=dsync
+i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test oflag=dsync; echo $(( $(date +%s) - $i )); rm -f test
 
 
 45 s = 222 MB/s
 
-dd bs=1M count=10240 if=/dev/zero of=test conv=fdatasync
+i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test conv=fdatasync; echo $(( $(date +%s) - $i )); rm -f test
+
+Raid is slower than lukcrypt.

@@ -281,3 +281,7 @@ iDRAC communication goes through CMC ethernet.
 If you need to reboot on a Mac during an install, you type: fn-ctrl-alt-del.
 
 Go through update images in i/
+
+## References
+
+http://www.gooksu.com/2015/04/27/racadm-quick-dirty-cheatsheet/

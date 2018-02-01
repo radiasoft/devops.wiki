@@ -214,3 +214,17 @@ To enable:
 ```sh
 systemctl enable serial-getty@ttyS0.service
 ```
+
+## Dell Key Mappings
+
+When you are connected to ssh `console com2`, you can get to various things this way:
+
+* `ESC-1` F1
+* `ESC-2` System Setup (F2)
+* `ESC-0` Lifecycle Controller (F10)
+* `ESC-!` BIOS Boot (F11)
+* `ESC-@` PXE Boot
+
+This doesn't seem to work:
+
+* `Use the <ESC><R><ESC><r><ESC><R> key sequence for <Ctrl><Alt><Del>`

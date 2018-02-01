@@ -93,20 +93,14 @@ Download the COMSOL tarball and `License.dat` file into `/root`. Install:
 umask 022
 groupadd -g 524 lmcomsol
 useradd -g lmcomsol -u 524 lmcomsol
-groupadd -g 525 comsol-admin
-useradd -g 525 -u 525 comsol-admin
+groupadd -g 525 comsol
+useradd -g 525 -u 525 comsol
 yum install -y webkitgtk redhat-lsb-core xorg-x11-xauth libXtst tigervnc-server gnome-classic-session gnome-terminal
-mkdir /usr/local/src/comsol52a
-cd /usr/local/src/comsol52a
-tar xzf /root/COMSOL52a_lnx.tar.gz
-rm -f /root/COMSOL52a_lnx.tar.gz
-sh setup
-### Install in /usr/local/comsol52a
+mount /usr/local/src/COMSOL53a_dvd.iso /mnt
+umask 022; bash /mnt/setup
+umount /mnt
+### Install in /usr/local/comsol53a [default]
 ### license user to lmcomsol
-### Make sure there's a symlink
-### Select /root/License.dat (should be clickable)
-chown -R root:root /usr/local/comsol52a
-rm -rf /usr/local/src/comsol52a
 ```
 
 To setup a user:

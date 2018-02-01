@@ -157,7 +157,7 @@ ssh root@<idrac-ip>
 racadm
 set IOS.SerialCommSettings.RedirAfterBoot Enabled
 set BIOS.SerialCommSettings.SerialPortAddress Serial1Com2Serial2Com1
-job create BIOS.Setup.1-1
+jobqueue create BIOS.Setup.1-1
 serveraction powercycle
 ```
 

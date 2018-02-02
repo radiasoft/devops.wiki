@@ -156,6 +156,9 @@ Then on apa11:
 
 ```sh
 service sirepo update_and_restart && service flower-sirepo restart
+
+# also restart rabbitmq
+service rabbitmq update_and_restart
 ```
 
 If you have to update rabbitmq, do this, note the machines:

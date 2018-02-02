@@ -92,16 +92,16 @@ Download the COMSOL tarball and `License.dat` file into `/root`. Install:
 ```sh
 umask 022
 groupadd -g 524 lmcomsol
-useradd -g lmcomsol -u 524 lmcomsol
+useradd -s /sbin/nologin -M -d /srv/lmcomsol -g lmcomsol -u 524 lmcomsol
 groupadd -g 525 comsol
-useradd -g 525 -u 525 comsol
+useradd -s /sbin/nologin -M -d /srv/lmcomsol -g 525 -u 525 comsol
 yum install -y webkitgtk redhat-lsb-core xorg-x11-xauth libXtst tigervnc-server gnome-classic-session gnome-terminal
 mount /usr/local/src/COMSOL53a_dvd.iso /mnt
 umask 022; bash /mnt/setup
 umount /mnt
 mkdir -p /srv/comsol/tmp
 chown -R comsol:comsol /srv/comsol
-mkdir /srv/lmcomsol
+mkdir -p /srv/lmcomsol
 chown -R lmcomsol:lmcomsol /srv/lmcomsol
 ### systemd stuff
 ### Install in /usr/local/comsol53a [default]

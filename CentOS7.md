@@ -319,3 +319,24 @@ network.service - LSB: Bring up/down networking
 ```
 
 "bad" is fine.
+
+## Setting up an encrypted RAID disk
+
+```sh
+lsblk -o +UUID
+lsscsi
+mdadm --create --verbose /dev/mdX --level=1 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
+# wait for raid array to be recreated
+lsblk -o +UUID
+cryptsetup luksFormat --type luks2 device /path/to-key
+modify /etc/crypttab
+```
+
+## Booting Single User
+
+The boot command is rather noisy, but you have to scroll to the bottom to add the `single`
+keyword and then type control-X to initiate the boot:
+
+![Step 1: boot menu](CentOS7-single-1-boot.png)
+![Step 2: edit "e"](CentOS7-single-2-edit.png)
+![Step 3: add "single"](CentOS7-single-3-single.png)

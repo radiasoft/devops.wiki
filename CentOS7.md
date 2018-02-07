@@ -320,18 +320,6 @@ network.service - LSB: Bring up/down networking
 
 "bad" is fine.
 
-## Setting up an encrypted RAID disk
-
-```sh
-lsblk -o +UUID
-lsscsi
-mdadm --create --verbose /dev/mdX --level=1 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
-# wait for raid array to be recreated
-lsblk -o +UUID
-cryptsetup luksFormat --type luks2 device /path/to-key
-modify /etc/crypttab
-```
-
 ## Booting Single User
 
 The boot command is rather noisy, but you have to scroll to the bottom to add the `single`
@@ -340,3 +328,62 @@ keyword and then type control-X to initiate the boot:
 ![Step 1: boot menu](CentOS7-single-1-boot.png)
 ![Step 2: edit "e"](CentOS7-single-2-edit.png)
 ![Step 3: add "single"](CentOS7-single-3-single.png)
+
+## Post installation
+
+Change root password:
+
+```sh
+passwd
+```
+
+Change luks key on root device (/dev/md1 or /dev/sda2):
+
+```sh
+cryptsetup luksAddKey <rootdev>
+reboot
+# Remove the temporary key
+cryptsetup luksRemoveKey <rootdev>
+```
+
+Configure with rsconf. Configure /root/.netrc and rsconf nginx auth file. Then run rsconf on
+new machine:
+
+```sh
+export install_server=https://rsconf.radiasoft.org
+curl "$install_server" | bash -s <hostname>
+```
+
+## Setting up an encrypted RAID disk
+
+Figure out which devices:
+
+```sh
+lsblk -o +UUID
+lsscsi
+```
+Create the RAID array:
+
+```sh
+mdadm --create --verbose /dev/mdX --level=1 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
+cat /proc/mdstat
+```
+
+Wait for RAID array to be completely rebuilt.
+
+Determine UUID of device (/dev/md3):
+
+```sh
+lsblk -o +UUID
+```
+
+
+Encrypt the disk:
+
+```sh
+mkdir -p /etc/luks
+chmod 700 /etc/luks
+echo -n '<key>' > /etc/luks/<uuid>
+cryptsetup luksFormat --type luks2 <dev> /etc/luks/<uuid>
+echo 'luks-<uuid> UUID=<uuid> u/etc/luks/<uuid>' >> /etc/crypttab
+```

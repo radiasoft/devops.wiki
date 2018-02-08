@@ -377,13 +377,23 @@ Determine UUID of device (/dev/md3):
 lsblk -o +UUID
 ```
 
-
 Encrypt the disk:
 
 ```sh
+uuid=<uuid>
+vgname=nfs
+lvname=scratch
 mkdir -p /etc/luks
 chmod 700 /etc/luks
-echo -n '<key>' > /etc/luks/<uuid>
-cryptsetup luksFormat --type luks2 <dev> /etc/luks/<uuid>
-echo 'luks-<uuid> UUID=<uuid> u/etc/luks/<uuid>' >> /etc/crypttab
+vi /etc/luks/$vgname
+tr -d '\012' < /etc/luks/$vgname | dd of=/etc/luks/$vgname
+cryptsetup luksFormat --type luks2 luks-$vgname /etc/luks/$vgname
+echo "luks-$vgname UUID=$uuid /etc/luks/$vgname" >> /etc/crypttab
+pvcreate /dev/mapper/luks-$vgname
+vgcreate $vgname /dev/mapper/luks-$vgname
+lvcreate -L 4TB $vgname -n $lvname
+mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
+echo "/dev/mapper/$vgname-$lvname /$lvname xfs inode64 0 0" >> /etc/fstab
+mkdir /$lvname
+mount /$lvname
 ```

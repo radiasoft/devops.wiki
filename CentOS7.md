@@ -342,6 +342,8 @@ Change luks key on root device (/dev/md1 or /dev/sda2):
 ```sh
 cryptsetup luksAddKey <rootdev>
 reboot
+# Enter the new key on boot
+#
 # Remove the temporary key
 cryptsetup luksRemoveKey <rootdev>
 ```
@@ -373,8 +375,8 @@ lsscsi
 Create the RAID array(s):
 
 ```sh
-mdadm --create --verbose /dev/md/3 --level=1 --raid-devices=2 /dev/sda /dev/sdb
-mdadm --create --verbose /dev/md/4 --level=1 --raid-devices=2 /dev/sdc /dev/sdc
+mdadm --create --verbose --metadata 1.2 /dev/md/3 --level=1 --raid-devices=2 /dev/sda /dev/sdb
+mdadm --create --verbose --metadata 1.2 /dev/md/4 --level=1 --raid-devices=2 /dev/sdc /dev/sdd
 # update /etc/mdadm.conf by hand (eliminating name=, confusing and unnecessary)
 mdadm --detail --scan >> /etc/mdadm.conf
 emacs /etc/mdadm.conf
@@ -393,8 +395,8 @@ keyfile=/etc/luks/$vgname
 emacs $keyfile
 # remove newline or create another way
 tr -d '\012' < $keyfile | dd of=$keyfile
-cryptsetup luksFormat --type luks2 /dev/md3 $keyfile
-cryptsetup luksFormat --type luks2 /dev/md4 $keyfile
+cryptsetup luksFormat --type luks2 /dev/md/3 $keyfile
+cryptsetup luksFormat --type luks2 /dev/md/4 $keyfile
 cryptsetup luksOpen --key-file=$keyfile /dev/md/3 luks-md3
 cryptsetup luksOpen --key-file=$keyfile /dev/md/4 luks-md4
 pvcreate /dev/mapper/luks-md3
@@ -421,7 +423,7 @@ lvcreate -L 4TB $vgname -n $lvname
 mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
 echo "/dev/mapper/$vgname-$lvname $mount xfs inode64 0 0" >> /etc/fstab
 mkdir $mount
-mount $mount
+$mount
 ```
 
 ## Removing LVM/crypt/RAID
@@ -434,7 +436,7 @@ lvremove /dev/mapper/nfs-scratch
 vgremove nfs
 pvremove /dev/mapper/luks-nfs
 cryptsetup remove /dev/mapper/luks-nfs
-mdadm --stop /dev/md3
+mdadm --stop /dev/md/3
 mdadm --zero-superblock /dev/sda
 mdadm --zero-superblock /dev/sdb
 ```

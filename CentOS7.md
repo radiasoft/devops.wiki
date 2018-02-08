@@ -356,44 +356,85 @@ curl "$install_server" | bash -s <hostname>
 
 ## Setting up an encrypted RAID disk
 
-Figure out which devices:
+
+Mirrors should be setup with two drives each. If you setup a mirror with --num-devices=4,
+say, it will be 4 copies of the same data, not 2x2. You need RAID1+0 (RAID10) for spanning multiple
+drives in a mirror, but this will stripe the encrypted data, which means in a catastrophe, you'll
+never be able to recover anything. Rather, setup mirror pairs, encrypt them, create physical volumes (PVs),
+and then form into a single volume group. Reference: https://linuxgazette.net/140/pfeiffer.html
+
+Find the devices:
 
 ```sh
 lsblk -o +UUID
 lsscsi
 ```
-Create the RAID array:
+
+Create the RAID array(s):
 
 ```sh
-mdadm --create --verbose /dev/mdX --level=1 --raid-devices=4 /dev/sda /dev/sdb /dev/sdc /dev/sdd
+mdadm --create --verbose /dev/md/3 --level=1 --raid-devices=2 /dev/sda /dev/sdb
+mdadm --create --verbose /dev/md/4 --level=1 --raid-devices=2 /dev/sdc /dev/sdc
+# update /etc/mdadm.conf by hand (eliminating name=, confusing and unnecessary)
+mdadm --detail --scan >> /etc/mdadm.conf
+emacs /etc/mdadm.conf
 cat /proc/mdstat
 ```
 
 Wait for RAID array to be completely rebuilt.
 
-Determine UUID of device (/dev/md3):
+Encrypt each RAID disk with the same key and create PVs:
+
+```sh
+vgname=nfs
+mkdir -p /etc/luks
+chmod 700 /etc/luks
+keyfile=/etc/luks/$vgname
+emacs $keyfile
+# remove newline or create another way
+tr -d '\012' < $keyfile | dd of=$keyfile
+cryptsetup luksFormat --type luks2 /dev/md3 $keyfile
+cryptsetup luksFormat --type luks2 /dev/md4 $keyfile
+cryptsetup luksOpen --key-file=$keyfile /dev/md/3 luks-md3
+cryptsetup luksOpen --key-file=$keyfile /dev/md/4 luks-md4
+pvcreate /dev/mapper/luks-md3
+pvcreate /dev/mapper/luks-md4
+```
+
+Update `/etc/crypttab` with keyfile:
 
 ```sh
 lsblk -o +UUID
+set
+echo "luks-md3 UUID=<uuid> $keyfile >> /etc/crypttab
+echo "luks-md4 UUID=<uuid> $keyfile >> /etc/crypttab
 ```
 
-Encrypt the disk:
+Create the volume group and logical volumes and mount
 
 ```sh
-uuid=<uuid>
 vgname=nfs
-lvname=scratch
-mkdir -p /etc/luks
-chmod 700 /etc/luks
-vi /etc/luks/$vgname
-tr -d '\012' < /etc/luks/$vgname | dd of=/etc/luks/$vgname
-cryptsetup luksFormat --type luks2 luks-$vgname /etc/luks/$vgname
-echo "luks-$vgname UUID=$uuid /etc/luks/$vgname" >> /etc/crypttab
-pvcreate /dev/mapper/luks-$vgname
+lvname=jupyterhub
+mount=/srv/$lvname
 vgcreate $vgname /dev/mapper/luks-$vgname
 lvcreate -L 4TB $vgname -n $lvname
 mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
-echo "/dev/mapper/$vgname-$lvname /$lvname xfs inode64 0 0" >> /etc/fstab
-mkdir /$lvname
-mount /$lvname
+echo "/dev/mapper/$vgname-$lvname $mount xfs inode64 0 0" >> /etc/fstab
+mkdir $mount
+mount $mount
+```
+
+## Removing LVM/crypt/RAID
+
+To unwind a mounted LVM on top an ecrypted RAID:
+
+```sh
+umount /scratch
+lvremove /dev/mapper/nfs-scratch
+vgremove nfs
+pvremove /dev/mapper/luks-nfs
+cryptsetup remove /dev/mapper/luks-nfs
+mdadm --stop /dev/md3
+mdadm --zero-superblock /dev/sda
+mdadm --zero-superblock /dev/sdb
 ```

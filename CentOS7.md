@@ -408,8 +408,8 @@ Update `/etc/crypttab` with keyfile:
 ```sh
 lsblk -o +UUID
 set
-echo "luks-md3 UUID=<uuid> $keyfile >> /etc/crypttab
-echo "luks-md4 UUID=<uuid> $keyfile >> /etc/crypttab
+echo "luks-md3 UUID=<uuid> $keyfile" >> /etc/crypttab
+echo "luks-md4 UUID=<uuid> $keyfile" >> /etc/crypttab
 ```
 
 Create the volume group and logical volumes and mount
@@ -418,10 +418,10 @@ Create the volume group and logical volumes and mount
 vgname=nfs
 lvname=jupyterhub
 mount=/srv/$lvname
-vgcreate $vgname /dev/mapper/luks-$vgname
+vgcreate $vgname /dev/mapper/luks-md3 /dev/mapper/luks-md4
 lvcreate -L 4TB $vgname -n $lvname
 mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
-echo "/dev/mapper/$vgname-$lvname $mount xfs inode64 0 0" >> /etc/fstab
+echo "/dev/mapper/$vgname-$lvname $mount xfs defaults 0 0" >> /etc/fstab
 mkdir $mount
 $mount
 ```

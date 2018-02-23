@@ -77,6 +77,15 @@ You should use ctrl-alt-F1 in X11 to get to the tmux screen.
 An easy kickstart is to name a USB key `OEMDRV` and put a `ks.cfg` in the
 root directory. This doesn't work on Mac OS, because it writes illegal
 files (e.g. `.Trashes`) for FAT16. This can be fixed up in rescue mode.
+
+It doesn't always work automatically so so just specify inst.ks on the
+on the boot line. Go to the boot menu, select "Install" (i) and then tab. Add:
+
+
+```text
+inst.ks=hd:LABEL=OEMDRV
+```
+
 # https://github.com/rhinstaller/pykickstart/blob/master/docs/kickstart-docs.rst
 
 # https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-kickstart-syntax
@@ -124,7 +133,7 @@ To debug, you really need to specify the config file on the boot line. Go to the
 boot menu, select "Install" (i) and then tab. Add:
 
 ```text
-ks.inst=hd:LABEL=OEMDRV
+inst.ks=hd:LABEL=OEMDRV
 ```
 
 This will produce better error messages. The implicit `OEMDRV` silently fails and

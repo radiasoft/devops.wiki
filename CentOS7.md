@@ -398,8 +398,7 @@ Encrypt each RAID disk with the same key and create PVs:
 
 ```sh
 vgname=nfs
-mkdir -p /etc/luks
-chmod 700 /etc/luks
+mkdir -m 700 -p /etc/luks
 keyfile=/etc/luks/$vgname
 emacs $keyfile
 # remove newline or create another way
@@ -431,8 +430,8 @@ vgcreate $vgname /dev/mapper/luks-md3 /dev/mapper/luks-md4
 lvcreate -L 4TB $vgname -n $lvname
 mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
 echo "/dev/mapper/$vgname-$lvname $mount xfs defaults 0 0" >> /etc/fstab
-mkdir $mount
-$mount
+mkdir -m 700 -p $mount
+mount $mount
 ```
 
 ## Removing LVM/crypt/RAID

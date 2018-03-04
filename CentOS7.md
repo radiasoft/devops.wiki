@@ -448,3 +448,10 @@ mdadm --stop /dev/md/3
 mdadm --zero-superblock /dev/sda
 mdadm --zero-superblock /dev/sdb
 ```
+
+You may also have [to wipe the first and last MBs](https://unix.stackexchange.com/a/14051):
+
+```sh
+dd bs=512 if=/dev/zero count=2048 of=/dev/sdx
+dd bs=512 if=/dev/zero count=2048 seek=$((`blockdev --getsz /dev/sda` - 2048)) of=/dev/sdx
+```

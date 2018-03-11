@@ -67,44 +67,36 @@ Disk.Virtual.0:RAID.Integrated.1-1
 
 ## Performance
 
-Issues with H310 controller. Not sure it is a problem for software raid with HDD. Nice answer here: https://serverfault.com/a/685328
+Testing performance of PERC H310 (non-RAID) vs motherboard S110:
 
-http://en.community.dell.com/support-forums/servers/f/906/t/19475037
-
+```sh
 lvcreate -y --wipesignatures y -L 20G -n test centos
 mkfs.xfs /dev/mapper/centos-test
 mount /dev/mapper/centos-test /mnt
 cd /mnt
+# sync on close (every 10G with enough RAM (64G))
 i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test conv=fdatasync; echo $(( $(date +%s) - $i ))
 rm -f test
+sync
+# sync on write (every 1M)
 i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test oflag=dsync; echo $(( $(date +%s) - $i ))
-rm -f test
 cd
 umount /mnt
 lvremove /dev/mapper/centos-test
+```
 
-mdadm vs hardware:
+Write through, no read ahead on SSD. fdatasync, dsync 10GB/test (1024^3)
 
-https://delightlylinux.wordpress.com/2016/05/24/motherboard-raid-or-linux-mdadm-which-is-faster/
+* H310 E2650 v2 2.6ghz 64g EVO 850 256g: 384MBps (26s), 156MBps (64s)
+* S110 E2660 v2 2.2ghz 128g EVO 860 256g: 222MBps (45s), 131MBps (76s)
+* S110 E2660 v2 2.2ghz 64g EVO 850 256g: 222MBps (45s), 129MBps (77s)
+* S110 E2660 v2 2.2ghz 64g EVO 850 2TB mdadm RAID1: 232MBps (43s), 85MBps (117s)
 
-https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk
+References on performance of hardware RAID vs madam:
 
-https://romanrm.net/dd-benchmark
-
-https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk
-
-Write through, no read ahead on SSD (Evo 850)
-
-10737418240 B
-
-
-107 s = 100 MB/s
-
-i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test oflag=dsync; echo $(( $(date +%s) - $i )); rm -f test
-
-
-45 s = 222 MB/s
-
-i=$(date +%s); dd bs=1M count=10240 if=/dev/zero of=test conv=fdatasync; echo $(( $(date +%s) - $i )); rm -f test
-
-Raid is slower than lukcrypt.
+* https://serverfault.com/a/685328
+* http://en.community.dell.com/support-forums/servers/f/906/t/19475037
+* https://delightlylinux.wordpress.com/2016/05/24/motherboard-raid-or-linux-mdadm-which-is-faster/
+* https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk
+* https://romanrm.net/dd-benchmark
+* https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk

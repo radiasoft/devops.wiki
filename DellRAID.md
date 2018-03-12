@@ -85,12 +85,20 @@ umount /mnt
 lvremove /dev/mapper/centos-test
 ```
 
-Write through, no read ahead on SSD. fdatasync, dsync 10GB/test (1024^3)
+Write through, no read ahead on SSD. LUKS-encryptedfdatasync, dsync 10GB/test (1024^3=1073741824)
+Samsung EVO 850/860
+64g/128g
 
-* H310 E2650 v2 2.6ghz 64g EVO 850 256g: 384MBps (26s), 156MBps (64s)
-* S110 E2660 v2 2.2ghz 128g EVO 860 256g: 222MBps (45s), 131MBps (76s)
-* S110 E2660 v2 2.2ghz 64g EVO 850 256g: 222MBps (45s), 129MBps (77s)
-* S110 E2660 v2 2.2ghz 64g EVO 850 2TB mdadm RAID1: 232MBps (43s), 85MBps (117s)
+* H310 E2650 64g 850 256g: 384MBps (26s), 156MBps (64s)
+* S110 E2660 128g 860 256g: 222MBps (45s), 131MBps (76s)
+* S110 E2660 64g 850 256g: 222MBps (45s), 129MBps (77s)
+* S110 E2660 64g 850 2TB mdadm-1: 232MBps (43s), 85MBps (117s)
+* AHCI E2660 64g 850 256g: 217MBps (46s), 75MBps (133s)
+* fnl8 E2660 64g 850 88s
+* fnl13 2660 128g 1TB S110 non-RAID boot 125s 129s
+* fnl13 reformatted SSD RAID fnl13 1TB 119s
+* fnl14 H310 megaraid sas 2008 63s 67s 850 256g 128g 2650
+
 
 References on performance of hardware RAID vs madam:
 
@@ -100,3 +108,4 @@ References on performance of hardware RAID vs madam:
 * https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk
 * https://romanrm.net/dd-benchmark
 * https://linuxaria.com/pills/how-to-properly-use-dd-on-linux-to-benchmark-the-write-speed-of-your-disk
+* https://www.dell.com/community/PowerEdge-HDD-SCSI-RAID/PE-T320-and-S110-RAID-10-Server-2012-Abysmal-Disk-Subsystem/td-p/4220489

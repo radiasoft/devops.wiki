@@ -85,8 +85,6 @@ umount /mnt
 lvremove /dev/mapper/centos-test
 ```
 
-Write through, no read ahead on SSD. LUKS-encryptedfdatasync, dsync 10GB/test (1024^3=1073741824)
-
 * H310 E2650 64g 850 256g: 384MBps (26s), 156MBps (64s)
 * S110 E2660 128g 860 256g: 222MBps (45s), 131MBps (76s)
 * S110 E2660 64g 850 256g: 222MBps (45s), 129MBps (77s)
@@ -108,7 +106,7 @@ Some configuration:
 * mdadm: raid1
 * luks: aes xts-plain64 sha256
 * Intel e5-2650 v2 & e5-2660 v2 
-* Samsung EVO 850/860, 64g/128g
+* Samsung EVO 850/860, 64g/128g; Write through, no read ahead
 * Some 1TB 850s bought two years ago
 * f2 & f3: identical config (compared in bios and hdparm, lshw)
 * f4 same as f2 & f3, but AHCI or S110

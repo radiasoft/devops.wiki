@@ -453,5 +453,5 @@ You may also have [to wipe the first and last MBs](https://unix.stackexchange.co
 
 ```sh
 dd bs=512 if=/dev/zero count=2048 of=/dev/sdX
-dd bs=512 if=/dev/zero count=2048 of=/dev/sdX seek=$((`blockdev --getsz /dev/sda` - 2048))
+dd bs=512 if=/dev/zero count=2048 of=/dev/sdX seek=$((`blockdev --getsz /dev/sdX` - 2048))
 ```

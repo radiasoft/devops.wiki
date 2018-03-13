@@ -86,19 +86,32 @@ lvremove /dev/mapper/centos-test
 ```
 
 Write through, no read ahead on SSD. LUKS-encryptedfdatasync, dsync 10GB/test (1024^3=1073741824)
-Samsung EVO 850/860
-64g/128g
 
 * H310 E2650 64g 850 256g: 384MBps (26s), 156MBps (64s)
 * S110 E2660 128g 860 256g: 222MBps (45s), 131MBps (76s)
 * S110 E2660 64g 850 256g: 222MBps (45s), 129MBps (77s)
-* S110 E2660 64g 850 2TB mdadm-1: 232MBps (43s), 85MBps (117s)
+* f1 S110 E2660 64g 850 2TB luks mdadm: 232MBps (43s), 85MBps (117s)
 * AHCI E2660 64g 850 256g: 217MBps (46s), 75MBps (133s)
-* fnl8 E2660 64g 850 88s
-* fnl13 2660 128g 1TB S110 non-RAID boot 125s 129s
-* fnl13 reformatted SSD RAID fnl13 1TB 119s
-* fnl14 H310 megaraid sas 2008 63s 67s 850 256g 128g 2650
+* f8 E2660 64g 850 88s
+* f13 2660 128g 1TB S110 no-mdadm no-luks: dsync 125s 129s
+* f13 2660 128g luks 1TB 119s
+* f14 H310 megaraid sas 2008 850 256g 128g 2650 dsync 63s 67s
+* f2 E2660 H310 64g 1TB (newer) luks no-mdadm: fdatasync 91s, 94s; dsync: 113s, 124s
+* f11 E2650 AHCI 192g 860 256g no-mdadm: fdatasync 44s; dsync 77s
+* f4 E2660 S110 64g 2x1TB (newer) no-luks mdadm: fdatasync 44s; dsync: 101s, 102s
+* f2 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 98s,89s,63s; dsync: 137s,131s,126s
+* f3 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 40s, 33s; dsync: 84s,89s
+* f4 E2660 AHCI 64g 2x1TB (newer) luks mdadm: fdatasync 43s; dsync: 111s, 112s
 
+Some configuration:
+
+* mdadm: raid1
+* luks: aes xts-plain64 sha256
+* Intel e5-2650 v2 & e5-2660 v2 
+* Samsung EVO 850/860, 64g/128g
+* Some 1TB 850s bought two years ago
+* f2 & f3: identical config (compared in bios and hdparm, lshw)
+* f4 same as f2 & f3, but AHCI or S110
 
 References on performance of hardware RAID vs madam:
 

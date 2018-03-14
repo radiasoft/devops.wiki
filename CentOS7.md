@@ -367,9 +367,9 @@ After reboot on host:
 
 ```sh
 cat /dev/null > ~/.bash_history
-curl <snip>
 cryptsetup luksRemoveKey <rootdev>
 # enter temporary key
+curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
 ```
 
 ## Setting up an encrypted RAID disk

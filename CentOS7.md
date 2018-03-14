@@ -340,33 +340,39 @@ keyword and then type control-X to initiate the boot:
 
 ## Post installation
 
-Change root password:
+On host change root password & add luks key on root device (/dev/md1 or /dev/sda2):
 
 ```sh
 passwd
-```
-
-Change luks key on root device (/dev/md1 or /dev/sda2):
-
-```sh
 cryptsetup luksAddKey <rootdev>
-reboot
-# Enter the new key on boot
-#
-# Remove the temporary key
-cryptsetup luksRemoveKey <rootdev>
 ```
 
-Configure with rsconf. Configure /root/.netrc and rsconf nginx auth file. Then run rsconf on
-new machine:
+On rsconf master:
 
 ```sh
-export install_server=https://rsconf.radiasoft.org
-curl "$install_server" | bash -s <hostname>
+bash /srv/rsconf/run.sh host init <host>
+```
+
+On host, copy the output from host init (search back in history) and run:
+
+```sh
+install -m 600 /dev/stdin /root/.netrc <<'EOF'
+machine <snip>
+EOF
+curl <snip>
+reboot
+```
+
+After reboot on host:
+
+```sh
+cat /dev/null > ~/.bash_history
+curl <snip>
+cryptsetup luksRemoveKey <rootdev>
+# enter temporary key
 ```
 
 ## Setting up an encrypted RAID disk
-
 
 Mirrors should be setup with two drives each. If you setup a mirror with --num-devices=4,
 say, it will be 4 copies of the same data, not 2x2. You need RAID1+0 (RAID10) for spanning multiple

@@ -94,12 +94,13 @@ lvremove /dev/mapper/centos-test
 * f13 2660 128g 1TB S110 no-mdadm no-luks: dsync 125s 129s
 * f13 2660 128g luks 1TB 119s
 * f14 H310 megaraid sas 2008 850 256g 128g 2650 dsync 63s 67s
-* f2 E2660 H310 64g 1TB (newer) luks no-mdadm: fdatasync 91s, 94s; dsync: 113s, 124s
+* f2 CY1 E2660 H310 64g 1TB (newer) luks no-mdadm: fdatasync 91s, 94s; dsync: 113s, 124s
 * f11 E2650 AHCI 192g 860 256g no-mdadm: fdatasync 44s; dsync 77s
 * f4 E2660 S110 64g 2x1TB (newer) no-luks mdadm: fdatasync 44s; dsync: 101s, 102s
 * f2 CY1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 98s,89s,63s; dsync: 137s,131s,126s
 * f3 QV1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 40s, 33s; dsync: 84s,89s
 * f4 E2660 AHCI 64g 2x1TB (newer) luks mdadm: fdatasync 43s; dsync: 111s, 112s
+* f7 E2660 AHCI 64g 2x1tb (brand new) luks mdadm: dsync: 166s, 188s
 
 swapped slots and disks f2 & f3:
 

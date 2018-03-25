@@ -94,30 +94,39 @@ lvremove /dev/mapper/centos-test
 * f13 2660 128g 1TB S110 no-mdadm no-luks: dsync 125s 129s
 * f13 2660 128g luks 1TB 119s
 * f14 H310 megaraid sas 2008 850 256g 128g 2650 dsync 63s 67s
-* f2 CY1 E2660 H310 64g 1TB (newer) luks no-mdadm: fdatasync 91s, 94s; dsync: 113s, 124s
+* f2 CY1 E2660 H310 64g 1TB luks no-mdadm: fdatasync 91s, 94s; dsync: 113s, 124s
 * f11 E2650 AHCI 192g 860 256g no-mdadm: fdatasync 44s; dsync 77s
-* f4 E2660 S110 64g 2x1TB (newer) no-luks mdadm: fdatasync 44s; dsync: 101s, 102s
-* f2 CY1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 98s,89s,63s; dsync: 137s,131s,126s
-* f3 QV1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB (newer) luks mdadm: fdatasync 40s, 33s; dsync: 84s,89s
-* f4 E2660 AHCI 64g 2x1TB (newer) luks mdadm: fdatasync 43s; dsync: 111s, 112s
-* f7 E2660 AHCI 64g 2x1tb (brand new) luks mdadm: dsync: 166s, 188s
+* f4 E2660 S110 64g 2x1TB no-luks mdadm: fdatasync 44s; dsync: 101s, 102s
+* f2-CY1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB luks mdadm: fdatasync 98s,89s,63s; dsync: 137s,131s,126s,124s,125s
+* f3-QV1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB luks mdadm: fdatasync 40s, 33s; dsync: 84s,89s,86s
+* f4 E2660 AHCI 64g 2x1TB luks mdadm: fdatasync 43s; dsync: 111s, 112s
+* f7 E2660 AHCI 64g 2x1tb luks mdadm: dsync: 166s, 188s
+* f17 1x500g WD Scorpio Black (WD5000BPKT-0) AHCI e2660 64g luks: fdatasync: 133s; dsync: 386s,386s
+* f16 1x500g WD Scorpio Black (WD5000BPKT-7) AHCI e2660 64g luks: fdatasync: 99s; dsync: 388s,386s
+* f4 E2660 H310 64g 2x1TB luks mdadm: dsync: 87s,85s
+* f7 E2660 H310 64g 2x1TB luks mdadm: dsync: 146s,147s
+* f3-1Y1 E2660 H310 MegaRAID SAS 2008 64g 2x1TB luks mdadm: fdatasync: 35s,35s; dsync: 86s
 
-swapped slots and disks f2 & f3:
+Swapped slots and disks f2 & f3:
 
-* slot 2 QV1 f2 disk: dsync: 130s, 135s
-* slot 3 CY1 f3 disk: dsync: 89s, 90s
+* f2-QV1 f2-sda&b: dsync: 130s, 135s
+* f3-CY1 f3-sda&b: dsync: 89s, 90s
 
-swapped disks f2 & f3:
+Swapped disks f2 & f3:
 
-* slot 3 CY1 f2 disk: dsync: 136s
+* f3-CY1 f2-sda&b: dsync: 136s
 
 Removed sdb from f2:
 
-* slot 3 CY1 f2 disk: dsync: 121s
+* f3-CY1 f2-sda: dsync: 121s
 
 Remove sda put sdb in sda slot from f2:
 
-* slot 3 CY1 f2 disk: dsync: 108s, 106s, 108s
+* f3-CY1 f2-sdb: dsync: 108s, 106s, 108s
+
+Removed H310 from f2 136s disk in slot 0:
+
+* f2-CY1 AHCI f2-sda: dsync: 142s, 148s, 145s
 
 Some configuration:
 

@@ -138,6 +138,21 @@ Some configuration:
 * f2 & f3: identical config (compared in bios and hdparm, lshw)
 * f4 same as f2 & f3, but AHCI or S110
 
+SMART inf for drives (Writes=Total_LBAs_Written, Hours=Power_On_Hours):
+
+```text
+Mach-Dev Writes Hours
+f11-sda   119E6   306
+f2-sda   2857E6  3620
+f2-sdb   2709E6  3616
+f3-sda   4237E6  3658
+f3-sdb    263E6  3658
+f4-sda    533E6  3659
+f4-sdb   6459E6  3659
+f7-sda   1615E6 36350
+f7-sdb   4610E6 35015
+```
+
 iostat 1 while running dsync test on f2:
 
 ```text

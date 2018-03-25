@@ -138,7 +138,7 @@ Some configuration:
 * f2 & f3: identical config (compared in bios and hdparm, lshw)
 * f4 same as f2 & f3, but AHCI or S110
 
-SMART inf for drives (Writes=Total_LBAs_Written, Hours=Power_On_Hours):
+SMART info for drives (Writes=Total_LBAs_Written, Hours=Power_On_Hours):
 
 ```text
 Mach-Dev Writes Hours

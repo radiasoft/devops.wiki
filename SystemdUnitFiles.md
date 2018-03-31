@@ -84,7 +84,8 @@ these services start and stop. For example, nginx -t is a good
 ExecStartPre value, and httpd should have this, too, and it sort of
 does in that it uses graceful for Reload which does -t
 implicitly. It's interesting that nginx doesn't do nginx -s reload,
-which is the correct, explicitly coupled way to restart nginx.
+which is the correct, explicitly coupled way to reload nginx, because
+ExectStartPre is not called on reload.
 
 You may say this doesn't matter, but it turns out it does as
 [this comment](https://serverfault.com/a/700754) mentions (but didn't

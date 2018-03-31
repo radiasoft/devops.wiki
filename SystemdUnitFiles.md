@@ -133,8 +133,11 @@ PIDFile=/srv/{{ app }}/httpd.pid
 ExecStart=/srv/{{ app }}/start
 ExecReload=/srv/{{ app }}/reload
 ExecStop=/srv/{{ app }}/stop
+KillMode=process
+# SIGCONT is ignored by httpd to allow ExecStop to do its job.
+KillSignal=SIGCONT
+# Second signal is SIGKILL, which kills all processes in the group.
 TimeoutStopSec=5
-KillSignal=SIGQUIT
 
 [Install]
 WantedBy=multi-user.target

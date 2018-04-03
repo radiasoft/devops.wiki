@@ -105,6 +105,8 @@ not be notify. Forking is dangerous, because if the port is in use
 unless you set PIDFile, which nginx correctly does. Don't do this with
 dockerized services, however, because the PID will be 1.
 
+Note that Systemd requires PIDFile to be publicly readable so put them in `/run`.
+
 I had mentioned that I don't want to learn systemd unit file syntax,
 and the careful reader will notice that nginx references $MAINPID and
 httpd specifies ${MAINPID}. I'd argue $MAINPID is better, because
@@ -130,7 +132,7 @@ After=network.target remote-fs.target nss-lookup.target
 
 [Service]
 Type=forking
-PIDFile=/srv/{{ app }}/httpd.pid
+PIDFile=/run/{{ app }}/httpd.pid
 ExecStart=/srv/{{ app }}/start
 ExecReload=/srv/{{ app }}/reload
 ExecStop=/srv/{{ app }}/stop
@@ -143,3 +145,8 @@ TimeoutStopSec=5
 [Install]
 WantedBy=multi-user.target
 ```
+
+## Timers
+
+Timers consist of a service and the timer itself. The timer unit file cannot
+have many things, e.g. `SyslogIdentifier`.

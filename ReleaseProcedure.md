@@ -66,5 +66,9 @@ Make sure you promote-docker.sh if you are updating beta.
 If there are no celery workers running after restart check the logs:
 
 ```sh
-# journalctl -u sirepo -S -120s
+journalctl -u sirepo -S -120s
+journalctl -t sirepo -S -120s
 ```
+
+You need to look at both `-u` (`--unit=UNIT`) and `-t` (`--identifier=SYSLOG_IDENTIFIER`), because the
+SyslogIdentifier is `systemd` for standard output and error.

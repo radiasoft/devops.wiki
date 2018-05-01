@@ -20,9 +20,18 @@ The only complicated procedure is Sirepo:
 For Jupyter:
 
 1. Run one of the following, depending on what you changed:
-  - bash /srv/rsconf/update-beta.sh jupyter
+   - bash /srv/rsconf/update-beta.sh jupyter
   - bash /srv/rsconf/update-beta.sh jupyterhub
 1. Test services are functioning properly
+
+For Bivio apps:
+
+Provide the list of apps and/or `Bivio` and/or `bivio-perl` to `update-beta.sh`,
+e.g. to update `Bivio` and `BivioOrg` simultaneously:
+
+```sh
+bash /srv/rsconf/update-beta.sh BivioOrg Bivio
+```
 
 ## Updating radiasoft/beamsim
 

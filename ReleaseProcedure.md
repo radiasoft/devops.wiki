@@ -33,6 +33,8 @@ e.g. to update `Bivio` and `BivioOrg` simultaneously:
 bash /srv/rsconf/update-beta.sh BivioOrg Bivio
 ```
 
+Works the same for alpha.
+
 ## Updating radiasoft/beamsim
 
 Base image is radiasoft/python2. Make sure to update the simulation code versions

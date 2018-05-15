@@ -33,7 +33,7 @@ e.g. to update `Bivio` and `BivioOrg` simultaneously:
 bash /srv/rsconf/update-beta.sh BivioOrg Bivio
 ```
 
-Works the same for alpha.
+Works the same for alpha and prod.
 
 ## Updating radiasoft/beamsim
 

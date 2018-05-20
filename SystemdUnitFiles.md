@@ -131,11 +131,17 @@ Description={{ app }}
 After=network.target remote-fs.target nss-lookup.target
 
 [Service]
+# Tested on CentOS 7, and it does have the localtime stat problem
+# https://blog.packagecloud.io/eng/2017/02/21/set-environment-variable-save-thousands-of-system-calls/
+Environment=TZ=:/etc/localtime
 Type=forking
 PIDFile=/run/{{ app }}/httpd.pid
 ExecStart=/srv/{{ app }}/start
 ExecReload=/srv/{{ app }}/reload
 ExecStop=/srv/{{ app }}/stop
+# Creates directory in /run owned by User for PIDFile
+RuntimeDirectory={{ app }}
+SyslogIdentifier={{ app }}
 KillMode=process
 # SIGCONT is ignored by httpd to allow ExecStop to do its job.
 KillSignal=SIGCONT

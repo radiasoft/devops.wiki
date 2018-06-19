@@ -1,4 +1,4 @@
-### Saltstack
+### Ansible
 
 I'm finding Ansible to be a pain. for the some of the same reasons as [[Salt]].
 

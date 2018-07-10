@@ -37,7 +37,7 @@ Click on the `Next Step >>` button.
 ### Send mail through your SMTP server
 
 Another gold popup will ask you to enter some information about the
-`SMTP server`, which is `mta.bivio.biz`. The `Username` is your Radiasoft
+`SMTP server`, which is `mta.bivio.biz` (*not* mta.bivio.**us**). The `Username` is your Radiasoft
 email address, and the `Password` will have been given to you:
 
 ![Setup SMTP](i/gmail-smtp.gif)

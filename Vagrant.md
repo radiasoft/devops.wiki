@@ -90,6 +90,8 @@ On the Mac, XQuartz automatically sets your `$DISPLAY` variable.
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * [Vagrant](https://www.vagrantup.com/downloads.html)
 
+NOTE: Known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install.
+
 You should install the `vagrant-vbguest` plugin. Once vagrant is installed, run:
 
 ```sh

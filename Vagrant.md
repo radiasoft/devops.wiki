@@ -172,7 +172,7 @@ sudo arp -a -d
 
 ### timesyncd
 
-You will need ntp synchronization:
+On windows, you will need ntp synchronization:
 
 ```bash
 sudo su -

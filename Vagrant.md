@@ -1,5 +1,14 @@
 # Vagrant Notes
 
+## Setting Timezone
+
+VMs are configured to display in UTC, but you can display the time by modifying ~/.post_bivio_bashrc:
+
+```sh
+echo export TZ=America/Denver >> ~/.post_bivio_bashrc
+. ~/.bashrc
+```
+
 ## Starting Vagrant Manually
 
 On Windows, you will have to start your Vagrant VM manually. You can
@@ -91,6 +100,18 @@ On the Mac, XQuartz automatically sets your `$DISPLAY` variable.
 * [Vagrant](https://www.vagrantup.com/downloads.html)
 
 NOTE: Known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install.
+
+### Automated install
+
+The easiest way to get a Sirepo development environment on a Mac is:
+
+```sh
+curl radia.run | bash -s vagrant-sirepo-dev
+```
+
+You still have to install Vagrant and VirtualBox. The script will create the VM and install a number of (not all) codes required by Sirepo. It will workaround a number of problems with time syncing, audio, etc. It wil
+
+### Manual steps
 
 You should install the `vagrant-vbguest` plugin. Once vagrant is installed, run:
 

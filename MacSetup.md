@@ -27,6 +27,7 @@ radia_run vagrant-sirepo-dev
 Admin:
 - [ ] email alias
 - [ ] email smtp
+- [ ] add to dev and staff
 - [ ] github
 - [ ] skype
 - [ ] hangouts

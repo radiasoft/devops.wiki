@@ -2,7 +2,7 @@
 - [ ] VirtualBox
 - [ ] Vagrant
 - [ ] iTerm (optional)
-- [ ] setup home
+- [ ] setup home and vagrant
 
 ```sh
 curl radia.run | bash -s home

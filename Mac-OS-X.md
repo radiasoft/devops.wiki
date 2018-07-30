@@ -1,3 +1,4 @@
+# Mac OS X Hints
 ### Bootable Linux USB
 
 How to create a bootable USB:

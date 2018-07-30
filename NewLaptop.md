@@ -16,3 +16,7 @@ Admin:
 - [ ] github
 - [ ] skype
 - [ ] hangouts
+
+Paul says later:
+- [ ] ownCloud
+- [ ] Slack

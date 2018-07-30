@@ -2,13 +2,16 @@
 
 ## Follow initial setup
 
-Go through the normal setup process to create your account.
+Go through the normal setup process to create your account. Then encrypt laptop:
+
+- [ ] [[MacFileVault]]
 
 Do not load any other software yet.
 
-## Install Programs
-- [ ] [[MacFileVault]]
+## Install
 - [ ] Chrome
+- [ ] [Setup Gmail](GMail)
+
 - [ ] VirtualBox
 - [ ] Vagrant
 - [ ] iTerm (optional)
@@ -19,6 +22,7 @@ curl radia.run | bash -s home
 . ~/.bashrc
 radia_run vagrant-sirepo-dev
 ```
+
 
 Admin:
 - [ ] email alias

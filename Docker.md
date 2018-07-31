@@ -80,14 +80,15 @@ This should only be done inside a virtual machine, because Docker is not secure 
 user (allows privilege escalation attacks). However, this is very convenient if you are running
 with Vagrant.
 
-Do this one time as root:
+Do this one time as the user to be able to run Docker:
 
 ```bash
-gpasswd -a $USER docker
-sudo service docker restart
+$ sudo gpasswd -a $USER docker
+$ sudo service docker restart
+$ logout
 ```
 
-Then exit your login shell so you get the new group privileges when you login. You should see something like:
+Log back in to get the new group privileges. You should see something like this:
 
 ```bash
 $ groups
@@ -97,7 +98,7 @@ vagrant docker
 You can also put a password on the `docker` group:
 
 ```bash
-# gpasswd docker
+$ sudo gpasswd docker
 New Password:
 ```
 
@@ -107,28 +108,6 @@ Then as an order user:
 $ newgrp docker
 Password:
 ```
-
-### CentOS 7 Atomic
-
-In order to properly setup shared volumes and network forwarding, you have to:
-
-```bash
-groupadd -g 1000 vagrant
-useradd -u 1000 -g vagrant vagrant
-chcon -Rt svirt_sandbox_file_t /home/vagrant
-echo net.ipv4.ip_forward=1 > /etc/sysctl.d/50-bivio-docker.conf
-echo NAME.bivio.biz > /etc/hostname
-reboot
-```
-
-### Fedora 23
-
-We couldn't get Fedora 23 going with OverlayFS. It corrupts files.
-
-[[http://www.projectatomic.io/blog/2015/06/notes-on-fedora-centos-and-docker-storage-drivers/]]
-
-[Our salt config](https://github.com/radiasoft/salt-conf)
-initializes with the storage driver (except on Vagrant/VirtualBox).
 
 ### VOLUME in existing images
 

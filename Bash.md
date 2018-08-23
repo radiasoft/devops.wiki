@@ -29,6 +29,10 @@ C.
 
 Imports can then just use `source` (`.`).
 
+### Debugging
+
+`declare -g` is the way you should declare global variables. If you don't, it's like `local`, and you'll get unbound variable errors if you source the file in a function.
+
 ### Problems
 
 Bug in unbound variables?

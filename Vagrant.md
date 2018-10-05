@@ -204,7 +204,21 @@ systemctl enable systemd-timesyncd.service
 systemctl start systemd-timesyncd.service
 ```
 
-### Dump vm info
+## Installing Vagrant on CentOS 7
+
+Commands run as root:
+
+```sh
+yum-config-manager --add-repo http://download.virtualbox.org/virtualbox/rpm/rhel/virtualbox.repo
+yum makecache fast
+yum install kernel-devel
+yum install VirtualBox-5.2
+usermod -a -G vboxusers <you>
+yum install https://releases.hashicorp.com/vagrant/2.1.5/vagrant_2.1.5_x86_64.rpm
+```
+
+
+## Dump vm info
 
 ```
 vboxmanage showvminfo 'my_vm'
@@ -240,7 +254,7 @@ service `nfslock` is started, and no amount of fiddling seemed to fix this.
 
 When you reload, you'll be prompted to sudo on the host so that it can modify /etc/exports.
 
-### VirtualBox setup private network
+## VirtualBox setup private network
 
 List the interfaces:
 
@@ -276,7 +290,7 @@ I'd recommend using a block, say, `z10`, `z11`, and `z12` to setup a cluster ass
 that way you can have different blocks (up to z50 right now) for the different hosts. You can also use these
 IPs for Docker, which is why they are `zN` and not `vN`.
 
-#### Windows 8.1 Configuring Host Adapter
+### Windows 8.1 Configuring Host Adapter
 
 Little arrow in the lower left to get to Apps
 
@@ -321,7 +335,7 @@ Ta Da! You can connect to another vagrant box on 10.10.10.20 (z20.bivio.biz):
 
 ![Connected to z20.bivio.biz, PetShop App](i/win-8.1-nic2-8.png)
 
-### Fixing VirtualBox Guest Additions
+## Fixing VirtualBox Guest Additions
 
 You might get the error message you can't load "guest additions".  vboxvfs isn't loading so you need to
 reload the guest additions on the VM.  Here's what you do:
@@ -332,7 +346,7 @@ On your the host, run this command. It will update the kernel, reload, and then 
 curl https://raw.githubusercontent.com/radiasoft/devops/master/bin/fixup-docker.sh | sh
 ```
 
-### Reassociating Vagrant with VirtualBox VM
+## Reassociating Vagrant with VirtualBox VM
 
 Sometimes vagrant screws up and deletes the files in `.vagrant` in the vagrant instance directory. The VM
 is still there in VirtualBox, you just have to reattach it.
@@ -413,7 +427,7 @@ cd ~vagrant/bdev
 vagrant status
 ```
 
-#### Resize Windows 8 Disk
+## Resize Windows 8 Disk
 
 Resize the VBox disk:
 
@@ -440,7 +454,7 @@ https://github.com/openshift/training/issues/193
 
 Manually starting `ifup eth1` works.
 
-### Mac OS X with Thunderbolt Display
+## Mac OS X with Thunderbolt Display
 
 Turn off audio if you have a Thunderbolt Display, e.g.
 

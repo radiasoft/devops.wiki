@@ -2,7 +2,7 @@
 
 
 ## Show
-
+```
 show interface managementethernet 0/0
 sh int m 0/0
 
@@ -19,19 +19,19 @@ show int switch te 0/17
 show vlan
 
 interface range
-
+```
 ## Glossary
 
-route process module (RPM)
-switch fabric module (SFM)
+* route process module (RPM)
+* switch fabric module (SFM)
 
 # Aliases
 
-en enable
-con configure
-int interface
-m managementethernet
-sh show
+* en enable
+* con configure
+* int interface
+* m managementethernet
+* sh show
 
 # diag
 
@@ -57,7 +57,6 @@ mxl0>en
 
 mxl0#con
 mxl0(conf)#
-```
 
 management route 0.0.0.0/0 192.168.2.1
 interface ManagementEthernet 0/0
@@ -67,7 +66,7 @@ ip domain-lookup
 ! ssh has some issue that the console doesn't so disable
 no ip ssh server enable
 login statistics enable
-
+```
 nor all 802.1p markings on incoming switched traffic on an interface (from INTERFACE mode) or on all interfaces (from CONFIGURATION mode). A CONFIGURATION mode entry supersedes an INTERFACE mode entry.
 
 http://www.dell.com/support/manuals/us/en/19/poweredge-m-io-aggregator/mioa_cli_9.9.0.0_pub/service-class-dynamic-dot1p

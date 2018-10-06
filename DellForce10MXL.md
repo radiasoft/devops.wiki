@@ -134,12 +134,14 @@ no tagged te 0/1-32
 
 In a standard STP environment, issue the show spanning-tree 0 interface gigabitinterface [unit/port] command to determine the STP characteristics of a port.
 
+```
 show spanning-tree 0 interface gigabitinterface 0/1
 show spanning-tree rstp interface gigabitinterface [unit/port]
-
+```
 
 # setup stack and 40gbe
 
+```
 boot system stack-unit 0 primary system: A:
 boot system stack-unit 0 secondary system: B:
 redundancy auto-synchronize full
@@ -211,7 +213,7 @@ reload-type
 boot-type normal-reload
 
 end
-
+```
 
 # ssh hanging
 
@@ -248,7 +250,7 @@ https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/ne
 14251 files, 307760 used, 1520292 free (2668 frags, 189703 blocks, 0.1% fragmentation)
 
 
-
+```
 show system stack-ports
 show system brief
 
@@ -408,7 +410,7 @@ show config
 show interface
 
 show ip interface
-
+```
 
 # Enabling a Physical Interface
 After determining the type of physical interfaces available, to enable and con gure the interfaces, enter INTERFACE mode by using the interface interface slot/port command.

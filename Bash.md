@@ -61,7 +61,7 @@ Here is an example of a modern Bash script:
 
 ```bash
 #!/bin/bash
-set -e -o pipefail
+set -euo pipefail
 vdi=$1
 VBoxManage list hdds | while read l; do
     if [[ ! $l =~ ^[^:]+:[[:space:]]*(.+) ]]; then

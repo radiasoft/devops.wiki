@@ -60,45 +60,42 @@ http://mywiki.wooledge.org/BashPitfalls
 Here is an example of a modern Bash script:
 
 ```bash
-#!/bin/bash
 set -euo pipefail
-vdi=$1
-VBoxManage list hdds | while read l; do
-    if [[ ! $l =~ ^[^:]+:[[:space:]]*(.+) ]]; then
-        continue
-    fi
-    if [[ UUID == $BASH_REMATCH[1] ]]; then
-        u=BASH_REMATCH[2]
-    elif [[ Location == $BASH_REMATCH[1] && $vdi == $BASH_REMATCH[2] ]]; then
-        uuid=$u
+vdi=$(realpath -e "${1:?usage: $0 virtual-device-id}")
+uuid_re='^UUID: *(.+)'
+file_re='^Location: *(.+)'
+VBoxManage list hdds | expand | while IFS= read -r l; do
+    if [[ $l =~ $uuid_re ]]; then
+        u=${BASH_REMATCH[1]}
+    elif [[ $l =~ $file_re && ${BASH_REMATCH[1]} == $vdi ]]; then
+        VBoxManage closemedium disk "$u" --delete
         break
     fi
 done
-if [[ -n $uuid ]]; then
-    VBoxManage closemedium disk "$uuid" --delete
-fi
 ```
 
 And, in Python:
 
 ```python
+import os.path
 import re
 import subprocess
-vdi = sys.argv[1].lower()
+import sys
+assert len(sys.argv) > 1, \
+    'usage: {} virtual-device-id'.format(sys.argv[0])
+vdi = os.path.abspath(sys.argv[1])
+assert os.path.exists(vdi), \
+    '{}: file does not exist'.format(vdi)
+uuid_re = re.compile(r'^UUID:\s*(.+)')
+file_re = re.compile(r'^Location:\s*' + re.escape(vdi) + '$')
 o = subprocess.check_output(['VBoxManage', 'list', 'hdds'])
-uuid = None
 for l in o.splitlines():
-    m = re.search(r'^([^:]+):\s*(.+)', l)
-    if not m:
-        continue
-    t = m.group(1).lower()
-    if t == 'uuid':
-        u = m.group(2)
-    elif t == 'location' and vdi == m.group(2).lower():
-        uuid = u
+    m = uuid_re.search(l)
+    if m:
+        u = m.group(1)
+    elif file_re.search(l):
+        subprocess.check_call(['VBoxManage', 'closemedium', 'disk', u, '--delete'])
         break
-if uuid:
-    subprocess.check_call(['VBoxManage', 'closemedium', 'disk', uuid, '--delete']);
 ```
     
 And, in Perl:
@@ -106,20 +103,25 @@ And, in Perl:
 ```perl
 use strict;
 use warnings;
-my($file_re) = qr{^Location:\s*\Q$ARGV[1]\E$}i;
-my($uuid, $u);
-foreach my $x (`VBoxManage list hdds`) {
-    chomp($x);
-    if ($x =~ /^UUID:\s*(\S+)/i) {
+use File::Spec ();
+die("usage: $0 virtual-device-id\n")
+    unless $ARGV[0];
+my($vdi) = File::Spec->rel2abs($ARGV[0]);
+my($uuid_re) = qr{^UUID:\s*(.+)};
+my($file_re) = qr{^Location:\s*\Q$vdi\E$}i;
+my($u);
+foreach my $l (`VBoxManage list hdds`) {
+    chomp($l);
+    if ($l =~ $uuid_re) {
         $u = $1;
     }
-    elsif ($x =~ $file_re) {
-        $uuid = $u;
-        last;
+    elsif ($l =~ $file_re) {
+        my($c) = [qw(VBoxManage closemedium disk), $u, '--delete'];
+        my($e) = system($c);
+        die("@$c: exit=$e\n")
+            unless $e == 0;
+        last
     }
-}
-if ($uuid) {
-    system([qw(VBoxManage closemedium disk), $uuid, '--delete']);
 }
 ```
 
@@ -127,3 +129,13 @@ The are some subtle differences between the various implementations,
 but they all do the same thing. The differences can be subtle, e.g.
 the Bash version doesn't compare the file insensitively and the
 Perl version doesn't check the result of the VBoxManage calls.
+
+### Mac OS X differences
+
+Mac OS X is stuck on version 3.2.57. Here are some differences:
+
+* ${foo,,} (make lower case) not supported
+* [[ $a
+    && $b ]] requires backslashes:
+  [[ $a \
+    && $b ]]

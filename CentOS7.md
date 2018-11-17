@@ -440,6 +440,51 @@ mkdir -m 700 -p $mount
 mount $mount
 ```
 
+## Extending LVM/crypt/RAID
+
+Figure out which devices, but physical slot (lssci) and the new mdadm device name:
+
+```sh
+lsblk -o +UUID
+lsscsi
+mdadm --detail --scan
+```
+
+Create the mirror with mdadm device name (e.g. `6`) and devices (e.g. `sdj` and `sdk`):
+
+```sh
+mdadm --create --verbose --metadata 1.2 /dev/md/6 --level=1 --raid-devices=2 /dev/sdj /dev/sdk
+```
+
+Find the UUID of the new device and add to mdadm.conf:
+
+```sh
+mdadm --detail --scan
+emacs /etc/mdadm.conf
+```
+
+Create the luks device:
+
+```sh
+keyfile=/etc/luks/bkp
+cryptsetup luksOpen --key-file=/etc/luks/bkp /dev/md/6 luks-md6
+cryptsetup luksFormat --type luks2 /dev/md/6 /etc/luks/bkp
+```
+
+Add UUID and device to `/etc/crypttab`:
+
+```sh
+lsblk -o +UUID|grep md6.*raid
+emacs /etc/crypttab
+```
+
+Create pv and add to vg:
+
+```sh
+pvcreate /dev/mapper/luks-md6
+vgextend bkp /dev/mapper/luks-md6
+```
+
 ## Removing LVM/crypt/RAID
 
 To unwind a mounted LVM on top an ecrypted RAID:

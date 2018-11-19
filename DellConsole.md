@@ -9,11 +9,14 @@ at the data center. That's practical for initializing the
 chassis management controller (CMC), but not useful otherwise. Obviously,
 it's good in a panic, too.
 
-The best remote way to connect to m620s is via the Java Console.
+The best remote way to connect to m620s is via the Java Console. You connect by:
 
-We've enacpsulated all the m620 setup code
-in [idrac-m620-setup.sh](https://raw.githubusercontent.com/radiasoft/devops/master/bin/idrac-m620-setup.sh), which is a sequence of
-functions you can selectively execute, including `ra`.
+```sh
+idrac_console fnl99
+```
+
+This will prompt you for a password.
+
 
 ### Java Console
 
@@ -52,6 +55,12 @@ to the point where you have to hard reboot.
 going on, but you have to reboot.
 
 Dell has said that it is better to use Windows for the Java Console.
+
+### idrac-m620-setup.sh
+
+We've enacpsulated all the m620 setup code
+in [idrac-m620-setup.sh](https://raw.githubusercontent.com/radiasoft/devops/master/bin/idrac-m620-setup.sh), which is a sequence of
+functions you can selectively execute, including `ra`.
 
 ### Serial over LAN (SOL) Console
 

@@ -1,22 +1,192 @@
 # CentOS7
 
-##
+## Kickstart
 
-You need to setup the following:
+Edit `/etc/dhcpd/dhcpd.conf` on the dhcpd server and restart:
 
-1. Network: IPv4 manual; DNS 8.8.8.8; Search bivio.biz; (Do not set hostname.)
-1. Software: Minimal install
-1. Disk: Maybe need to reclaim space if machine was installed already. Use automatic partitioning.
-1. Begin installation
-1. Root: set password. Do not create any users.
-
-After the install, init rsonf with key.
-
-set the hostname and install salt:
-
-```bash
-curl radia.run | bash -s /rsconf
+```sh
+# Add next-server and filename lines (search in file)
+systemctl restart dhcpd
 ```
+
+Reboot target machine.
+
+## Post installation
+
+On host change root password & add luks key on root device (/dev/md1 or /dev/sda2):
+
+```sh
+passwd
+cryptsetup luksAddKey <rootdev>
+```
+
+On rsconf master:
+
+```sh
+bash /srv/rsconf/run.sh host init <host>
+```
+
+On host, copy the output from host init (search back in history) and run:
+
+```sh
+install -m 600 /dev/stdin /root/.netrc <<'EOF'
+machine <snip>
+EOF
+curl <snip>
+reboot
+```
+
+After reboot on host:
+
+```sh
+cat /dev/null > ~/.bash_history
+cryptsetup luksRemoveKey <rootdev>
+# enter temporary key
+curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
+```
+
+## Removing LVM/crypt/RAID (reinstalling with kickstart)
+
+You will have to do this if the kickstart fails, because it
+has started `md` on a drive(s).
+
+```sh
+mdadm --stop /dev/md/3
+mdadm --zero-superblock /dev/sda
+mdadm --zero-superblock /dev/sdb
+dd bs=512 if=/dev/zero count=2048 of=/dev/sda
+dd bs=512 if=/dev/zero count=2048 of=/dev/sda seek=$((`blockdev --getsz /dev/sda` - 2048))
+dd bs=512 if=/dev/zero count=2048 of=/dev/sdb
+dd bs=512 if=/dev/zero count=2048 of=/dev/sdb seek=$((`blockdev --getsz /dev/sdb` - 2048))
+```
+
+To completely unwind a mounted LVM on top an encrypted RAID:
+
+```sh
+umount /scratch
+lvremove /dev/mapper/nfs-scratch
+vgremove nfs
+pvremove /dev/mapper/luks-nfs
+cryptsetup remove /dev/mapper/luks-nfs
+mdadm --stop /dev/md/3
+mdadm --zero-superblock /dev/sda
+mdadm --zero-superblock /dev/sdb
+```
+
+## Setting up an encrypted RAID disk
+
+Mirrors should be setup with two drives each. If you setup a mirror with --num-devices=4,
+say, it will be 4 copies of the same data, not 2x2. You need RAID1+0 (RAID10) for spanning multiple
+drives in a mirror, but this will stripe the encrypted data, which means in a catastrophe, you'll
+never be able to recover anything. Rather, setup mirror pairs, encrypt them, create physical volumes (PVs),
+and then form into a single volume group. Reference: https://linuxgazette.net/140/pfeiffer.html
+
+Find the devices:
+
+```sh
+lsblk -o +UUID
+lsscsi
+```
+
+Create the RAID array(s):
+
+```sh
+mdadm --create --verbose --metadata 1.2 /dev/md/3 --level=1 --raid-devices=2 /dev/sda /dev/sdb
+mdadm --create --verbose --metadata 1.2 /dev/md/4 --level=1 --raid-devices=2 /dev/sdc /dev/sdd
+# update /etc/mdadm.conf by hand (eliminating name=, confusing and unnecessary)
+mdadm --detail --scan >> /etc/mdadm.conf
+emacs /etc/mdadm.conf
+cat /proc/mdstat
+```
+
+Wait for RAID array to be completely rebuilt.
+
+Encrypt each RAID disk with the same key and create PVs:
+
+```sh
+vgname=nfs
+mkdir -m 700 -p /etc/luks
+keyfile=/etc/luks/$vgname
+emacs $keyfile
+# remove newline or create another way
+tr -d '\012' < $keyfile | dd of=$keyfile
+cryptsetup luksFormat --type luks2 /dev/md/3 $keyfile
+cryptsetup luksFormat --type luks2 /dev/md/4 $keyfile
+cryptsetup luksOpen --key-file=$keyfile /dev/md/3 luks-md3
+cryptsetup luksOpen --key-file=$keyfile /dev/md/4 luks-md4
+pvcreate /dev/mapper/luks-md3
+pvcreate /dev/mapper/luks-md4
+```
+
+Update `/etc/crypttab` with keyfile:
+
+```sh
+lsblk -o +UUID
+set
+echo "luks-md3 UUID=<uuid> $keyfile" >> /etc/crypttab
+echo "luks-md4 UUID=<uuid> $keyfile" >> /etc/crypttab
+```
+
+Create the volume group and logical volumes and mount
+
+```sh
+vgname=nfs
+lvname=jupyterhub
+mount=/srv/$lvname
+vgcreate $vgname /dev/mapper/luks-md3 /dev/mapper/luks-md4
+lvcreate -L 4TB $vgname -n $lvname
+mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
+echo "/dev/mapper/$vgname-$lvname $mount xfs defaults 0 0" >> /etc/fstab
+mkdir -m 700 -p $mount
+mount $mount
+```
+
+## Extending LVM/crypt/RAID
+
+Figure out which devices, but physical slot (lssci) and the new mdadm device name:
+
+```sh
+lsblk -o +UUID
+lsscsi
+mdadm --detail --scan
+```
+
+Create the mirror with mdadm device name (e.g. `6`) and devices (e.g. `sdj` and `sdk`):
+
+```sh
+mdadm --create --verbose --metadata 1.2 /dev/md/6 --level=1 --raid-devices=2 /dev/sdj /dev/sdk
+```
+
+Find the UUID of the new device and add to mdadm.conf:
+
+```sh
+mdadm --detail --scan
+emacs /etc/mdadm.conf
+```
+
+Create the luks device:
+
+```sh
+keyfile=/etc/luks/bkp
+cryptsetup luksOpen --key-file=/etc/luks/bkp /dev/md/6 luks-md6
+cryptsetup luksFormat --type luks2 /dev/md/6 /etc/luks/bkp
+```
+
+Add UUID and device to `/etc/crypttab`:
+
+```sh
+lsblk -o +UUID|grep md6.*raid
+emacs /etc/crypttab
+```
+
+Create pv and add to vg:
+
+```sh
+pvcreate /dev/mapper/luks-md6
+vgextend bkp /dev/mapper/luks-md6
+```
+
+# OTHER NOTES
 
 ## WiFi
 
@@ -72,7 +242,7 @@ You should use ctrl-alt-F1 in X11 to get to the tmux screen.
 * ctrl-b 2 gets to the shell window
 * /tmp/anaconda.log will help debug kickstart
 
-## Kickstart
+## Kickstart on USB
 
 An easy kickstart is to name a USB key `OEMDRV` and put a `ks.cfg` in the
 root directory. This doesn't work on Mac OS, because it writes illegal
@@ -337,172 +507,3 @@ keyword and then type control-X to initiate the boot:
 ![Step 1: boot menu](CentOS7-single-1-boot.png)
 ![Step 2: edit "e"](CentOS7-single-2-edit.png)
 ![Step 3: add "single"](CentOS7-single-3-single.png)
-
-## Post installation
-
-On host change root password & add luks key on root device (/dev/md1 or /dev/sda2):
-
-```sh
-passwd
-cryptsetup luksAddKey <rootdev>
-```
-
-On rsconf master:
-
-```sh
-bash /srv/rsconf/run.sh host init <host>
-```
-
-On host, copy the output from host init (search back in history) and run:
-
-```sh
-install -m 600 /dev/stdin /root/.netrc <<'EOF'
-machine <snip>
-EOF
-curl <snip>
-reboot
-```
-
-After reboot on host:
-
-```sh
-cat /dev/null > ~/.bash_history
-cryptsetup luksRemoveKey <rootdev>
-# enter temporary key
-curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
-```
-
-## Setting up an encrypted RAID disk
-
-Mirrors should be setup with two drives each. If you setup a mirror with --num-devices=4,
-say, it will be 4 copies of the same data, not 2x2. You need RAID1+0 (RAID10) for spanning multiple
-drives in a mirror, but this will stripe the encrypted data, which means in a catastrophe, you'll
-never be able to recover anything. Rather, setup mirror pairs, encrypt them, create physical volumes (PVs),
-and then form into a single volume group. Reference: https://linuxgazette.net/140/pfeiffer.html
-
-Find the devices:
-
-```sh
-lsblk -o +UUID
-lsscsi
-```
-
-Create the RAID array(s):
-
-```sh
-mdadm --create --verbose --metadata 1.2 /dev/md/3 --level=1 --raid-devices=2 /dev/sda /dev/sdb
-mdadm --create --verbose --metadata 1.2 /dev/md/4 --level=1 --raid-devices=2 /dev/sdc /dev/sdd
-# update /etc/mdadm.conf by hand (eliminating name=, confusing and unnecessary)
-mdadm --detail --scan >> /etc/mdadm.conf
-emacs /etc/mdadm.conf
-cat /proc/mdstat
-```
-
-Wait for RAID array to be completely rebuilt.
-
-Encrypt each RAID disk with the same key and create PVs:
-
-```sh
-vgname=nfs
-mkdir -m 700 -p /etc/luks
-keyfile=/etc/luks/$vgname
-emacs $keyfile
-# remove newline or create another way
-tr -d '\012' < $keyfile | dd of=$keyfile
-cryptsetup luksFormat --type luks2 /dev/md/3 $keyfile
-cryptsetup luksFormat --type luks2 /dev/md/4 $keyfile
-cryptsetup luksOpen --key-file=$keyfile /dev/md/3 luks-md3
-cryptsetup luksOpen --key-file=$keyfile /dev/md/4 luks-md4
-pvcreate /dev/mapper/luks-md3
-pvcreate /dev/mapper/luks-md4
-```
-
-Update `/etc/crypttab` with keyfile:
-
-```sh
-lsblk -o +UUID
-set
-echo "luks-md3 UUID=<uuid> $keyfile" >> /etc/crypttab
-echo "luks-md4 UUID=<uuid> $keyfile" >> /etc/crypttab
-```
-
-Create the volume group and logical volumes and mount
-
-```sh
-vgname=nfs
-lvname=jupyterhub
-mount=/srv/$lvname
-vgcreate $vgname /dev/mapper/luks-md3 /dev/mapper/luks-md4
-lvcreate -L 4TB $vgname -n $lvname
-mkfs -t xfs -n ftype=1 /dev/mapper/$vgname-$lvname
-echo "/dev/mapper/$vgname-$lvname $mount xfs defaults 0 0" >> /etc/fstab
-mkdir -m 700 -p $mount
-mount $mount
-```
-
-## Extending LVM/crypt/RAID
-
-Figure out which devices, but physical slot (lssci) and the new mdadm device name:
-
-```sh
-lsblk -o +UUID
-lsscsi
-mdadm --detail --scan
-```
-
-Create the mirror with mdadm device name (e.g. `6`) and devices (e.g. `sdj` and `sdk`):
-
-```sh
-mdadm --create --verbose --metadata 1.2 /dev/md/6 --level=1 --raid-devices=2 /dev/sdj /dev/sdk
-```
-
-Find the UUID of the new device and add to mdadm.conf:
-
-```sh
-mdadm --detail --scan
-emacs /etc/mdadm.conf
-```
-
-Create the luks device:
-
-```sh
-keyfile=/etc/luks/bkp
-cryptsetup luksOpen --key-file=/etc/luks/bkp /dev/md/6 luks-md6
-cryptsetup luksFormat --type luks2 /dev/md/6 /etc/luks/bkp
-```
-
-Add UUID and device to `/etc/crypttab`:
-
-```sh
-lsblk -o +UUID|grep md6.*raid
-emacs /etc/crypttab
-```
-
-Create pv and add to vg:
-
-```sh
-pvcreate /dev/mapper/luks-md6
-vgextend bkp /dev/mapper/luks-md6
-```
-
-## Removing LVM/crypt/RAID
-
-To unwind a mounted LVM on top an ecrypted RAID:
-
-```sh
-umount /scratch
-lvremove /dev/mapper/nfs-scratch
-vgremove nfs
-pvremove /dev/mapper/luks-nfs
-cryptsetup remove /dev/mapper/luks-nfs
-mdadm --stop /dev/md/3
-mdadm --zero-superblock /dev/sda
-mdadm --zero-superblock /dev/sdb
-```
-
-You may also have [to wipe the first and last MBs](https://unix.stackexchange.com/a/14051):
-
-```sh
-dd bs=512 if=/dev/zero count=2048 of=/dev/sdX
-dd bs=512 if=/dev/zero count=2048 of=/dev/sdX seek=$((`blockdev --getsz /dev/sdX` - 2048))
-```

@@ -1,5 +1,28 @@
 # CentOS7
 
+## yum update
+
+Before you run yum update, you should probably stop services, e.g.
+
+```sh
+systemtl stop jupyterhub
+```
+
+Then run and reboot:
+
+```sh
+yum update -y
+reboot
+```
+
+You'll need to [reconnect to the idrac_console](DellConsole).
+
+After reboot, remove the old kernel:
+
+```sh
+yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
+```
+
 ## Kickstart
 
 Edit `/etc/dhcpd/dhcpd.conf` on the dhcpd server and restart:

@@ -2,7 +2,7 @@
 
 Some hints
 
-## Finding a message
+## Finding a deferred message
 
 ```sh
 postqueue -p | less
@@ -15,3 +15,8 @@ postsuper -h $f
 postcat -qbh $f | /usr/sbin/sendmail foo@example.com
 ```
 
+## Deleting a deferred message
+
+```sh
+postsuper -d abcdefghij
+```

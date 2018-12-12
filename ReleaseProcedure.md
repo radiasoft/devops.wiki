@@ -35,14 +35,6 @@ bash /srv/rsconf/update-beta.sh BivioOrg Bivio
 
 Works the same for alpha and prod.
 
-## Updating radiasoft/beamsim
-
-Base image is radiasoft/python2. Make sure to update the simulation code versions
-in
-[download/installers/code/codes](https://github.com/radiasoft/download/tree/master/installers/code/codes).
-Sometimes there's a commit SHA and other times a release. Some codes are a locally
-copied binary. You need to know why you are updating `beamsim` in order to know which file to update.
-
 ## Build Images
 
 Images are built on apa1 (except owncloud, see above):

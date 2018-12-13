@@ -1,44 +1,9 @@
 ### Install Docker
 
-Visit [[http://download.fedoraproject.org/pub/epel/6/i386/repoview/epel-release.html]]
-and get link for epel-release-*.rpm
+Easiest way in Fedora VM:
 
-```
-rpm -U http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
-yum -y install docker-io
-chkconfig --add docker
-service docker start
-```
-
-### Building bivio:centos6
-
-```
-docker pull centos:centos6
-wget <repo>centos6-post.sh
-perl -pi -e 's/^reboot//g' centos6-post.sh
-cat > Dockerfile << 'EOF'
-FROM centos:centos6
-MAINTAINER Bivio Software <software@bivio.biz>
-ADD . /cfg
-RUN yum -y install wget screen
-RUN sh /cfg/centos6-post.sh
-EOF
-docker build --tag=bivio:centos6 . > err 2>&1&
-tail -f err
-tar="bivio-centos6.docker"
-docker save bivio:centos6 > $tar
-scp $tar <repo>:/var/bdev
-rm $tar
-```
-
-### Running bivio:centos6
-```
-scp <repo>:/var/bdev/bivio-centos6.docker
-docker load < bivio-centos6.docker
-rm bivio-centos6.docker
-docker run -i -t -v /home/vagrant:/vagrant bivio:centos6 /bin/bash
-curl https://raw.githubusercontent.com/radiasoft/devops/master/bin/fixup-docker.sh | sh
-. /.bashrc
+```sh
+radia_run redhat-docker
 ```
 
 ### Administering
@@ -177,6 +142,6 @@ https://github.com/moby/moby/issues/35995
 
 * NFS hangs "forever" if the subnet is incorrect.
 
-* Swarm Mode: Docker Overlay network occasionally stop working https://github.com/moby/moby/issues/32738 
+* Swarm Mode: Docker Overlay network occasionally stop working https://github.com/moby/moby/issues/32738
 
 * Swarm is having occasional network connection problems between nodes https://github.com/moby/moby/issues/32195

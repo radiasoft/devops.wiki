@@ -48,7 +48,7 @@ show tech-support
 # Connecting to MXL
 
 ```text
-ssh root@10.1.5.254
+ssh root@fnl-cmc1
 connect switch-1
 To exit type CTRL+\
 # may take a while if booting, hit <return>

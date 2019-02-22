@@ -4,9 +4,11 @@ We deploy all applications in containers.
 
 ## Procedure
 
-Until we get a better process, app releases should always involve a GitHub Issue. For Sirepo, we are using
-[sirepo/issues](https://github.com/radiasoft/sirepo/issues), because we are working in a larger team. For
-JupyterHub, just use [devops/issues](https://github.com/radiasoft/devops/issues).
+Until we get a better process, app releases should always involve a
+GitHub Issue. For Sirepo, we are using
+[sirepo/issues](https://github.com/radiasoft/sirepo/issues), because
+we are working in a larger team. For JupyterHub, just use
+[devops/issues](https://github.com/radiasoft/devops/issues).
 
 The only complicated procedure is Sirepo:
 
@@ -27,21 +29,19 @@ For Jupyter:
 For Bivio apps:
 
 Provide the list of apps and/or `Bivio` and/or `bivio-perl` to `update-beta.sh`,
-e.g. to update `Bivio` and `BivioOrg` simultaneously:
+e.g. to update `Bivio` and `Societas` simultaneously:
 
 ```sh
-bash /srv/rsconf/update-beta.sh BivioOrg Bivio
+bash /srv/rsconf/update-beta.sh Societas Bivio
 ```
 
 Works the same for alpha and prod.
 
 ## Build Images
 
-Images are built on apa1 (except owncloud, see above):
+Images are built on fnl1 (except owncloud, see above):
 
 ```sh
-bash /srv/rsconf/build-docker.sh beamsim-part1
-bash /srv/rsconf/build-docker.sh beamsim-part2
 bash /srv/rsconf/build-docker.sh beamsim
 ```
 
@@ -52,17 +52,28 @@ latest. You build other images similarly.
 
 Alpha runs fully on fnl6. Restart the Sirepo services:
 
-You probably don't have to update rabbitmq, the update-alpha.sh or update-beta.sh will restart on all servers.
-Make sure you promote-docker.sh if you are updating beta.
+```sh
+bash /srv/rsconf/build-alpha.sh sirepo
+```
+
+Beta runs on fnl5 and a couple of backends:
+
+```sh
+bash /srv/rsconf/build-alpha.sh sirepo
+```
+
+You probably don't have to update rabbitmq, the update-alpha.sh or
+update-beta.sh will restart on all servers.
 
 ### Debugging Startup Failure
 
 If there are no celery workers running after restart check the logs:
 
 ```sh
-journalctl -u sirepo -S -120s
-journalctl -t sirepo -S -120s
+journalctl -u sirepo -S -2m
+journalctl -t sirepo -S -2m
 ```
 
-You need to look at both `-u` (`--unit=UNIT`) and `-t` (`--identifier=SYSLOG_IDENTIFIER`), because the
-SyslogIdentifier is `systemd` for standard output and error.
+You need to look at both `-u` (`--unit=UNIT`) and `-t`
+(`--identifier=SYSLOG_IDENTIFIER`), because the SyslogIdentifier is
+`systemd` for standard output and error.

@@ -37,19 +37,3 @@ journalctl -S -12h -u societas_night
 ```
 
 You can specify a specific time, but it is awkward to specify last night.
-
-# timedatectl
-
-If you say:
-
-```sh
-timedatectl status
-```
-
-It will *start* NTP which is not something you want with VirtualBox so you will need to:
-
-```sh
-systemctl disable systemd-timedated
-systemctl stop systemd-timedated
-```
-

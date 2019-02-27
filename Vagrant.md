@@ -191,9 +191,82 @@ Clear your arp cache. On Linux and Mac OS X:
 sudo arp -a -d
 ```
 
-### timesyncd
+## VM Time Sync on Mac OS X
 
-On windows, you will need ntp synchronization:
+On the Mac, the time synchronization will happen with the VirtualBox
+guest additions. The curl installer should configure these
+properly. If the time is correct, you are done with this section. 
+
+Sometimes guest additions fail with new versions of VirtualBox. The
+easiest way to check if they are running is to ask systemd:
+
+```sh
+$ systemctl is-active vboxadd
+active
+```
+
+If it doesn't say active, you've got a problem, and you will need to
+reload VirtualBox with `vagrant reload`.
+
+Another problem might be that `chronyd` or `timesyncd` is started by
+systemd via a system update. Check to make sure they aren't running:
+
+```sh
+$ systemctl is-active systemd-timesyncd
+inactive
+$ systemctl is-active chronyd
+inactive
+```
+
+If either of these are active, you need to disable them:
+
+```sh
+$ sudo systemctl stop systemd-timesyncd
+$ sudo systemctl disable systemd-timesyncd
+Removed /etc/systemd/system/multi-user.target.wants/systemd-timesyncd.service.
+$ sudo systemctl stop chronyd
+$ sudo systemctl disable chronyd
+Removed /etc/systemd/system/multi-user.target.wants/chronyd.service.
+```
+
+If the time is still not synchronizing, it could be that the
+VirtualBox configuration is wrong. On the Mac, in the VM directory,
+run:
+
+```sh
+$ VBoxManage guestproperty get $(<.vagrant/machines/default/virtualbox/id) /VirtualBox/GuestAdd/VBoxService/--timesync-set-threshold
+Value: 5000
+$ VBoxManage getextradata $(< .vagrant/machines/default/virtualbox/id) VBoxInternal/Devices/VMMDev/0/Config/GetHostTimeDisabled
+Value: 0
+```
+
+If these values are not the same as the above, run:
+
+```sh
+$ VBoxManage guestproperty set $(<.vagrant/machines/default/virtualbox/id) /VirtualBox/GuestAdd/VBoxService/--timesync-set-threshold 5000
+$ VBoxManage setextradata $(< .vagrant/machines/default/virtualbox/id) VBoxInternal/Devices/VMMDev/0/Config/GetHostTimeDisabled 0
+```
+
+Do not run this command:
+
+```sh
+timedatectl status
+```
+
+It will *start* NTP which is not something you want with VirtualBox so
+you will need to disable systemd-timesyncd
+
+
+## VM Time Sync on Windows
+
+On Windows, you need to run timesyncd. See if it is active:
+
+```sh
+$ systemctl is-active systemd-timesyncd
+active
+```
+
+If it is not active. you'll need to add this configuration:
 
 ```bash
 sudo su -

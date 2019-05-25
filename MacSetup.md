@@ -18,7 +18,7 @@ Do not load any other software yet.
 - [ ] setup home and vagrant
 
 ```sh
-curl radia.run | bash -s home
+curl https://radia.run | bash -s home
 . ~/.bashrc
 radia_run vagrant-sirepo-dev
 ```

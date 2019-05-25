@@ -106,7 +106,7 @@ NOTE: Known permission issue for VirtualBox install so [follow these instruction
 The easiest way to get a Sirepo development environment on a Mac is:
 
 ```sh
-curl radia.run | bash -s vagrant-sirepo-dev
+curl https://radia.run | bash -s vagrant-sirepo-dev
 ```
 
 You still have to install Vagrant and VirtualBox. The script will create the VM and install a number of (not all) codes required by Sirepo. It will workaround a number of problems with time syncing, audio, etc. It wil
@@ -195,7 +195,7 @@ sudo arp -a -d
 
 On the Mac, the time synchronization will happen with the VirtualBox
 guest additions. The curl installer should configure these
-properly. If the time is correct, you are done with this section. 
+properly. If the time is correct, you are done with this section.
 
 Sometimes guest additions fail with new versions of VirtualBox. The
 easiest way to check if they are running is to ask systemd:

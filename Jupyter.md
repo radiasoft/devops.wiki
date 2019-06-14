@@ -1,8 +1,3 @@
-# Db upgrade release
+# Prometheus data
 
-```sh
-systemctl stop jupyterhub
-/srv/jupyterhub/start jupyterhub upgrade-db
-systemctl start jupyterhub
-```
-
+`/hub/metrics` and `/user/<user>/metrics` report useful metrics.

@@ -12,6 +12,7 @@ groupadd -g 525 comsol
 useradd -s /sbin/nologin -M -d /srv/lmcomsol -g 525 -u 525 comsol
 yum install -y webkitgtk redhat-lsb-core xorg-x11-xauth libXtst tigervnc-server gnome-classic-session gnome-terminal
 mount /usr/local/src/COMSOL53a_dvd.iso /mnt
+# NOTE: user to run license manager: comsole:comsol
 umask 022; bash /mnt/setup
 umount /mnt
 install -d -o comsol -g comsol /srv/lmcomsol /srv/comsol

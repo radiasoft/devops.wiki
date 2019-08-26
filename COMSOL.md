@@ -1,6 +1,6 @@
 # How to use and install COMSOL
 
-We are running COMSOL 53a on our comsol server.
+We are running COMSOL 54 on our comsol server.
 
 ## COMSOL install
 

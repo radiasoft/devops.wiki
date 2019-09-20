@@ -22,7 +22,9 @@ We have a common set of dot files to make certain things easier. They get [updat
 export bivio_color=1
 ```
 
-You probably want to install all of these tools, but it is not required:
+Depending on how you use `git`, you may want to edit `~/.gitconfig` and `~/.netrc`. These files are documented, but if you have questions, please ask one of the software people.
+
+You probably want to install the following tools. We do not require that you use a particular browser. If you want access to a Linux environment on your Mac, we only support VirtualBox/Vagrant.
 
 - Chrome
 - VirtualBox

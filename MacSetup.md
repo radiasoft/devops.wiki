@@ -1,6 +1,6 @@
 # Setting Up Mac
 
-## Admin Install
+## Sysadmin
 
 Go through the normal setup process to create your account. Turn off all privacy related features ("customize settings") such as locations services, siri, and reporting errors to Apple. 
 
@@ -14,7 +14,7 @@ git
 curl https://radia.run | bash -s home
 ```
 
-# End-User Install
+# User
 
 We have a common set of dot files to make certain things easier. They get [updated automatically](https://github.com/biviosoftware/home-env#auto-updating). You can [customize them](https://github.com/biviosoftware/home-env#customizing). For example, if you want color, you put this in `~/.pre_bivio_bashrc`:
 

@@ -18,7 +18,6 @@ Once booted, get public and private IPs:
 * Do not logout yet, verify first
 * `ssh root@<public-ip>`
 * `userdel -r centos`
-* `hostname <name>.bivio.biz`
 * Logout of original session
 * `yum install -y lvm2`
 * `fdisk -l` -- determine local volume

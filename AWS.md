@@ -42,6 +42,11 @@ sh NVIDIA*run
 # See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-nvidia-driver.html#Cluster_GPUs_Manual_Install_Driver
 echo vGamingMarketplace=2 > /etc/nvidia/gridd.conf
 curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert
+# https://nvidia.github.io/nvidia-container-runtime/
+curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
+    | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
+yum install -y nvidia-container-runtime
+systemctl restart docker
 ```
 
 ## Docker Container Build

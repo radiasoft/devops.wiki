@@ -29,7 +29,12 @@ Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS
 ## GPU Driver install
 
 ```sh
+# need kernel source which is always the latest so do update first
+yum update -y
 yum install -y kernel-devel
+# if new kernel, then
+reboot
+yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
 curl -O https://s3.amazonaws.com/nvidia-gaming/NVIDIA-Linux-x86_64-435.22-grid.run
 # this is a curses program so don't run in emacs; doesn't respectmyterm.com!
 sh NVIDIA*run

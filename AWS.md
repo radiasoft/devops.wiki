@@ -26,6 +26,15 @@ Once booted, get public and private IPs:
 
 Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS7#post-installation) instructions.
 
+## GPU Driver install
+
+```sh
+curl -O https://s3.amazonaws.com/nvidia-gaming/NVIDIA-Linux-x86_64-435.22-grid.run`
+sh NVIDIA*run
+echo vGamingMarketplace=2 > /etc/nvidia/gridd.conf
+curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert
+```
+
 ## Verify ssh key fingerprint
 
 You have to convert the ssh private key to [PEM format](https://knowledge.digicert.com/solution/SO26449.html) then [DER format](https://knowledge.digicert.com/solution/SO26449.html), and finally compute md5:

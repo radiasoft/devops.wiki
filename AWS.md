@@ -38,6 +38,8 @@ yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
 curl -O https://s3.amazonaws.com/nvidia-gaming/NVIDIA-Linux-x86_64-435.22-grid.run
 # this is a curses program so don't run in emacs; doesn't respectmyterm.com!
 sh NVIDIA*run
+# you will probably have to reboot to add the nouveau driver to the modprobe blacklist
+# See https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-nvidia-driver.html#Cluster_GPUs_Manual_Install_Driver
 echo vGamingMarketplace=2 > /etc/nvidia/gridd.conf
 curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert
 ```

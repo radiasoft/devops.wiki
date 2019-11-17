@@ -104,6 +104,12 @@ When you have two images `docker.io/repo/name` and `repo/name`, the
 second one will be chosen for operations. This can be confusing when
 you are debugging an image and creating local commits.
 
+To change the user (e.g. from root) on a commit:
+
+```sh
+docker commit --change 'USER vagrant' container-id new-image
+```
+
 ### TLS
 
 [docker-tls.sh](https://github.com/radiasoft/salt-conf/blob/master/scripts/docker-tls.sh)

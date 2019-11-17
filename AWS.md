@@ -20,6 +20,12 @@ Once booted, get public and private IPs:
 * `userdel -r centos`
 * `hostname <name>.bivio.biz`
 * Logout of original session
+* `yum install -y lvm2`
+* `fdisk -l` -- determine local volume
+* `pvcreate <disk>`
+* `vgcreate centos <disk>`
+
+Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS7#post-installation) instructions.
 
 ## Verify ssh key fingerprint
 

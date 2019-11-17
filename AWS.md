@@ -44,6 +44,20 @@ echo vGamingMarketplace=2 > /etc/nvidia/gridd.conf
 curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert
 ```
 
+## Docker Container Build
+
+See https://github.com/NVIDIA/nvidia-docker/wiki
+
+```sh
+docker run -it --name=gpu -u root radiasoft/beamsim-jupyter:prod bash <<'EOF'
+rpm -i https://developer.download.nvidia.com/compute/cuda/repos/fedora29/x86_64/cuda-repo-fedora29-10.1.243-1.x86_64.rpm
+dnf install -y kmodtool kernel-devel
+dnf install -y cuda-drivers
+EOF
+docker commit --change 'USER vagrant' --change 'CMD ["/home/vagrant/.radia-run/tini", "--", "/home/vagrant/.radia-run/start"]' gpu gpu
+docker rm gpu
+
+```
 ## Verify ssh key fingerprint
 
 You have to convert the ssh private key to [PEM format](https://knowledge.digicert.com/solution/SO26449.html) then [DER format](https://knowledge.digicert.com/solution/SO26449.html), and finally compute md5:

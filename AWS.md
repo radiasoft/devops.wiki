@@ -29,7 +29,9 @@ Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS
 ## GPU Driver install
 
 ```sh
+yum install -y kernel-devel
 curl -O https://s3.amazonaws.com/nvidia-gaming/NVIDIA-Linux-x86_64-435.22-grid.run
+# this is a curses program so don't run in emacs; doesn't respectmyterm.com!
 sh NVIDIA*run
 echo vGamingMarketplace=2 > /etc/nvidia/gridd.conf
 curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert

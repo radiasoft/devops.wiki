@@ -7,7 +7,7 @@ From console:
 * Use public-ssh security group
 * Use existing key
 * Encrypt all disks
-* 20g root partion
+* 10g root partion
 
 Once booted, get public and private IPs:
 

@@ -35,8 +35,7 @@ yum install -y kernel-devel
 # if new kernel, then
 reboot
 yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
-curl -s -L https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-rhel7.repo \
-   | install -m 444 /dev/stdin /etc/yum.repos.d/cuda-rhel7.repo
+yum install https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-repo-rhel7-10.1.243-1.x86_64.rpm
 yum install cuda-toolkit-10-1 nvidia-driver-cuda nvidia-kmod
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo

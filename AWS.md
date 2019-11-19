@@ -40,7 +40,7 @@ yum install cuda-toolkit-10-1 nvidia-driver-cuda nvidia-kmod
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
 yum install -y nvidia-container-runtime
-systemctl restart docker
+reboot
 ```
 
 ## Docker Container Build

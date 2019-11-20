@@ -12,17 +12,7 @@ From console:
 Once booted, get public and private IPs:
 
 * Add IPs to named
-* `ssh centos@<public-ip>`
-* `sudo su -`
-* `cat > /root/.ssh/authorized_keys` -- add key
-* Do not logout yet, verify first
-* `ssh root@<public-ip>`
-* `userdel -r centos`
-* Logout of original session
-* `yum install -y lvm2`
-* `fdisk -l` -- determine local volume
-* `pvcreate <disk>`
-* `vgcreate centos <disk>`
+* `run /srv/rsconf/aws-init.sh <ip>`
 
 Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS7#post-installation) instructions.
 
@@ -36,7 +26,11 @@ yum install -y kernel-devel
 reboot
 yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
 yum install https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-repo-rhel7-10.1.243-1.x86_64.rpm
-yum install cuda-toolkit-10-1 nvidia-driver-cuda nvidia-kmod
+
+# needs to be installed manually:
+# http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm: [Errno -1] Package does not match intended download.
+yum install http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm
+yum install nvidia-driver-cuda nvidia-kmod
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
 yum install -y nvidia-container-runtime

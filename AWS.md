@@ -29,11 +29,21 @@ yum install https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_6
 # needs to be installed manually:
 # http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm: [Errno -1] Package does not match intended download.
 yum install http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm
-yum install nvidia-driver-cuda nvidia-kmod
+yum install cuda-drivers
+reboot
+nvidia-smi
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
 yum install -y nvidia-container-runtime
 ```
+
+## Verify 
+
+```sh
+docker run -it --gpus=all --net=host --rm tensorflow/tensorflow:latest-gpu python -c 'import tensorflow; tensorflow.config.experimental.list_physical_devices()'
+```
+
+
 ## Docker Container Build
 
 See https://github.com/NVIDIA/nvidia-docker/wiki

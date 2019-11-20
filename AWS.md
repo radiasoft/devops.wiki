@@ -35,12 +35,18 @@ nvidia-smi
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
 yum install -y nvidia-container-runtime
+systemctl restart docker
 ```
 
 ## Verify 
 
 ```sh
-docker run -it --gpus=all --net=host --rm tensorflow/tensorflow:latest-gpu python -c 'import tensorflow; tensorflow.config.experimental.list_physical_devices()'
+docker run -it --gpus=all --net=host --rm tensorflow/tensorflow:latest-gpu python -c 'import tensorflow; tensorflow.config.experimental.list_physical_devices("gpu")'
+<snip>
+Found device 0 with properties:
+name: Tesla T4 major: 7 minor: 5 memoryClockRate(GHz): 1.59
+pciBusID: 0000:00:1e.0
+<snip>
 ```
 
 

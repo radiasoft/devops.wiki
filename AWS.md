@@ -36,7 +36,6 @@ curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-cont
 yum install -y nvidia-container-runtime
 reboot
 ```
-
 ## Docker Container Build
 
 See https://github.com/NVIDIA/nvidia-docker/wiki

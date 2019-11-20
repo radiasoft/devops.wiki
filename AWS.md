@@ -26,7 +26,6 @@ yum install -y kernel-devel
 reboot
 yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
 yum install https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/cuda-repo-rhel7-10.1.243-1.x86_64.rpm
-
 # needs to be installed manually:
 # http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm: [Errno -1] Package does not match intended download.
 yum install http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm
@@ -34,7 +33,6 @@ yum install nvidia-driver-cuda nvidia-kmod
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
 yum install -y nvidia-container-runtime
-reboot
 ```
 ## Docker Container Build
 

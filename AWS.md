@@ -3,11 +3,11 @@
 ## Setup Instance
 
 From console:
-* CentOS 7 Official AMI with HVM
-* Use public-ssh security group
+* CentOS 7 (x86_64) - with Updates HVM
+* Root partition: 10g, encrypted
+* Security group: public-ssh
+* Launch
 * Use existing key
-* Encrypt all disks
-* 10g root partion
 
 Once booted, get public and private IPs:
 

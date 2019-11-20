@@ -30,7 +30,8 @@ yum install -y https://developer.download.nvidia.com/compute/cuda/repos/rhel7/x8
 # http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm: [Errno -1] Package does not match intended download.
 yum install -y http://developer.download.nvidia.com/compute/cuda/repos/rhel7/x86_64/yum-plugin-nvidia-0.5-1.el7.noarch.rpm
 yum install -y cuda-drivers
-curl -o /etc/nvidia/GridSwCert.txt https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert
+echo vGamingMarketplace=2 | install -m 444 /dev/stdin /etc/nvidia/gridd.conf
+curl -L https://s3.amazonaws.com/nvidia-gaming/GridSwCert-Linux.cert | install -m 444 /dev/stdin /etc/nvidia/GridSwCert.txt 
 reboot
 nvidia-smi
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \

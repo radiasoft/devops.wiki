@@ -13,7 +13,7 @@ Once booted, get public and private IPs:
 
 * Add IPs to named
 * Setup host with `rsconf_db.components: [ docker ]`
-* `bash/srv/rsconf/aws-init.sh <ip>`
+* `bash /srv/rsconf/aws-init.sh <ip>`
 
 Proceed with [post installation](https://github.com/radiasoft/devops/wiki/CentOS7#post-installation) instructions.
 

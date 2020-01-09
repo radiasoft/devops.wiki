@@ -1,5 +1,5 @@
 # How To Release
-
+n
 We deploy all applications in containers.
 
 ## Procedure
@@ -14,35 +14,38 @@ The only complicated procedure is Sirepo:
 
 1. Create Issue
 1. Run one of the following:
-  - bash /srv/rsconf/update-alpha.sh sirepo
-  - bash /srv/rsconf/update-beta.sh sirepo
+  - bash update.sh alpha sirepo
+  - bash update.sh beta sirepo
+  - bash update.sh prod sirepo
 1. Test services are functioning properly
+1. Run on nersc:
+  - radia_run nersc-sirepo-update <channel>
 1. Close Issue
 
 For Jupyter:
 
 1. Run one of the following, depending on what you changed:
-   - bash /srv/rsconf/update-beta.sh jupyter
-   - bash /srv/rsconf/update-beta.sh jupyterhub
+   - bash update.sh alpha jupyter
+   - bash update.sh alpha jupyterhub
 1. Test services are functioning properly
 
 For Bivio apps:
 
-Provide the list of apps and/or `Bivio` and/or `bivio-perl` to `update-beta.sh`,
+Provide the list of apps and/or `Bivio` and/or `bivio-perl` to `update.sh`,
 e.g. to update `Bivio` and `Societas` simultaneously:
 
 ```sh
-bash /srv/rsconf/update-beta.sh Societas Bivio
+bash update.sh alpha Societas Bivio
 ```
 
-Works the same for alpha and prod.
+Works the same for alpha, beta, and prod.
 
 ## Build Images
 
 Images are built on fnl1 (except owncloud, see above):
 
 ```sh
-bash /srv/rsconf/build-docker.sh beamsim
+bash build-docker.sh beamsim
 ```
 
 This will tag the image with a version and also alpha, dev, and
@@ -53,13 +56,13 @@ latest. You build other images similarly.
 Alpha runs fully on fnl6. Restart the Sirepo services:
 
 ```sh
-bash /srv/rsconf/build-alpha.sh sirepo
+bash rsc.sh alpha sirepo
 ```
 
 Beta runs on fnl5 and a couple of backends:
 
 ```sh
-bash /srv/rsconf/build-alpha.sh sirepo
+bash rsc.sh beta sirepo
 ```
 
 You probably don't have to update rabbitmq, the update-alpha.sh or

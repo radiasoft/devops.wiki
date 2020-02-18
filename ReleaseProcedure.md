@@ -19,7 +19,9 @@ The only complicated procedure is Sirepo:
   - bash update.sh prod sirepo
 1. Test services are functioning properly
 1. Run on nersc:
-  - radia_run nersc-sirepo-update <channel>
+  - radia_run nersc-sirepo-update alpha
+  - radia_run nersc-sirepo-update beta
+  - radia_run nersc-sirepo-update prod
 1. Close Issue
 
 For Jupyter:

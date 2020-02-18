@@ -13,16 +13,16 @@ we are working in a larger team. For JupyterHub, just use
 The only complicated procedure is Sirepo:
 
 1. Create Issue
-1. Run one of the following:
+2. Run one of the following:
   - bash update.sh alpha sirepo
   - bash update.sh beta sirepo
   - bash update.sh prod sirepo
-1. Test services are functioning properly
-1. Run on nersc:
+3. Test services are functioning properly
+4. Run one of the following on cori:
   - radia_run nersc-sirepo-update alpha
   - radia_run nersc-sirepo-update beta
   - radia_run nersc-sirepo-update prod
-1. Close Issue
+5. Close Issue
 
 For Jupyter:
 

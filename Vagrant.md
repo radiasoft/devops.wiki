@@ -537,4 +537,37 @@ Turn off audio if you have a Thunderbolt Display, e.g.
   end
 ```
 
+
 See how to do this after the fact [from the command line](https://github.com/radiasoft/devops/wiki/Mac-OS-X#virtualbox-crashing).
+
+## Troubleshooting
+
+### MacOS Catalina
+
+If you upgrade to Catalina you may see this problem:
+```
+vagrant up
+...
+==> default: Mounting NFS shared folders...
+The following SSH command responded with a non-zero exit status.
+Vagrant assumes that this means the command failed!
+
+mount -o vers=3,udp,rw,vers=3,tcp,nolock,fsc,actimeo=2 xxx.xxx.xxx.xxx:<Mac folder> <VM directory>
+...
+Stderr from the command:
+mount.nfs: access denied by server while mounting xxx.xxx.xxx.xxx:<Mac folder>
+```
+Afterward vagrant will be up, but the shared folder not mounted.
+
+To fix, take the following steps:
+1. ```vagrant halt```
+2. Update MacOS, [VirtualBox](https://www.virtualbox.org/wiki/Downloads), and [vagrant](https://www.vagrantup.com/downloads.html) to the latest versions if needed
+3. Update guest additions: ```vagrant plugin install vagrant-vbguest```
+4. Follow the steps from the accepted answer [here](https://stackoverflow.com/questions/56959305/vagrant-failing-on-mounting-nfs-due-to-macos-catalina-beta-update)  (edit ```/etc/exports``` however you like, no need to use ```nano``` of course)
+5. ```vagrant up```
+
+The shared folder should mount successfully.  You can remove ```nsfd``` from Full Disk Access afterward.
+
+[This thread](https://github.com/hashicorp/vagrant/issues/8704) contains other workarounds.
+
+(The origin of all this is a change to the file system; see [here](https://apple.stackexchange.com/questions/367158/whats-system-volumes-data))

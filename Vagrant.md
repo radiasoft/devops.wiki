@@ -99,7 +99,10 @@ On the Mac, XQuartz automatically sets your `$DISPLAY` variable.
 * [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 * [Vagrant](https://www.vagrantup.com/downloads.html)
 
-NOTE: Known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install.
+### Installing VirtualBox on Mac OS X (Catalina)
+
+There is a known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install. Open System Preferences then Security & Privacy, and when the install fails, you'll need to allow Oracle, and reinstall.
+
 
 ### Automated install
 

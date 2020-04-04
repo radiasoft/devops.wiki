@@ -30,3 +30,11 @@ You probably want to install the following tools. We do not require that you use
 - VirtualBox
 - Vagrant
 - iTerm (optional)
+
+# Security Issues
+
+Since High Sierra, applications must be allowed to access the full disk, install, etc. Here are links to what you need to do for various tools:
+
+* [iTerm full disk access](https://gitlab.com/gnachman/iterm2/-/wikis/fulldiskaccess)
+* [Allow VirtualBox install](https://apple.stackexchange.com/a/300518)
+

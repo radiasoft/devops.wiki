@@ -67,6 +67,21 @@ cryptsetup luksRemoveKey <rootdev>
 # enter temporary key
 curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
 ```
+## Mounting crypt/RAID drives
+
+```sh
+mdadm --assemble /dev/md/monthly /dev/sde /dev/sdf
+cryptsetup --key-file "$key_f" open /dev/md/monthly monthly
+mount /dev/mapper/monthly /bkp/monthly
+```
+
+Unmounting:
+
+```sh
+umount /bkp/monthly
+cryptsetup close monthly
+mdadm --stop /dev/md/monthly
+```
 
 ## Removing LVM/crypt/RAID (reinstalling with kickstart)
 

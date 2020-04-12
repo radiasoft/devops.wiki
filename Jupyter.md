@@ -1,6 +1,8 @@
 # StaffScratch
 
-The directory `~/jupyter/StaffScratch` is mounted in JupyterHub for staff Jupyter and [[rspmpi|rsmpi]] servers.
+The directory `~/jupyter/StaffScratch` is mounted in JupyterHub for staff Jupyter and [[rspmpi|rsmpi]] servers. 
+
+StaffScratch is on a RAID1 disk, but it is not backed up. Therefore, it is unlikely that you will lose data due to a hardware failure, but once you delete a file, it's gone forever.
 
 To enable collaboration, StaffScratch is readable and writable by all staff. You can use it to share data easily with other staff.
 

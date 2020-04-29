@@ -447,7 +447,9 @@ EOF
 ## Extend XFS LVM
 
 ```sh
-lvextend -L+1G /dev/centos/home
+pvcreate /dev/mapper/luks-md6
+vgextend centos /dev/mapper/luks-md6
+lvextend -l 100%FREE /dev/centos/home
 xfs_growfs /home
 ```
 

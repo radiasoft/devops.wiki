@@ -42,7 +42,13 @@ bash update.sh alpha Societas Bivio
 
 Works the same for alpha, beta, and prod.
 
-## Build Images
+## Build Codes & Images
+
+Build codes:
+
+```sh
+bash build-code.sh srw
+```
 
 Images are built on fnl1 (except owncloud, see above):
 

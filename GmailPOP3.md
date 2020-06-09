@@ -15,63 +15,68 @@ Select the `Accounts and Import` tab on the Settings page:
 
 ![Accounts and Import](i/gmail-settings-tab.gif)
 
-### Add another email address you own
+### Add a mail account
 
 About the middle of the page, there will be a link called
-`Add another email address you own`. Click on that:
+`Add a mail account`. Click on that:
 
-![Add another email address](i/gmail-add-account.gif)
+![Add a mail account](i/gmail-add-pop3.gif)
 
 ### Email address
 
-A gold popup window will show your `Name` already filled in. You will
-enter your Radiasoft email in the `Email address` input field:
+Enter your bivio.biz email in the `Email address` input field in the gold popup window:
 
-![Enter email](i/gmail-enter-email.gif)
+![Enter email](i/gmail-enter-pop3-email.gif)
 
-Click on the `Next Step >>` button.
+Click on the `Next >>` button.
 
-### Send mail through your SMTP server
+### Import emails from my other account (POP3)
 
-Another gold popup will ask you to enter some information about the
-`SMTP server`, which is `mta.bivio.biz` (*not* mta.bivio.**us**). The `Username` is your Radiasoft
-email address, and the `Password` will have been given to you:
+Another gold popup will ask you to `Import emails from my other
+account (POP3)`, just click `Next >>` buton:
 
-![Setup SMTP](i/gmail-smtp.gif)
+![Import emails](i/gmail-pop3-import-next.gif)
 
-Click on the `Add Account >>` button.
+Click on the `Next >>` button.
 
-### Confirmation verification and add your email address
+### Enter the email settings for xyz@bivio.biz
 
-The last gold popup will tell you `Congratulations` and at this point,
-you should just click the `Close window` link:
+The last gold popup will tell you `Enter the mail settings`. You'll
+need to enter your user bivio.biz Username and Password (given to
+you). Also select Port `995` and `Always use a secure connection (SSL)`:
 
-![Confirmation verification](i/gmail-confirm-popup.gif)
+![POP3 Settings](i/gmail-pop3-settings.gif)
 
-### Gmail Confirmation - Send Mail as...
+Do not check `Leave copy` or `Archive incoming`. You can label
+messages if you like, but it's probably not necessary.
 
-Go to your Gmail Inbox and a confirmation email should show up. Click on
-the confirmation link:
+Click on the `Add Account` button. The gold popup will disappear.
 
-![Confirm message](i/gmail-confirm-email.gif)
+### Check mail from other accounts
 
-### Please confirm sending mail as
+You will be in the main Gmail settings window at this point, and Gmail
+will be `Checkin mail...`
 
-A white popup will ask you to confirm that you want to send mail as
-your `radiasoft.net` address. Make sure you click on the Confirm button:
+![Checking mail...](i/gmail-pop3-checking.gif)
 
-![Confirming](i/gmail-confirm-msg.gif)
+It may be stuck here. You shouldn't have any messages except for one
+test message.
 
-### Confirmation Success!
+It will normally look like this:
 
-Finally you are done. You can now send mail with your `radiasoft.net`
-address:
+![Last checked](i/gmail-pop3-last-checked.gif)
 
-![Confirmed](i/gmail-confirmed.gif)
+### Tell sysadmin mail is working
 
-### Compose mail
+The sysadmin needs to convert your email address from going directly
+to Gmail to bivio.biz. Once this is done, your mail will flow through
+POP3.
 
-In order to send a message with your `radiasoft.net` address, you
-need to select the `From:` in Gmail's compose window as follows:
+### Delays checking mail
 
-![Composing mail](i/gmail-compose.gif)
+POP3 is polling protocol, which means that Gmail decides when to
+pickup mail. With Gmail, you don't get to control the frequency. You
+can only go back to `Accounts and Import` and click on the `Check mail
+now` button (show above) and it will show:
+
+![Check mail manually](i/gmail-pop3-checking-manually.gif)

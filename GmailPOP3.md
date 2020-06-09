@@ -43,7 +43,8 @@ Click on the `Next >>` button.
 
 The last gold popup will tell you `Enter the mail settings`. You'll
 need to enter your user bivio.biz Username and Password (given to
-you). Also select Port `995` and `Always use a secure connection (SSL)`:
+you). Also select Port `995` and `Always use a secure connection
+(SSL)` and enter `mta.bivio.biz` for POP Server.
 
 ![POP3 Settings](i/gmail-pop3-settings.gif)
 

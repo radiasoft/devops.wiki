@@ -59,6 +59,11 @@ curl <snip>
 reboot
 ```
 
+**Note (12/2/20)**: the network didn't start after this boot, because
+the network manager may not like that ifcg gets updated. ifup worked,
+and then the next rsconf run removed network manager.
+
+
 After reboot on host:
 
 ```sh

@@ -3,6 +3,9 @@
 ## Setup Instance
 
 From console:
+* Launch Instance
+* AWS Marketplace
+* Search "centos"
 * CentOS 7 (x86_64) - with Updates HVM
 * Root partition: 10g, encrypted
 * Security group: public-ssh

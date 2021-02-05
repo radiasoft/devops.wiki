@@ -458,6 +458,11 @@ tcp   LISTEN     0      100                        ::1:25                       
 
 ## sshd config
 
+To generate an ssh key:
+
+```sh
+ssh-keygen -t ed25519
+```
 
 Interesting details on ssh config:
 

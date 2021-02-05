@@ -46,7 +46,7 @@ cryptsetup luksAddKey <rootdev>
 On rsconf master:
 
 ```sh
-bash /srv/rsconf/run.sh host init <host>
+bash run.sh host init <host>
 ```
 
 On host, copy the output from host init (search back in history) and run:

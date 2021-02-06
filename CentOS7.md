@@ -456,7 +456,7 @@ tcp   LISTEN     0      128                         :::22                       
 tcp   LISTEN     0      100                        ::1:25                                      :::*                   users:(("master",pid=1939,fd=14))
 ```
 
-## sshd config
+## ssh-keygen
 
 To generate an ssh key:
 

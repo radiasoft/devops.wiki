@@ -1,18 +1,17 @@
 # Google Account Management
 
 In order to use Google at RadiaSoft, you need to login to your
-your-name@radiasoft.net account for the first time. Since many people
-have existing Google accounts, these instructions will help you work
-without logging out of an existing Google Account.
+your-name@radiasoft.net account for the first time. If you
+have your own Google account, these instructions will help you work
+while signed in to both your personal and RadiaSoft accounts.
 
-If you don't have an existing Google account, go to
+If you don't already have an existing Google account, simply go to
 [gmail.com](https://gmail.com), and login with the credentials which
 you were given.
 
 ## Login First Time
 
-In order to login first time with an existing Google account, go to
-[gmail.com](https://gmail.com), and click on your picture or the image
+If you do have a Google account, go to [gmail.com](https://gmail.com). For your first login to your RadiaSoft Google account, click on your picture or the image
 of your initial in the upper right hand corner. You'll see a menu that
 looks like:
 
@@ -22,7 +21,7 @@ Click on `Add another account`, which will ask you to sign in:
 
 ![Sign In](i/google-account-1.jpg)
 
-At this point, you will be logged in. Google will ask you to
+Do so with your provided credentials.  At this point, you will be logged in to your RadiaSoft Google account. Google will ask you to
 change your password (the first time).
 
 ## Switching Apps

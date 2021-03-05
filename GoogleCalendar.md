@@ -23,5 +23,5 @@ Click `Send`.
 
 You will receive an email in your personal Gmail. Make sure you click
 `Add this calendar` in that message. Refresh your calendar to see the
-new calendar who up.
+new calendar show up.
 

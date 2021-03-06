@@ -2,7 +2,7 @@
 
 ## Adding internal calendars
 
-(See GoogleCalendarInternal in Ops Wiki)[https://github.com/radiasoft/ops/wiki]
+[See GoogleCalendarInternal in Ops Wiki](https://github.com/radiasoft/ops/wiki)
 
 ## Share with your Personal Google Account
 

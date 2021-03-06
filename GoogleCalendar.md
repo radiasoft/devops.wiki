@@ -1,5 +1,9 @@
 # Google Calendar
 
+## Adding internal calendars
+
+(See GoogleCalendarInternal in Ops Wiki)[https://github.com/radiasoft/ops/wiki]
+
 ## Share with your Personal Google Account
 
 It's often practical to share your google calendar with your personal

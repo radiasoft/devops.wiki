@@ -4,10 +4,6 @@
 
 GMail does not always know which user you are when you accept a calendar invite. This may just be with personal calendars, but you should make sure the event gets added to the right calendar when you accept invites.
 
-## Adding internal calendars
-
-[See GoogleCalendarInternal in Ops Wiki](https://github.com/radiasoft/ops/wiki)
-
 ## Share with your Personal Google Account
 
 It's often practical to share your google calendar with your personal

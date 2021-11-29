@@ -1,6 +1,6 @@
 ### Using MPI on Jupyter Cluster
 
-Jupyter servers on our JupyterHub cluster only has a few cores. To run jobs with MPI or OpenMP, you [can request](https://github.com/radiasoft/ops/issues/new) one or more compute nodes, which are assigned manually by @robnagler or @moellep.
+Jupyter servers on our JupyterHub cluster only have a few cores. To run jobs with MPI or OpenMP, you [can request](https://github.com/radiasoft/ops/issues/new) one or more compute nodes, which are assigned manually by @robnagler or @moellep.
 
 Once allocated, you can access the nodes by running [`rsmpi`, which is a wrapper for mpiexec](https://github.com/radiasoft/rsconf/blob/master/rsconf/package_data/mpi_worker/rsmpi.sh.jinja). To learn the options, just run rsmpi without arguments:
 

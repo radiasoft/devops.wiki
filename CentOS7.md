@@ -2,7 +2,7 @@
 
 ## yum update
 
-Before you run yum update, you should probably stop services, e.g.
+Before you run yum update, you should probably stop  services, e.g.
 
 ```sh
 systemtl stop jupyterhub
@@ -67,10 +67,13 @@ and then the next rsconf run removed network manager.
 After reboot on host:
 
 ```sh
-cat /dev/null > ~/.bash_history
 cryptsetup luksRemoveKey <rootdev>
 # enter temporary key
 curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
+exit
+ssh <host>
+cat /dev/null > ~/.bash_history
+exit
 ```
 ## Removing LVM/crypt/RAID (reinstalling with kickstart)
 

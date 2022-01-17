@@ -75,6 +75,9 @@ ssh <host>
 cat /dev/null > ~/.bash_history
 exit
 ```
+
+Don't forget to remove any old keys in `.ssh/known_hosts` files and `ssh <host> true` to update them.
+
 ## Removing LVM/crypt/RAID (reinstalling with kickstart)
 
 You will have to do this if the kickstart fails, because it

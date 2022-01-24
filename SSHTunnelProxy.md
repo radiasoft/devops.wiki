@@ -31,3 +31,17 @@ On the initial ssh client (e.g. your laptop), you'll need to change the `localho
 ## Chrome NET::ERR_CERT_INVALID
 
 If you have trouble accessing the site in Chrome, because the certificate is self-signed, you'll need to type `thisisunsafe` on the page that is displaying `NET::ERR_CERT_INVALID`. 
+
+## IPv6 issue: bind: Cannot assign requested address
+
+If you get this, it probably is trying to connect via IPv6 (e.g. Amazon Web Services). You can test with:
+
+```txt
+ssh -4 <host>
+```
+
+Easier to remember, you can this to ssh config:
+
+```txt
+AddressFamily inet
+```

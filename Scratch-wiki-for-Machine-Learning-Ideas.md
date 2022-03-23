@@ -34,11 +34,16 @@ We "need" a more solid _data_ ingest and manipulation versioning and framework t
 * MLflow
 * kubeflow
 * k3ai - auto deployment for kubeflow and MLflow
+* NVIDIA Triton Inference Server ([Excellent Presentation](https://reg.rainfocus.com/flow/nvidia/gtcspring2022/aplive/page/ap/session/1642452641030001NfQy))
 * <<fill me in>>
 
-Several non-free, non-completely-open-source, or commercial solutions are also available
+Workflow Solutions
 
-* NVIDIA
+* Apache Airflow
+* kubeflow
+* CWL
+
+Several non-free, non-completely-open-source, or commercial solutions are also available
 * OpenVINO model zoo and Intel tooling
 * Xilinx model store
 * Custom backends galore (AWS sagemaker)

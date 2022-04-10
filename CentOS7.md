@@ -43,21 +43,25 @@ passwd
 cryptsetup luksAddKey <rootdev>
 ```
 
-On rsconf master:
+On the rsconf server:
 
 ```sh
 bash run.sh host init <host>
 ```
 
-On host, copy the output from host init (search back in history) and run:
+This command will output some text that is copied to a shell on the
+freshly installed machine. The output looks something like:
 
 ```sh
 install -m 600 /dev/stdin /root/.netrc <<'EOF'
 machine <snip>
 EOF
 curl <snip>
-reboot
 ```
+
+This will run rsconf on the machine and ask you to reboot (to turn off
+ipv6). Then you will need to return the same curl command to finish
+the installation.
 
 **Note (12/2/20)**: the network didn't start after this boot, because
 the network manager may not like that ifcg gets updated. ifup worked,

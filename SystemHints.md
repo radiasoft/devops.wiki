@@ -15,3 +15,4 @@ that, too, because devops is more about coding than sysadmin.
 * fail fast (can't say this enough)
 * write scripts (devops)
 * use emacs shells: logging, search, mistakes, etc.
+* plan for growth of numbering/naming

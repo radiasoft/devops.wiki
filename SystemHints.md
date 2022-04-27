@@ -1,0 +1,17 @@
+System adminstration has a long history. Probably the largest and best
+collection of papers on sysadmin is
+[the USENIX Proceedings](https://www.usenix.org/publications/proceedings).
+
+This document is a collection of ideas with no particular order about
+sysadmin and devops. It's a companion
+to
+[Pykern DesignHints](https://github.com/radiasoft/pykern/wiki/DesignHints),
+which talks about coding. If you are into DevOps, you should read
+that, too, because devops is more about coding than sysadmin.
+
+### TODO
+
+* reserve disk space: users fill up space and you may need it some day
+* fail fast (can't say this enough)
+* write scripts (devops)
+* use emacs shells: logging, search, mistakes, etc.

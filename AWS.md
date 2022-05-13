@@ -4,6 +4,7 @@
 
 From console:
 * Launch Instance
+* Switch to old interface
 * AWS Marketplace
 * Search "centos"
 * CentOS 7 (x86_64) - with Updates HVM

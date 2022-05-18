@@ -1,6 +1,6 @@
 # Vagrant Notes
 
-## Setting Timezone
+### Setting Timezone
 
 VMs are configured to display in UTC, but you can display the time by modifying ~/.post_bivio_bashrc:
 
@@ -9,10 +9,13 @@ echo export TZ=America/Denver >> ~/.post_bivio_bashrc
 . ~/.bashrc
 ```
 
-### Installing VirtualBox on Mac OS X (Catalina)
+### Installing VirtualBox on Mac OS X (Catalina and later)
 
 There is a known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install. Open System Preferences then Security & Privacy, and when the install fails, you'll need to allow Oracle, and reinstall.
 
+### Fix for Monterrey
+
+You need to apply [this patch](vagrant-monterey-patch.txt) to fix [this bug](https://github.com/radiasoft/devops/issues/242).
 
 ### Automated install
 

@@ -1,0 +1,12 @@
+--- /opt/vagrant/embedded/gems/2.2.19/gems/vagrant-2.2.19/plugins/hosts/darwin/cap/path.rb.backup-20220104	2022-01-04 12:35:09.000000000 +0100
++++ path.rb	2022-01-04 12:35:21.000000000 +0100
+@@ -17,7 +17,8 @@
+         def self.resolve_host_path(env, path)
+           path = File.expand_path(path)
+           # Only expand firmlink paths on Catalina
+-          return path if !CATALINA_CONSTRAINT.satisfied_by?(Cap::Version.version(env))
++          host_version = env.host.capability(:version)
++          return path if !CATALINA_CONSTRAINT.satisfied_by?(host_version)
+
+           firmlink = firmlink_map.detect do |mount_path, data_path|
+             path.start_with?(mount_path)

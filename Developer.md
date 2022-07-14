@@ -1,7 +1,6 @@
-# Formatting your code with pykern.pkcli.format
-[Source](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/fmt.py) in `pykern.pkcli.fmt`
+## Python Formatting
 
-To format our python code we use the [Black](https://black.readthedocs.io/en/stable/) formatter through our own command line interface; `pykern.pkcli.fmt`
+To format Python code use the [Black](https://black.readthedocs.io/en/stable/) formatter through [`pykern.pkcli.fmt`](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/fmt.py).
 
 ### Running the formatter
 

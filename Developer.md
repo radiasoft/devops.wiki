@@ -23,7 +23,7 @@ pykern fmt check <pathname>
 ```
 `check` will trigger an exception if there is diff
 
-# Continuous integration with pykern.pkcli.continuousIntegration
+## Continuous integration
 [Source](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/ci.py) in `pykern.pkcli.ci`
 
 ### Checking for prints
@@ -31,7 +31,7 @@ pykern fmt check <pathname>
 pykern ci check_prints
 ```
 
-The above example recursively checks repo for (naked) print and pkdp calls
+`check_prints` recursively checks repo for (naked) print and pkdp calls
 
 
 ### Running continuous integrations checks and tests
@@ -39,4 +39,4 @@ The above example recursively checks repo for (naked) print and pkdp calls
 pykern ci run
 ```
 
-The above example runs continuous integration checks and tests. It calls `check_prints`, checks the formatting, and then runs `pykern.pkcli.test.default_command`
+`run` will run continuous integration checks and tests. It calls `check_prints`, checks the formatting, and then runs `pykern.pkcli.test.default_command`

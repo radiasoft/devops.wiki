@@ -3,6 +3,10 @@
 Bash is available in all modern systems. Bash has also evolved with
 new syntax that fixes many of the word splitting and substitution problems.
 
+### Declaring variables
+
+Use `declare` over `local`.
+
 ### Dockerization
 
 Docker has turned Bash into a maintstream programming language. Bash is the

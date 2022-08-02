@@ -16,3 +16,4 @@ that, too, because devops is more about coding than sysadmin.
 * write scripts (devops)
 * use emacs shells: logging, search, mistakes, etc.
 * plan for growth of numbering/naming
+* bundling work in devops is important due to long build/run times. For example, during operating system upgrade also update packages since they all need to be tested.

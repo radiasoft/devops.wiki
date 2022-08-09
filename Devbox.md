@@ -38,7 +38,7 @@ to edit some dotfiles. These are:
   with our repos. This file is ephemeral. If your devbox is restarted
   you will need to edit this file again.
 - `~/jupyter/bashrc`: Here you can put any custom configuration that
-  you normally add to `~/.pre_bivio_bashrc`. This file is persistent
+  you normally add to `~/.post_bivio_bashrc`. This file is persistent
   across restarts of your devbox.
 - `~/jupyter/bin`: Here you can put any executable programs you may
 want to use. This file is persistent across restarts of your devbox.

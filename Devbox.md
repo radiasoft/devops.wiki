@@ -17,7 +17,7 @@ so you don't lose your session if you lose your connection.
 
 Here is how you can use screen:
 - ssh <your-devbox>
-- `~$ screen`
+- `screen`
 - Do your work
 - When you are done you can leave your programs running (ex. emacs)
   and enter `C-shft-^ d` (this is pressing control key, shift key, and

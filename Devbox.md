@@ -19,8 +19,11 @@ Here is how you can use screen:
 - ssh <your-devbox>
 - `~$ screen`
 - Do your work
-- When you are done you can leave your programs running (ex. emacs) and enter `C-shft-^ d`. That will detach you
-  from the current screen session and you can exit the SSH connection
+- When you are done you can leave your programs running (ex. emacs)
+  and enter `C-shft-^ d` (this is pressing control key, shift key, and
+  caret key all at the same time then releasing them and pressing
+  d). That will detach you from the current screen session and you can
+  exit the SSH connection
 - If you exited screen as in the step above or your connection was
   dropped unexpectedly then you can ssh back into the machine and
   reconnect to your running session with `screen -r -d`. This will
@@ -37,7 +40,7 @@ to edit some dotfiles. These are:
 - `~/jupyter/bashrc`: Here you can put any custom configuration that
   you normally add to `~/.pre_bivio_bashrc`. This file is persistent
   across restarts of your devbox.
-  - `~/jupyter/bin`: Here you can put any executable programs you may
+- `~/jupyter/bin`: Here you can put any executable programs you may
 want to use. This file is persistent across restarts of your devbox.
 
 
@@ -61,7 +64,7 @@ Development using SSH](https://code.visualstudio.com/docs/remote/ssh)
 feature.
 
 Make sure you have installed the Remote Development extension pack
-then you can add the host to VSCode do:
+then you can add the host to VSCode:
 1. Open VSCode and enter `cmd+shft+p`
 2. Enter `remote-ssh:add new SSH Host`
 3. Enter the SSH command the administrator provided to connect to the

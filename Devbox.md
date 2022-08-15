@@ -23,7 +23,8 @@ Here is how you can use screen:
   and enter `C-shft-^ d` (this is pressing control key, shift key, and
   caret key all at the same time then releasing them and pressing
   d). That will detach you from the current screen session and you can
-  exit the SSH connection
+  exit the SSH connection. Alternatively, you can terminate (quit)
+  your terminal window without logging out.
 - If you exited screen as in the step above or your connection was
   dropped unexpectedly then you can ssh back into the machine and
   reconnect to your running session with `screen -r -d`. This will

@@ -18,3 +18,4 @@ that, too, because devops is more about coding than sysadmin.
 * plan for growth of numbering/naming
 * bundling work in devops is important due to long build/run times. For example, during operating system upgrade also update packages since they all need to be tested.
 * `g --after=40 'def get_data_file' template > x` is useful; Caveat: `g --after=40 get_data_file > x` will run forever
+* Think like a toolmaker. There was some discussion about this on discuss.

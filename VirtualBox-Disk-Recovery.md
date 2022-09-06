@@ -1,3 +1,5 @@
+See also [[Vagrant]] for more recovery options.
+
 If your Vagrant VirtualBox VM can no longer boot, you can recover the
 files from the hard drive by following these steps:
 

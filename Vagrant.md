@@ -60,7 +60,7 @@ You'll need to reboot and start vcxsrv manually.
 
 If you are just booting a new machine, use this:
 
-```
+```ruby
 Vagrant.configure(2) do |config|
   config.vm.box = "radiasoft/beamsim"
   config.vm.hostname = 'v'
@@ -85,7 +85,7 @@ The host will take IP address `1` so don't use that.
 
 If you see this:
 
-```
+```txt
 ==> default: Setting hostname...
 The following SSH command responded with a non-zero exit status.
 Vagrant assumes that this means the command failed!
@@ -209,7 +209,7 @@ yum install https://releases.hashicorp.com/vagrant/2.1.5/vagrant_2.1.5_x86_64.rp
 
 ## Dump vm info
 
-```
+```sh
 vboxmanage showvminfo 'my_vm'
 ```
 
@@ -218,7 +218,7 @@ vboxmanage showvminfo 'my_vm'
 The default syncing mechanism is slow. You can switch to NFS on Mac (not Windows). Here's what you'll need to do
 on the Mac (assumes NFS is already running):
 
-```
+```sh
 touch /etc/exports
 chmod 644 /etc/exports
 ```
@@ -227,13 +227,13 @@ Vagrant needs to read this file as an ordinary user.
 
 Edit the Vagrantfile:
 
-```
+```sh
 config.vm.synced_folder ".", "/vagrant", type: "nfs", mount_options: ["nolock,vers=3,udp"]
 ```
 
 Note that locking doesn't seem to work. I gets this error:
 
-```
+```txt
 mount.nfs: rpc.statd is not running but is required for remote locking.
 mount.nfs: Either use '-o nolock' to keep locks local, or start statd.
 mount.nfs: an incorrect mount option was specified
@@ -247,11 +247,11 @@ When you reload, you'll be prompted to sudo on the host so that it can modify /e
 
 List the interfaces:
 
-```
+```sh
 vboxmanage list hostonlyifs
 ```
 
-```
+```txt
 Create the host-only interface:
 $ vboxmanage hostonlyif create
 0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
@@ -260,13 +260,13 @@ Interface 'vboxnet5' was successfully created
 
 Set the IP address (netmask defaults to /24):
 
-```
+```sh
 vboxmanage hostonlyif ipconfig vboxnet5 --ip 10.10.10.1
 ```
 
 Setup the network adapter (nic2, because nic1 has to be NAT):
 
-```
+```sh
 vboxmanage modifyvm my_vm --hostonlyadapter2 vboxnet5
 vboxmanage modifyvm my_vm --nic2 hostonly
 ```
@@ -311,7 +311,7 @@ Internet Protocol Version 4 (TCP/IPv4) (double click description):
 
 Use the following IP address (check):
 
-```
+```txt
 IP address: 10.10.10
 Subnet mask: 255.255.255.0
 ```
@@ -331,11 +331,14 @@ reload the guest additions on the VM.  Here's what you do:
 
 On your the host, run this command. It will update the kernel, reload, and then apply latest guest additions:
 
-```
+```sh
 curl https://raw.githubusercontent.com/radiasoft/devops/master/bin/fixup-docker.sh | sh
 ```
 
 ## Reassociating Vagrant with VirtualBox VM
+
+Also see [[VirtualBox-Disk-Recovery]] to mount a virtual box disk in
+another VM.
 
 Sometimes vagrant screws up and deletes the files in `.vagrant` in the vagrant instance directory. The VM
 is still there in VirtualBox, you just have to reattach it.
@@ -343,20 +346,20 @@ is still there in VirtualBox, you just have to reattach it.
 It wasn't too hard to figure out if the machine is still there. Do a netstat -an and look for
 listening on ports like 2222 (and up). You can ssh manually to it:
 
-```
+```sh
 ssh vagrant@127.0.0.1 -p 2224 -o Compression=yes -o DSAAuthentication=yes -o LogLevel=FATAL -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -i /Users/nagler/.vagrant.d/insecure_private_key
 ```
 
 You can find your lost VM with VBoxManage, too:
 
-```
+```sh
 VBoxManage list vms
 ```
 
 This list is in order of creation. Make sure you pick the first one, because `vagrant up` (which
 probably destroyed your `.vagrant` directory) may have added a new entry. Here's an example entry:
 
-```
+```txt
 "bdev_default_1413228406337_54539" {47d5386a-2004-40f5-859c-13ff9945f012}
 ```
 
@@ -366,7 +369,7 @@ name (`1413228406`) are used by Vagrant.
 You are then going to have to edit `~/.vagrant.d/data/machine-index/index`.
 This JSON file contains "index_uuid" values. Here's the entry for the lost machine:
 
-```
+```json
 "2e88f6eed0f94ba49e9c95d0426f7895": {
   "local_data_path":"/Users/nagler/vagrant/bdev/.vagrant",
   "name":"default",
@@ -394,14 +397,14 @@ The `index_uuid` that Vagrant creates is 2e88f6eed0f94ba49e9c95d0426f7895 in thi
 If your machine is still running, you'll need to update this file to change `state` to `running`. You can
 tell if a machine is running by:
 
-```
+```sh
 VBoxManage list runningvms
 ```
 
 You now need to create the files in `.vagrant/machines/default/virtualbox/`. With the above example data,
 here's the script:
 
-```
+```sh
 cd ~vagrant/bdev/.vagrant/machines/default/virtualbox
 echo -n 47d5386a-2004-40f5-859c-13ff9945f012 > id
 echo -n 1413228406 > action_set_name
@@ -411,7 +414,7 @@ echo -n 2e88f6eed0f94ba49e9c95d0426f7895 > index_uuid
 
 You should now be able to see the status:
 
-```
+```sh
 cd ~vagrant/bdev
 vagrant status
 ```
@@ -420,7 +423,7 @@ vagrant status
 
 Resize the VBox disk:
 
-```
+```sh
 cd '/Users/nagler/VirtualBox VMs/Win8.1'
 VBoxManage modifyhd Win\ 8.1.vdi --resize 51200
 ```
@@ -461,7 +464,7 @@ See how to do this after the fact [from the command line](https://github.com/rad
 ### MacOS Catalina
 
 If you upgrade to Catalina you may see this problem:
-```
+```sh
 vagrant up
 ...
 ==> default: Mounting NFS shared folders...
@@ -476,13 +479,13 @@ mount.nfs: access denied by server while mounting xxx.xxx.xxx.xxx:<Mac folder>
 Afterward vagrant will be up, but the shared folder not mounted.
 
 To fix, take the following steps:
-1. ```vagrant halt```
+1. `vagrant halt`
 2. Update MacOS, [VirtualBox](https://www.virtualbox.org/wiki/Downloads), and [vagrant](https://www.vagrantup.com/downloads.html) to the latest versions if needed
-3. Update guest additions: ```vagrant plugin install vagrant-vbguest```
+3. Update guest additions: `vagrant plugin install vagrant-vbguest`
 4. Follow the steps from the accepted answer [here](https://stackoverflow.com/questions/56959305/vagrant-failing-on-mounting-nfs-due-to-macos-catalina-beta-update)  (edit ```/etc/exports``` however you like, no need to use ```nano``` of course)
-5. ```vagrant up```
+5. `vagrant up`
 
-The shared folder should mount successfully.  You can remove ```nsfd``` from Full Disk Access afterward.
+The shared folder should mount successfully.  You can remove `nsfd` from Full Disk Access afterward.
 
 [This thread](https://github.com/hashicorp/vagrant/issues/8704) contains other workarounds.
 

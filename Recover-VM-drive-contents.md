@@ -7,7 +7,7 @@ Select "Settings" for the good "v" VM in VirtualBox, then select Storage:
 ![Screen Shot 2022-09-05 at 3 40 01 PM](https://user-images.githubusercontent.com/6516910/188514619-95bb5d96-dee3-480d-9247-9cf64179639b.png)
 
 
-Select "Adds a new storage controller" next to the Controller: AHCI (SATA)
+Select "Adds a new storage controller": AHCI (SATA)
 Select "Adds a hard disk"
 Hover over the files and find the one which matches the bad VM's disk.
 

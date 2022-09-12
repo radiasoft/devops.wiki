@@ -39,6 +39,12 @@ to by replacing the command with bash:
 docker exec -it <container> bash
 ```
 
+### Mapping host processes to containers
+
+```sh
+docker ps -q | xargs docker inspect --format '{{.State.Pid}}, {{.ID}}'
+```
+
 ### Running as non-root
 
 This should only be done inside a virtual machine, because Docker is not secure to run as a non-root

@@ -11,6 +11,8 @@ echo export TZ=America/Denver >> ~/.post_bivio_bashrc
 
 ### Installing VirtualBox on Mac OS X (Catalina and later)
 
+NOTE: VirtualBox 7.0 does not work with vagrant so install 6.1
+
 There is a known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install. Open System Preferences then Security & Privacy, and when the install fails, you'll need to allow Oracle, and reinstall.
 
 ### Fix for Monterrey

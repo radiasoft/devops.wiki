@@ -6,16 +6,18 @@ gcl devops.wiki
 cd devops.wiki
 ```
 
-Now you can edit just like how you edit code in your editor with git
+Now you can edit and version control just like how you edit code in your editor with git
 
 # Things to remember
 
 ## Images
-If the wiki has images, make sure images are in the repo itself (this important for backups and editing)
+If the wiki has images, make sure images are in the repo itself (this important for backups
+and editing)
 
 ## Highlighted Codeblocks
 Make sure "fences" have labels (sh, text, ruby, etc)
-For example if you are going to include a python snippet in triple backticks (\```...\```), prefix the triple backticks with the language fence. For example:<br>
+For example if you are going to include a python snippet in triple backticks (\```...\```),
+prefix the triple backticks with the language fence. For example:<br>
 \```python <br>
 ...<br>
 \```<br>
@@ -24,7 +26,8 @@ More on [highlighted codeblocks](https://docs.github.com/en/get-started/writing-
 
 
 ## Links
-Rember to include links to other pages that are relevant. Include relevant links within the page as well.
+Rember to include links to other pages that are relevant. Include relevant links within the
+page as well.
 Link syntax: <br>
 ```md
 [<This is the link text>](<URL>)
@@ -38,4 +41,7 @@ or if within a page
 ```
 
 ## Avoid long lines
-* avoid long lines
+
+When writing a wiki, hit return, don't write one long line. Long lines makes it
+difficult to diff changes. When editing and collaborating on a wiki think of it like
+a program more than an mail message.

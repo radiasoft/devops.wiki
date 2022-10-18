@@ -47,5 +47,7 @@ difficult to diff changes made across commits.
 
 9927e6e
 
+92a95cb
+
 When editing and collaborating on a wiki think of it like
 a program more than an mail message.

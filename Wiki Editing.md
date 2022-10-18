@@ -44,10 +44,30 @@ or if within a page you can use the anchors created for all sections with #, ##,
 
 When writing a wiki, hit return, don't write one long line. Long lines makes it
 difficult to diff changes made across commits.
+Consider two diff output examples:
 
-9927e6e
+```diff
+-here's an example of a line that's way too long. It will be annoying to diff. It'll just show that one line's been changed, when instead, what we want is to have a more ganular view of the diff. We get a granular view of the diff when it is spread across more lines, rather than one really long one like this
++here is an example of a line that is too long. It will be problematic to diff. It will just show that one line has been changed, when instead, what we want is to have a more ganular view of the diff. We get a granular view of the diff when it is spread across more lines, rather than one really long one like this
+```
 
-92a95cb
+vs
 
-When editing and collaborating on a wiki think of it like
-a program more than an mail message.
+```diff
+-Here's an example some text that if it were one line
++Here is an example some text that if it were one line
+ it would be too long. It will be annoying to diff in
+-that case. But since it is multiple lines. It will show
++that instance. But since it is multiple lines. It will show
+ the diff at a more granular level, making it easier
+-to compare with other commits.
++to compare with other edits.
+```
+
+The first example is all one long line. When we edit it and then look at the diff,
+it is not helpful in illustrating what has been edited. In the second example however,
+you can see much more clearly where changes were made.
+
+When editing and collaborating on a wiki think of it like a program more than an mail
+message. You make edits and commit them. You can diff the commits to see exactly how
+things have changed.

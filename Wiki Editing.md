@@ -45,7 +45,7 @@ or if within a page you can use the anchors created for all sections with #, ##,
 When writing a wiki, hit return, don't write one long line. Long lines makes it
 difficult to diff changes made across commits.
 
-
+9927e6e
 
 When editing and collaborating on a wiki think of it like
 a program more than an mail message.

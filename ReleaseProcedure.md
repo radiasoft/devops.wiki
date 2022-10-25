@@ -45,12 +45,12 @@ The following creates or promotes a release of the radiasoft/sirepo Docker image
   - bash update.sh alpha sirepo
   - bash update.sh beta sirepo
   - bash update.sh prod sirepo
-1. Test services are functioning properly
-1. Run one of the following on cori:
+2. Test services are functioning properly
+3. Run one of the following on cori:
   - radia_run nersc-sirepo-update alpha
   - radia_run nersc-sirepo-update beta
   - radia_run nersc-sirepo-update prod
-1. Close Issue
+4. Close Issue
 
 ## Bivio apps
 

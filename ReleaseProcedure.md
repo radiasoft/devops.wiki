@@ -6,8 +6,7 @@ We deploy all applications in containers.
 
 There is always an outstanding
 [Alpha Release [pending]](https://github.com/radiasoft/sirepo/issues?q=is%3Aissue+is%3Aopen+alpha+release+pending)
-issue. This issue is updated automatically with new commits to master by
-[travis-ci.org](https://www.travis-ci.org/github/radiasoft/sirepo).
+issue. This issue is updated automatically with new commits by `update.sh`, which uses [pykern.pkcli.github.issue_update_alpha_pending](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/github.py)). Checks are in place to verify that the commits have all passed CI (see [ci_check](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/github.py)).
 
 When a release is starts (below), the pending moves to a timestamped issue title using
 [pykern.pkcli.github](https://github.com/radiasoft/pykern/blob/master/pykern/pkcli/github.py).
@@ -39,7 +38,7 @@ stays the same.
 
 ## Sirepo Procedure
 
-The following creates or promotes a release of the radiasoft/sirepo Docker image:
+The following creates or promotes a release of the [radiasoft/sirepo](https://github.com/radiasoft/sirepo/tree/master/container-conf), [radiasoft/beamsim-jupyter](https://github.com/radiasoft/container-beamsim-jupyter/tree/master/container-conf), and [radiasoft/juptyerhub](https://github.com/radiasoft/container-jupyterhub/tree/master/container-conf) Docker images. In addition, [radiasoft/beamsim](https://github.com/radiasoft/container-beamsim/tree/master/container-conf) image is promoted, but creation of alpha is manual.
 
 1. Run one of the following:
   - bash update.sh alpha sirepo
@@ -71,7 +70,7 @@ Build codes:
 bash build-code.sh srw
 ```
 
-Images are built on fnl1 (except owncloud, see above):
+Images are built on bkf1 (except owncloud, see above):
 
 ```sh
 bash build-docker.sh beamsim
@@ -82,20 +81,17 @@ latest. You build other images similarly.
 
 ### Sirepo
 
-Alpha runs fully on fnl6. Restart the Sirepo services:
+Alpha runs fully on bkf6. Restart the Sirepo services:
 
 ```sh
 bash rsc.sh alpha sirepo
 ```
 
-Beta runs on fnl5 and a couple of backends:
+Beta runs on bkf5 and a couple of backends:
 
 ```sh
 bash rsc.sh beta sirepo
 ```
-
-You probably don't have to update rabbitmq, the update-alpha.sh or
-update-beta.sh will restart on all servers.
 
 ### Debugging Startup Failure
 

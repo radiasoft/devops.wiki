@@ -52,35 +52,6 @@ The following creates or promotes a release of the radiasoft/sirepo Docker image
   - radia_run nersc-sirepo-update prod
 1. Close Issue
 
-## Jupyter Procedure
-
-Jupyter is similar to Sirepo, but no issues are created
-automatically. If you need to get testers, create an issue for beta, but otherwise,
-you only need to create prod issues.
-
-The alpha procedure is:
-
-1. Run one of the following, depending on what you changed:
-   - bash update.sh alpha jupyter
-   - bash update.sh alpha jupyterhub
-1. Test services are functioning properly
-
-For beta:
-
-1. bash update.sh alpha jupyter
-1. Test services are functioning properly
-
-For prod:
-
-1. [Create a Prod Release issue](https://github.com/radiasoft/jupyter.radiasoft.org/issues/new), which documents the changes.
-1. bash update.sh prod jupyter
-1. Test services are functioning properly
-1. Close the Prod Release issue
-
-Past releases can be found by searching on:
-
-* [prod release in:title is:closed](https://github.com/radiasoft/jupyter.radiasoft.org/issues?q=is%3Aissue+is%3Aclosed+%22prod+release%22+in%3Atitle)
-
 ## Bivio apps
 
 Provide the list of apps and/or `Bivio` and/or `bivio-perl` to `update.sh`,

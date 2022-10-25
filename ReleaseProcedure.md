@@ -81,13 +81,13 @@ latest. You build other images similarly.
 
 ### Sirepo
 
-Alpha runs fully on bkf6. Restart the Sirepo services:
+Alpha runs fully on bkf6. Update the Sirepo service configuration:
 
 ```sh
 bash rsc.sh alpha sirepo
 ```
 
-Beta runs on bkf5 and a couple of backends:
+Beta runs on bkf5 and one backend node:
 
 ```sh
 bash rsc.sh beta sirepo

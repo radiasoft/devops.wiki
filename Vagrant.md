@@ -15,6 +15,16 @@ NOTE: VirtualBox 7.0 does not work with vagrant so install 6.1
 
 There is a known permission issue for VirtualBox install so [follow these instructions](https://apple.stackexchange.com/a/300518) to do the install. Open System Preferences then Security & Privacy, and when the install fails, you'll need to allow Oracle, and reinstall.
 
+```sh
+sudo mkdir -m 755 /etc/vbox
+sudo vi /etc/vbox/networks.conf
+add line: `* 10.0.0.0/8 192.168.0.0/16`
+sudo chmod 644 /etc/vbox/networks.conf
+```
+- Apply [vagrant-monterey-patch.txt](https://raw.githubusercontent.com/wiki/radiasoft/devops/vagrant-monterey-patch.txt)
+- mkdir ~/v
+- vagrant_dev_no_nfs_src=1 radia_run vagrant-sirepo-dev
+
 ### Fix for Monterrey
 
 You need to apply [this patch](vagrant-monterey-patch.txt) to fix [this bug](https://github.com/radiasoft/devops/issues/242).

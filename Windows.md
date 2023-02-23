@@ -24,3 +24,6 @@ In the event that you connected to your network and got to the Windows Account C
 2. Enter `netsh wlan disconnect`
 3. Reboot
 4. Do the `OOBE\BYPASSNRO` flow above.
+
+### Encryption
+https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-5f74-5105-741561aae838

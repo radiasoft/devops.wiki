@@ -3,7 +3,7 @@
 Normal installation (not minimal) and:
 
 ```sh
-apt install screen curl git vagrant emacs-nox openssh-server libvirt-daemon vagrant-libvirt build-dep ruby-libvirt qemu libvirt-daemon-system libvirt-clients ebtables dnsmasq-base libxslt-dev libxml2-dev libvirt-dev zlib1g-dev ruby-dev libguestfs-tools ebtables
+apt install screen curl git vagrant emacs-nox openssh-server libvirt-daemon vagrant-libvirt ruby-libvirt qemu libvirt-daemon-system libvirt-clients ebtables dnsmasq-base libxslt-dev libxml2-dev libvirt-dev zlib1g-dev ruby-dev libguestfs-tools ebtables
 ```
 
 ## Vagrant

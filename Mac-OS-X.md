@@ -1,4 +1,15 @@
 # Mac OS X Hints
+
+### NFS debugging
+
+You can turn up verbose debugging:
+
+`nfsd verbose up; nfsd verbose up; nfsd verbose up; nfsd verbose`
+
+And look in the logs:
+
+`log show --predicate 'process == "nfsd"' --debug --info`
+
 ### Bootable Linux USB
 
 How to create a bootable USB:

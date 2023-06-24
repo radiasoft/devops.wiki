@@ -110,6 +110,15 @@ mdadm --zero-superblock /dev/sda
 mdadm --zero-superblock /dev/sdb
 ```
 
+## Blinking lights on a hard drive drive
+
+
+```sh
+yum install -y ledmon
+ledctl locate=/dev/sdd
+ledctl off=/dev/sdd
+```
+
 ## Setting up an encrypted RAID disk
 
 Mirrors should be setup with two drives each. If you setup a mirror with --num-devices=4,

@@ -112,11 +112,18 @@ mdadm --zero-superblock /dev/sdb
 
 ## Blinking lights on a hard drive drive
 
+This might not work:
 
 ```sh
 yum install -y ledmon
 ledctl locate=/dev/sdd
 ledctl off=/dev/sdd
+```
+
+Another option is:
+
+```sh
+dd if=/dev/sdd of=/dev/null
 ```
 
 ## Setting up an encrypted RAID disk

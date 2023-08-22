@@ -82,6 +82,10 @@ exit
 
 Don't forget to remove any old keys in `.ssh/known_hosts` files and `ssh <host> true` to update them.
 
+## Anaconda issues
+
+- [ImportError: No module named updates_disk_hook](https://forums.centos.org/viewtopic.php?t=67260) happens if no disks are recognized.
+
 ## Removing LVM/crypt/RAID (reinstalling with kickstart)
 
 You will have to do this if the kickstart fails, because it

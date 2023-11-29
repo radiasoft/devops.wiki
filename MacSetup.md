@@ -33,7 +33,7 @@ You probably want to install the following tools. We do not require that you use
 
 ### Login Options
 
-![[i/mac-login-options.jpg]]
+![Mac login options](i/mac-login-options.jpg)
 
 ### Security Issues
 

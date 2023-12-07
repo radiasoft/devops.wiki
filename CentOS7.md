@@ -36,6 +36,12 @@ Reboot target machine.
 
 ## Post installation
 
+Run yum update:
+
+```sh
+yum update -y
+```
+
 On host change root password & add luks key on root device (/dev/md1 or /dev/sda2):
 
 ```sh
@@ -71,6 +77,8 @@ and then the next rsconf run removed network manager.
 After reboot on host:
 
 ```sh
+# might do nothing
+yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
 cryptsetup luksRemoveKey <rootdev>
 # enter temporary key
 curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash

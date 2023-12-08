@@ -12,6 +12,7 @@ Then run and reboot:
 
 ```sh
 yum update -y
+rsc
 reboot
 ```
 

@@ -24,4 +24,4 @@ After restarting Docker you should be able to use commands without `sudo`.
 If installed with Docker Desktop, verify the service is "running" from the app dashboard or clicking the docker icon on the top bar. If not running, start/resume. You might have to update or re-install the app if the service won't run.
 
 ## Docker Desktop Crashes/Restarts System
-Docker App and MacOS version are [dependent on each other](https://github.com/docker/for-mac/issues/6975#issuecomment-1740637828), so incrementally updating your MacOS might [fix the issue](https://github.com/radiasoft/ops/issues/841#issuecomment-1856377292).
+Docker App and MacOS version are usually [dependent on each other](https://github.com/docker/for-mac/issues/6975#issuecomment-1740637828), so incrementally updating your MacOS might [fix the issue](https://github.com/radiasoft/ops/issues/841#issuecomment-1856377292).

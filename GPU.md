@@ -23,6 +23,13 @@ versions of CUDA work with the latest nvidia-container-runtime. For
 older, CUDA versions you will have to try and see (starting with the
 latest is a fine place to start).
 
+It is confusing which packages are needed nvidia-docker2,
+nvidia-container-tookit, and/or nvidia-container-runtime. This comment
+clears up the confusion
+https://github.com/NVIDIA/nvidia-docker/issues/1268#issuecomment-632692949.
+We just need nvidia-container-toolkit since we don't use Kubernetes
+and have Docker > 19.03
+
 ```sh
 curl -s -L https://nvidia.github.io/nvidia-container-runtime/centos7/nvidia-container-runtime.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-runtime.repo
@@ -73,10 +80,6 @@ yum install -y nvidia-driver-latest-dkms cuda
 yum -y install cuda-drivers
 reboot
 nvidia-smi # verify it says CUDA 11.4
-# Now setup nvidia-container-toolkit. It is confusing which packages are needed
-# nvidia-docker2, nvidia-container-tookit, and/or nvidia-container-runtime.
-# This comment clears up the confusion https://github.com/NVIDIA/nvidia-docker/issues/1268#issuecomment-632692949 .
-# We just need nvidia-container-toolkit since we don't use Kubernetes and have Docker > 19.03
 curl -s -L https://nvidia.github.io/libnvidia-container/centos7/libnvidia-container.repo \
     | install -m 444 /dev/stdin /etc/yum.repos.d/nvidia-container-toolkit.repo
 yum clean expire-cache

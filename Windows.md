@@ -1,5 +1,29 @@
 # Windows Notes
 
+### Setting Up a Windows VM
+1. Visit https://www.microsoft.com/en-us/software-download/windows10ISO
+2. Select Windows 10 (multi-edition ISO)
+3. Select Engligh (united states)
+4. Select 64-bit download
+5. open virtualbox gui
+6. Select "New"
+7. Give vm a name
+8. Select the iso file you downloaded in step 4
+9. Make sure "type" and "version" are correct (Microsoft Windows and Windows 10 64-bit)
+10. Leave "skip unattended installation" unchecked
+11. Set username and password (vagrant/vagrant works)
+12. Enter the product key.
+12. Click next
+14. Set memory and processors. Allocate at least 4 GB of memory and 4 processors. 
+15. Click next
+16. Select Create Virtual Hard Disk Now
+17. Create the vm
+18. **To fix slowness** in Windows virtual machine in VirtualBox:
+Open the file `/Applications/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/Info.plist`
+Find the line that says <key>NSHighResolutionCapable</key> and change <true/> to <false/>.
+This may need to be repeated every time VirtualBox is updated.
+([Source](https://www.patrikalienus.se/blog/slow-virtual-box-performance-on-mac-fix/))
+
 ### Recovering Windows (ex from a laptop that was converted to Linux) on Dell
 1. On boot press F12 to enter the one-time boot sequence
 2. Use the Dell OS Support Recovery Assist

@@ -3,7 +3,7 @@
 ### Setting Up a Windows VM
 1. Visit https://www.microsoft.com/en-us/software-download/windows10ISO
 2. Select Windows 10 (multi-edition ISO)
-3. Select Engligh (united states)
+3. Select English (united states)
 4. Select 64-bit download
 5. open virtualbox gui
 6. Select "New"

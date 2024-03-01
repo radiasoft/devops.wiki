@@ -18,7 +18,7 @@
 15. Click next
 16. Select Create Virtual Hard Disk Now
 17. Create the vm
-18. **To fix slowness** in Windows virtual machine in VirtualBox:
+18. **To fix slowness** in Windows virtual machine in VirtualBox (Intel):
 Open the file `/Applications/VirtualBox.app/Contents/Resources/VirtualBoxVM.app/Contents/Info.plist`
 Find the line that says <key>NSHighResolutionCapable</key> and change <true/> to <false/>.
 This may need to be repeated every time VirtualBox is updated.

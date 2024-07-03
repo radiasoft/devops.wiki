@@ -40,6 +40,7 @@ Reboot target machine.
 Run yum update:
 
 ```sh
+sed -i.bak -e 's,^mirrorlist=http://mirrorlist,#mirrorlist=http://vault,' -e 's,^#baseurl=http://mirror.centos.org,baseurl=https://depot.radiasoft.org/yum,' /etc/yum.repos.d/CentOS-Base.repo
 yum update -y
 ```
 

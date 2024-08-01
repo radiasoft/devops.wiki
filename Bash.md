@@ -5,12 +5,23 @@ new syntax that fixes many of the word splitting and substitution problems.
 
 ### Declaring variables
 
-Use `declare` over `local`.
+Use `declare` instead of `local` so can be relocated in any context.
+
+Declare variables simply and then assign to the output of a subshell:
+
+```sh
+declare foo
+foo=$(bar)
+declare -a ray
+ray=( $(ls foo*) )
+```
+
+This allows the error to cascade so that Bash exits (assumes `set -e`).
 
 ### Dockerization
 
-Docker has turned Bash into a maintstream programming language. Bash is the
-only programming language available on all distros, even busybox. That
+Docker has turned Bash into a mainstream programming language. Bash is the
+only programming language availabple on all distros, even busybox. That
 means that Dockerfiles are essentially bash scripts. Entry points are
 bash scripts. And so on.
 

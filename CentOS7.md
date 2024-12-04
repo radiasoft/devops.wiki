@@ -126,6 +126,8 @@ mdadm --zero-superblock /dev/sdb
 
 ## Blinking lights on a hard drive drive
 
+You can do this in the idrac web ui. It does not work or dell rx720.
+
 This might not work:
 
 ```sh
@@ -139,6 +141,51 @@ Another option is:
 ```sh
 dd if=/dev/sdd of=/dev/null
 ```
+## Replacing a RAID disk
+
+If the drive is bad, locate it (above), and remove it. It will already be removed. If it is not yet bad, you can:
+
+```sh
+mdadm --manage /dev/md3 --remove /dev/sda
+```
+
+Then replace the physical disk and add it back in the array:
+
+```sh
+mdadm --manage /dev/md3 --add /dev/sda
+mdadm --query --detail /dev/md3
+/dev/md3:
+           Version : 1.2
+     Creation Time : Thu Feb  8 17:03:18 2018
+        Raid Level : raid1
+        Array Size : 7813895488 (7451.91 GiB 8001.43 GB)
+     Used Dev Size : 7813895488 (7451.91 GiB 8001.43 GB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+     Intent Bitmap : Internal
+
+       Update Time : Wed Dec  4 22:32:00 2024
+             State : clean, degraded, recovering
+    Active Devices : 1
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 1
+
+Consistency Policy : bitmap
+
+    Rebuild Status : 0% complete
+
+              Name : localhost.localdomain:3
+              UUID : 1e921f83:69c7627a:523c4bdb:9d9e6a78
+            Events : 916688
+
+    Number   Major   Minor   RaidDevice State
+       2       8        0        0      spare rebuilding   /dev/sda
+       1       8       16        1      active sync   /dev/sdb
+```
+
 
 ## Setting up an encrypted RAID disk
 

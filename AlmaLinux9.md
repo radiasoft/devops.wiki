@@ -21,5 +21,5 @@ You'll need to [reconnect to the idrac_console](DellConsole).
 After reboot, remove the old kernel:
 
 ```sh
-yum remove $(rpm -qa | grep ^kernel-3 | grep -v $(uname -r))
+yum remove $(rpm -qa | grep ^kernel-5 | grep -v $(uname -r))
 ```

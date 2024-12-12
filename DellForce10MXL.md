@@ -121,12 +121,17 @@ mxl-0(conf-reload-type)#no config-scr-download enable
 mxl-0(conf-reload-type)#exit
 
 
-#### Remove a VLAN or interface
+#### Remove a VLAN 
 
+```txt
 no interface vlan 11
 
+#### remove an interface from a vlan
+
+```txt
 int vlan 1
 no tagged te 0/1-32
+```
 
 
 ###### spanning tree

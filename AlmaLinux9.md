@@ -8,10 +8,11 @@ Before you run dnf update, you should probably stop  services, e.g.
 systemtl stop jupyterhub
 ```
 
-Then run and reboot:
+Then update packages, reset root password, and reboot:
 
 ```sh
 dnf update -y
+passwd
 rsc
 reboot
 ```

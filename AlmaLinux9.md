@@ -54,7 +54,7 @@ After reboot on host:
 ```
 # might do nothing
 dnf remove $(rpm -qa | grep ^kernel-5 | grep -v $(uname -r))
-curl https://rsconf.radiasoft.org | install_server=https://rsconf.radiasoft.org bash
+curl https://<rsconf_server> | install_server=https://<rsconf_server> bash
 exit
 ssh <host>
 cat /dev/null > ~/.bash_history

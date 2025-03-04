@@ -8,11 +8,10 @@ Before you run dnf update, you should probably stop  services, e.g.
 systemtl stop jupyterhub
 ```
 
-Then update packages, reset root password, and reboot:
+Then run and reboot:
 
 ```sh
 dnf update -y
-passwd
 rsc
 reboot
 ```
@@ -28,7 +27,7 @@ dnf remove $(rpm -qa | grep ^kernel-5 | grep -v $(uname -r))
 ## Kickstart
 Edit `/etc/dhcpd/dhcpd.conf` on the dhcpd server and restart:
 
-```
+```sh
 # Add next-server and filename lines (search in file). Make sure to add correct filename for bios vs uefi boot
 systemctl restart dhcpd
 ```
@@ -37,13 +36,20 @@ On target machine select "PXE" under power settings for next boot and then reboo
 
 ## Post installation
 
-On rsconf server:
+On host, dnf update and change root password:
+
+```sh
+passwd
+dnf update -y
 ```
+
+On rsconf server:
+```sh
 bash run.sh host init <host>
 ```
 
 This command will output some text that is copied to a shell on the freshly installed machine. The output looks something like:
-```
+```sh
 install -m 600 /dev/stdin /root/.netrc <<'EOF'
 machine <snip>
 EOF
@@ -52,7 +58,7 @@ curl <snip>
 This will run rsconf on the machine and ask you to reboot (to turn off ipv6). Then you will need to return the same curl command to finish the installation.
 
 After reboot on host:
-```
+```sh
 # might do nothing
 dnf remove $(rpm -qa | grep ^kernel-5 | grep -v $(uname -r))
 curl https://<rsconf_server> | install_server=https://<rsconf_server> bash

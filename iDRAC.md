@@ -5,6 +5,15 @@ may be differences with various versions of firmware. We are using
 version 2.15.10.10 m620 iDRAC Lifecycle Controller firmware
 and 5.11.200.201510140002 m1000e Chassis Management Controller (CMC).
 
+
+### Enable iDRAC tunneling 
+
+For more modern iDRACs (iDRAC9 on C4140 and r640) you need to [turn off HTTP Host check](https://www.dell.com/community/PowerEdge-Hardware-General/quot-Internal-Server-Error-quot-after-upgrading-to-iDRAC9-to-5/m-p/8124986/highlight/true#M72487):
+
+```sh
+racadm set iDRAC.WebServer.HostHeaderCheck Disabled
+```
+
 #### Web Interface
 
 For individual DRACs

@@ -1,4 +1,12 @@
-# Vagrant Notes
+### Converting qcow2 to box 
+
+Converting a qemu image to a Vagrant compatible box file:
+
+```sh
+curl -O https://download.fedoraproject.org/pub/fedora/linux/releases/42/Cloud/x86_64/images/Fedora-Cloud-Base-Generic-42-1.1.x86_64.qcow2
+curl -L https://raw.githubusercontent.com/vagrant-libvirt/vagrant-libvirt/refs/heads/main/tools/create_box.sh | bash -s *qcow2 x.box 
+vagrant box add x.box --name generic/fedora42
+```
 
 ### Setting Timezone
 

@@ -51,3 +51,13 @@ In the event that you connected to your network and got to the Windows Account C
 
 ### Encryption
 https://support.microsoft.com/en-us/windows/turn-on-device-encryption-0c453637-bc88-5f74-5105-741561aae838
+
+### Installing OpenSSH
+
+- Download the latest MSI from https://github.com/PowerShell/Win32-OpenSSH/releases.
+- Make sure there's no other sshd's running. Cygwin will show up as `MSYS2 sshd` in the services list. Stop and disable it.
+- Install the MSI
+- `New-NetFirewallRule -Name 'OpenSSH-Server-In-TCP' -DisplayName 'OpenSSH Server (sshd)' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22`
+- The config is in `%ProgramData%/ssh/sshd_config`. 
+- authorized_keys is in `%HOME%/.ssh/authorized_keys`, but admins are in `%ProgramData%/ssh/sshd_config/administrators_authorized_keys`.
+

@@ -17,11 +17,16 @@ Images are here:  /var/lib/libvirt/images/
 
 Other commands:
 
-```py
+```sh
 virsh pool-list
 virsh vol-list default
 virsh domblklist vm_devbox_someuser_default
 ```
 
+Resize file system:
 
-
+```sh
+host# qemu-img resize /var/lib/libvirt/images/vm_devbox_<user>_default.img 125G
+guest# growpart /dev/vda 4 # resizes partition to max -- must be last one
+guest# btrfs filesystem resize max /
+```

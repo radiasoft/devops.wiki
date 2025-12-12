@@ -13,6 +13,8 @@ Then run and reboot:
 ```sh
 dnf update -y
 rsc
+# vagrant may need updating
+su - vagrant -c 'vagrant plugin expunge --reinstall'
 reboot
 ```
 

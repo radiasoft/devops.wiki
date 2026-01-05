@@ -2,23 +2,19 @@ This is like the [CentOS7 wiki](https://github.com/radiasoft/devops/wiki/CentOS7
 
 ## dnf update
 
-Before you run dnf update, you should probably stop  services, e.g.
+Before you run dnf update, you should probably stop services, e.g. `systemctl stop jupyterhub`, `systemctl stop vm_devbox_<user>`
 
-```sh
-systemtl stop jupyterhub
 ```
 
 Then run and reboot:
 
 ```sh
 dnf update -y
-rsc
+rsconf_service_no_restart=1 rsc
 # vagrant may need updating
 su - vagrant -c 'vagrant plugin expunge --reinstall'
 reboot
 ```
-
-You'll need to [reconnect to the idrac_console](DellConsole).
 
 After reboot, remove the old kernel:
 

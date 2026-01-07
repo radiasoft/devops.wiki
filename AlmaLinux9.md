@@ -4,7 +4,6 @@ This is like the [CentOS7 wiki](https://github.com/radiasoft/devops/wiki/CentOS7
 
 Before you run dnf update, you should probably stop services, e.g. `systemctl stop sirepo_jupyterhub`, `systemctl stop vm_devbox_<user>`, and `systemctl sirepo_job_supervisor`.
 
-```
 
 Then inside screen/emacs: udpate and reboot:
 

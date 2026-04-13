@@ -42,7 +42,7 @@ dnf update -y
 
 On rsconf server:
 ```sh
-bash run.sh host init <host>
+rsop run host init <host>
 ```
 
 This command will output some text that is copied to a shell on the freshly installed machine. The output looks something like:

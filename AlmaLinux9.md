@@ -5,7 +5,7 @@ This is like the [CentOS7 wiki](https://github.com/radiasoft/devops/wiki/CentOS7
 Before you run dnf update, you should probably stop services, e.g. `systemctl stop sirepo_jupyterhub`, `systemctl stop vm_devbox_<user>`, and `systemctl sirepo_job_supervisor`.
 
 
-Then inside screen/emacs: udpate and reboot:
+Then inside screen/emacs: update and reboot:
 
 ```sh
 dnf update -y
@@ -74,8 +74,7 @@ cd /etc/sysconfig/network-scripts
 mv ifcfg-eth0 ifcfg-eth0-dist
 ```
 
-then reboot to make sure the network config works.
-
+Turn off the Network Helper (if is on) for the Linode and then reboot to make sure the network config works
 
 
 

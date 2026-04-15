@@ -65,3 +65,17 @@ cat /dev/null > ~/.bash_history
 exit
 ```
 
+### Linode
+
+Linode uses a network helper that creates ifcfg scripts. Once the network is configured with NetworkManager, do this:
+
+```sh
+cd /etc/sysconfig/network-scripts
+mv ifcfg-eth0 ifcfg-eth0-dist
+```
+
+then reboot to make sure the network config works.
+
+
+
+

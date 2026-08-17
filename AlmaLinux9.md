@@ -22,6 +22,9 @@ dnf remove -y $(rpm -qa | grep ^kernel-5 | grep -v $(uname -r))
 ```
 
 ## Kickstart
+
+RadiaSoft: see SysAdmin wiki.
+
 Edit `/etc/dhcpd/dhcpd.conf` on the dhcpd server and restart:
 
 ```sh
